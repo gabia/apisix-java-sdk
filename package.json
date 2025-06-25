@@ -1,0 +1,11 @@
+{
+  "name": "apisix-java-sdk",
+  "devDependencies": {
+    "husky": "9.1.7",
+    "prettier": "3.6.0",
+    "lint-staged": "16.1.2"
+  },
+  "scripts": {
+    "prepare": "husky && git config --local blame.ignoreRevsFile .git-blame-ignore-revs"
+  }
+}
