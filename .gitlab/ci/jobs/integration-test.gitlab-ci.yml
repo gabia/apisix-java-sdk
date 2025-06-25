@@ -1,0 +1,22 @@
+include:
+  - local: .gitlab/ci/jobs/common.gitlab-ci.yml
+  - project: cloud/system/infra/gitlabci-common
+    file:
+      - /gradle_tasks.gitlab-ci.yml
+
+.integration_test_task:
+  services:
+    - name: repo.gabia.com/gcloud/system/apisix-test:3.12.0
+      alias: apisix
+  extends:
+    - .java_base
+    - .gradle_interm_task
+  variables:
+    USE_EXTERNAL_APISIX: "true"
+    TEST_APISIX_HOST: "apisix:9180"
+  script:
+    - ${GRADLE_EXE} integrationTest
+  artifacts:
+    reports:
+      junit:
+        - "**/build/test-results/integrationTest/TEST-*.xml"
