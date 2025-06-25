@@ -1,0 +1,8 @@
+node_modules/
+.husky/
+build/
+bin/
+package-lock.json
+.vagrant/
+.gradle/
+CHANGELOG.md
