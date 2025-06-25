@@ -1,0 +1,17 @@
+[versions]
+
+junit = "5.13.1"
+
+java = "21"
+
+[libraries]
+
+gradle-spotless = { module = "com.diffplug.spotless:com.diffplug.spotless.gradle.plugin", version = "7.0.4" }
+
+gradle-lombok = { module = "io.freefair.gradle:lombok-plugin", version = "8.14.2" }
+
+gradle-maven-publish = { module = "com.vanniktech:gradle-maven-publish-plugin", version = "0.34.0" }
+
+spring-boot3-dependencies = { module = "org.springframework.boot:spring-boot-dependencies", version = "3.5.13" }
+
+spring-boot4-dependencies = { module = "org.springframework.boot:spring-boot-dependencies", version = "4.0.5" }
