@@ -1,0 +1,34 @@
+include:
+  - local: .gitlab/ci/jobs/common.gitlab-ci.yml
+  - project: cloud/system/infra/gitlabci-common
+    file:
+      - /gradle_tasks.gitlab-ci.yml
+
+.build_task:
+  extends:
+    - .java_base
+    - .gradle_build_task
+  interruptible: true
+  script:
+    - ${GRADLE_EXE} build --parallel
+  artifacts:
+    reports:
+      junit:
+        - "**/build/test-results/test/TEST-*.xml"
+    paths:
+      - "**/build/distributions"
+      - "**/build/libs"
+    expire_in: 1 days
+
+.assemble_task:
+  extends:
+    - .java_base
+    - .gradle_build_task
+  interruptible: true
+  script:
+    - ${GRADLE_EXE} assemble --parallel
+  artifacts:
+    paths:
+      - "**/build/distributions"
+      - "**/build/libs"
+    expire_in: 3 days

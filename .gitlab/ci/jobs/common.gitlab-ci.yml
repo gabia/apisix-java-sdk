@@ -1,0 +1,2 @@
+.java_base:
+  image: ${JAVA_BUILDER}

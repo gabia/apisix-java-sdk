@@ -1,0 +1,37 @@
+stages:
+  - build
+  - release
+
+variables:
+  GRADLE_EXE: ./gradlew
+
+include:
+  - project: cloud/system/infra/gitlabci-common
+    file:
+      - /template/mergerequest-pipeline-workflow.gitlab-ci.yml
+      - /semantic_release_tasks.gitlab-ci.yml
+      - /node_tasks.gitlab-ci.yml
+  - local: .gitlab/ci/jobs/build.gitlab-ci.yml
+
+lint:prettier:
+  stage: .pre
+  extends: .node_task
+  interruptible: true
+  script:
+    - npx prettier --check .
+  rules:
+    - if: $FAST_TRACK
+      when: never
+    - when: always
+
+build:
+  stage: build
+  extends: .build_task
+  rules:
+    - if: $FAST_TRACK
+      when: never
+    - when: always
+
+trigger:release:
+  stage: release
+  extends: .semantic_release_trigger_task

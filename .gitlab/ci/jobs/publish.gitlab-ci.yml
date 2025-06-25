@@ -1,0 +1,12 @@
+include:
+  - project: cloud/system/infra/gitlabci-common
+    file:
+      - /gradle_tasks.gitlab-ci.yml
+  - local: .gitlab/ci/jobs/common.gitlab-ci.yml
+
+.publish_maven_task:
+  extends:
+    - .java_base
+    - .gradle_publish_task
+  script:
+    - ${GRADLE_EXE} publish
