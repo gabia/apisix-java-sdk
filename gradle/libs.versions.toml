@@ -1,0 +1,2 @@
+[libraries]
+gradle-gcloud-conventions = { module = "com.gabia.cloud.gradle:gcloud-conventions", version = "0.10.0" }

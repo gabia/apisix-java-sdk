@@ -1,0 +1,26 @@
+# Ignore Gradle project-specific cache directory
+.gradle/
+
+# Ignore Gradle build output directory
+bin/
+build/
+
+# vscode
+.vscode/*
+!.vscode/extensions.json
+!.vscode/launch.json
+
+# idea
+.idea/
+
+*.bak
+*.tmp
+*.temp
+
+/gradle-*.properties
+
+*.env
+
+.DS_Store
+
+node_modules/
