@@ -45,6 +45,10 @@ testing {
                 implementation(platform(libs.testcontainers.bom))
                 implementation("org.testcontainers:testcontainers")
                 implementation("org.testcontainers:junit-jupiter")
+
+                implementation(platform(libs.jackson.bom))
+                implementation("com.fasterxml.jackson.core:jackson-databind")
+                implementation("com.fasterxml.jackson.datatype:jackson-datatype-jsr310")
             }
         }
     }
