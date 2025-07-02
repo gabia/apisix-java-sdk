@@ -16,3 +16,5 @@ dependencyResolutionManagement {
         mavenCentral()
     }
 }
+
+include("apisix-java-sdk")

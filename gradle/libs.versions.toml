@@ -15,3 +15,11 @@ gradle-maven-publish = { module = "com.vanniktech:gradle-maven-publish-plugin", 
 spring-boot3-dependencies = { module = "org.springframework.boot:spring-boot-dependencies", version = "3.5.13" }
 
 spring-boot4-dependencies = { module = "org.springframework.boot:spring-boot-dependencies", version = "4.0.5" }
+
+jackson-bom = { module = "com.fasterxml.jackson:jackson-bom", version = "2.19.1" }
+
+testcontainers-bom = { module = "org.testcontainers:testcontainers-bom", version = "1.21.2" }
+
+slf4j-bom = { module = "org.slf4j:slf4j-bom", version = "2.0.17" }
+
+jspecify = { module = "org.jspecify:jspecify", version = "1.0.0" }
