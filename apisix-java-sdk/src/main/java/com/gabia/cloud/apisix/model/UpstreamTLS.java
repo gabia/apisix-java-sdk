@@ -1,0 +1,23 @@
+package com.gabia.cloud.apisix.model;
+
+import lombok.AccessLevel;
+import lombok.AllArgsConstructor;
+import lombok.Builder;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import org.jspecify.annotations.Nullable;
+
+@Getter
+@Builder
+@AllArgsConstructor(access = AccessLevel.PRIVATE)
+@NoArgsConstructor(force = true, access = AccessLevel.PRIVATE)
+public final class UpstreamTLS {
+
+    private final boolean verify;
+
+    @Nullable private final String clientKey;
+
+    @Nullable private final String clientCert;
+
+    @Nullable private final String clientCertId;
+}
