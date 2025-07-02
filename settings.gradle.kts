@@ -10,3 +10,5 @@ plugins {
 }
 
 rootProject.name = "apisix-java-sdk"
+
+include("apisix-java-sdk")
