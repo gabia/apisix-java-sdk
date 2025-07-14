@@ -13,179 +13,202 @@ import com.gabia.cloud.apisix.plugin.BasicAuthPluginConfiguration;
 import com.gabia.cloud.apisix.plugin.CORSPluginConfiguration;
 import com.gabia.cloud.apisix.property.ApiSixProperty;
 import java.util.Set;
+import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
 
 @ApiSixTest
 public class RouteApiClientTest {
-
-    @Test
+    @Nested
     @DisplayName("[Success] Create Route")
-    void createTest(ApiSixProperty property) {
-        var apiClient = new RouteApiClient(property);
+    class CreateRoute {
+        private static RouteApiClient apiClient;
+        private static String id;
 
-        var corsPlugin = CORSPluginConfiguration.builder()
-                .allowOrigin("127.0.0.1")
-                .allowMethods("GET,POST,PUT,DELETE")
-                .allowHeaders("Content-Type,Authorization")
-                .exposeHeaders("X-Total-Count")
-                .maxAge(600)
-                .build();
-
-        var route = RouteRequest.builder()
-                .uri("/*")
-                .hosts(Set.of("test.s3.gabiacloud.com", "test.private.s3.gabiacloud.com"))
-                .plugin(corsPlugin.getName(), corsPlugin)
-                .upstream(UpstreamRequest.builder().node("172.19.0.11:80", 1).build())
-                .build();
-
-        String id = null;
-        try {
-            id = apiClient.create(route);
-            assertNotNull(id);
-        } catch (Exception e) {
-            fail();
+        @AfterAll
+        static void tearDown() {
+            if (id != null) apiClient.delete(id);
         }
 
-        // Clean up after test
-        apiClient.delete(id);
+        @Test
+        void test(ApiSixProperty property) {
+            apiClient = new RouteApiClient(property);
+            var corsPlugin = CORSPluginConfiguration.builder()
+                    .allowOrigin("127.0.0.1")
+                    .allowMethods("GET,POST,PUT,DELETE")
+                    .allowHeaders("Content-Type,Authorization")
+                    .exposeHeaders("X-Total-Count")
+                    .maxAge(600)
+                    .build();
+            var route = RouteRequest.builder()
+                    .uri("/*")
+                    .hosts(Set.of("test.s3.gabiacloud.com", "test.private.s3.gabiacloud.com"))
+                    .plugin(corsPlugin.getName(), corsPlugin)
+                    .upstream(
+                            UpstreamRequest.builder().node("172.19.0.11:80", 1).build())
+                    .build();
+            try {
+                id = apiClient.create(route);
+                assertNotNull(id);
+            } catch (Exception e) {
+                fail();
+            }
+        }
     }
 
-    @Test
+    @Nested
     @DisplayName("[Success] Create Route by ID")
-    void applyTest(ApiSixProperty property) {
-        var apiClient = new RouteApiClient(property);
+    class ApplyRouteById {
+        private static RouteApiClient apiClient;
+        private static final String id = "1";
 
-        var route = RouteRequest.builder()
-                .uri("/*")
-                .hosts(Set.of("test.s3.gabiacloud.com", "test.private.s3.gabiacloud.com"))
-                .upstream(UpstreamRequest.builder().node("172.19.0.11:80", 1).build())
-                .build();
-
-        String id = "1";
-        try {
-            apiClient.apply(id, route);
-        } catch (Exception e) {
-            fail();
+        @AfterAll
+        static void tearDown() {
+            apiClient.delete(id);
         }
 
-        // Clean up after test
-        apiClient.delete(id);
+        @Test
+        void test(ApiSixProperty property) {
+            apiClient = new RouteApiClient(property);
+            var route = RouteRequest.builder()
+                    .uri("/*")
+                    .hosts(Set.of("test.s3.gabiacloud.com", "test.private.s3.gabiacloud.com"))
+                    .upstream(
+                            UpstreamRequest.builder().node("172.19.0.11:80", 1).build())
+                    .build();
+            try {
+                apiClient.apply(id, route);
+            } catch (Exception e) {
+                fail();
+            }
+        }
     }
 
-    @Test
+    @Nested
     @DisplayName("[Success] Get Route by ID")
-    void getByIdTest(ApiSixProperty property) {
-        var apiClient = new RouteApiClient(property);
+    class GetRouteById {
+        private static RouteApiClient apiClient;
+        private static String id;
 
-        var corsPlugin = CORSPluginConfiguration.builder()
-                .allowOrigin("127.0.0.1")
-                .allowMethods("GET,POST,PUT,DELETE")
-                .allowHeaders("Content-Type,Authorization")
-                .exposeHeaders("X-Total-Count")
-                .maxAge(600)
-                .build();
+        @AfterAll
+        static void tearDown() {
+            if (id != null) apiClient.delete(id);
+        }
 
-        var basicAuthPlugin =
-                BasicAuthPluginConfiguration.builder().hideCredentials(true).build();
+        @Test
+        void test(ApiSixProperty property) {
+            apiClient = new RouteApiClient(property);
+            var corsPlugin = CORSPluginConfiguration.builder()
+                    .allowOrigin("127.0.0.1")
+                    .allowMethods("GET,POST,PUT,DELETE")
+                    .allowHeaders("Content-Type,Authorization")
+                    .exposeHeaders("X-Total-Count")
+                    .maxAge(600)
+                    .build();
+            var basicAuthPlugin =
+                    BasicAuthPluginConfiguration.builder().hideCredentials(true).build();
+            var route = RouteRequest.builder()
+                    .uri("/*")
+                    .hosts(Set.of("test.s3.gabiacloud.com", "test.private.s3.gabiacloud.com"))
+                    .plugin(corsPlugin.getName(), corsPlugin)
+                    .plugin(basicAuthPlugin.getName(), basicAuthPlugin)
+                    .upstream(
+                            UpstreamRequest.builder().node("172.19.0.11:80", 1).build())
+                    .build();
+            id = apiClient.create(route);
 
-        var route = RouteRequest.builder()
-                .uri("/*")
-                .hosts(Set.of("test.s3.gabiacloud.com", "test.private.s3.gabiacloud.com"))
-                .plugin(corsPlugin.getName(), corsPlugin)
-                .plugin(basicAuthPlugin.getName(), basicAuthPlugin)
-                .upstream(UpstreamRequest.builder().node("172.19.0.11:80", 1).build())
-                .build();
+            var result = apiClient.getById(id);
+            assertNotNull(result);
+            assertEquals(id, result.getId());
+            assertEquals(route.getUri(), result.getUri());
+            assertEquals(route.getHosts(), result.getHosts());
+            assertNotNull(result.getPlugins());
+            assertNotNull(result.getPlugins().get(corsPlugin.getName()));
 
-        var id = apiClient.create(route);
-        var result = apiClient.getById(id);
+            var corsPluginConfig = result.getPlugins().get(corsPlugin.getName());
+            assertEquals(
+                    corsPlugin.getAllowOrigin(),
+                    corsPluginConfig.get("allow_origin").asText());
+            assertEquals(
+                    corsPlugin.getAllowMethods(),
+                    corsPluginConfig.get("allow_methods").asText());
+            assertEquals(
+                    corsPlugin.getAllowHeaders(),
+                    corsPluginConfig.get("allow_headers").asText());
+            assertEquals(
+                    corsPlugin.getExposeHeaders(),
+                    corsPluginConfig.get("expose_headers").asText());
+            assertEquals(corsPlugin.getMaxAge(), corsPluginConfig.get("max_age").asInt());
 
-        assertNotNull(result);
-        assertEquals(id, result.getId());
-        assertEquals(route.getUri(), result.getUri());
-        assertEquals(route.getHosts(), result.getHosts());
-
-        assertNotNull(result.getPlugins());
-        assertNotNull(result.getPlugins().get(corsPlugin.getName()));
-
-        var corsPluginConfig = result.getPlugins().get(corsPlugin.getName());
-        assertEquals(
-                corsPlugin.getAllowOrigin(),
-                corsPluginConfig.get("allow_origin").asText());
-        assertEquals(
-                corsPlugin.getAllowMethods(),
-                corsPluginConfig.get("allow_methods").asText());
-        assertEquals(
-                corsPlugin.getAllowHeaders(),
-                corsPluginConfig.get("allow_headers").asText());
-        assertEquals(
-                corsPlugin.getExposeHeaders(),
-                corsPluginConfig.get("expose_headers").asText());
-        assertEquals(corsPlugin.getMaxAge(), corsPluginConfig.get("max_age").asInt());
-
-        var basicAuthPluginConfig = result.getPlugins().get(basicAuthPlugin.getName());
-        assertNotNull(basicAuthPluginConfig);
-        assertEquals(
-                basicAuthPlugin.getHideCredentials(),
-                basicAuthPluginConfig.get("hide_credentials").asBoolean());
-
-        assertNotNull(result.getUpstream());
-
-        assert route.getUpstream() != null;
-        assertEquals(route.getUpstream().getNodes(), result.getUpstream().getNodes());
-
-        // Clean up after test
-        apiClient.delete(id);
+            var basicAuthPluginConfig = result.getPlugins().get(basicAuthPlugin.getName());
+            assertNotNull(basicAuthPluginConfig);
+            assertEquals(
+                    basicAuthPlugin.getHideCredentials(),
+                    basicAuthPluginConfig.get("hide_credentials").asBoolean());
+            assertNotNull(result.getUpstream());
+            assert route.getUpstream() != null;
+            assertEquals(route.getUpstream().getNodes(), result.getUpstream().getNodes());
+        }
     }
 
-    @Test
+    @Nested
     @DisplayName("[Success] Get All Routes")
-    void getAllTest(ApiSixProperty property) {
-        var apiClient = new RouteApiClient(property);
+    class GetAllRoutes {
+        private static RouteApiClient apiClient;
+        private static String id1;
+        private static String id2;
 
-        var route1 = RouteRequest.builder()
-                .uri("/*")
-                .hosts(Set.of("test.s3.gabiacloud.com", "test.private.s3.gabiacloud.com"))
-                .upstream(UpstreamRequest.builder().node("172.19.0.11:80", 1).build())
-                .build();
+        @AfterAll
+        static void tearDown() {
+            if (id1 != null) apiClient.delete(id1);
+            if (id2 != null) apiClient.delete(id2);
+        }
 
-        var id1 = apiClient.create(route1);
-
-        var route2 = RouteRequest.builder()
-                .uris(Set.of("/test2", "/test3"))
-                .host("test2.s3.gabiacloud.com")
-                .upstream(UpstreamRequest.builder()
-                        .type("roundrobin")
-                        .node("172.19.0.12:80", 1)
-                        .node("172.19.0.13:80", 2)
-                        .build())
-                .build();
-
-        var id2 = apiClient.create(route2);
-
-        var result = apiClient.getAll();
-        assertNotNull(result);
-        assertEquals(2, result.size());
-
-        // Clean up after test
-        apiClient.delete(id1);
-        apiClient.delete(id2);
+        @Test
+        void test(ApiSixProperty property) {
+            apiClient = new RouteApiClient(property);
+            var route1 = RouteRequest.builder()
+                    .uri("/*")
+                    .hosts(Set.of("test.s3.gabiacloud.com", "test.private.s3.gabiacloud.com"))
+                    .upstream(
+                            UpstreamRequest.builder().node("172.19.0.11:80", 1).build())
+                    .build();
+            id1 = apiClient.create(route1);
+            var route2 = RouteRequest.builder()
+                    .uris(Set.of("/test2", "/test3"))
+                    .host("test2.s3.gabiacloud.com")
+                    .upstream(UpstreamRequest.builder()
+                            .type("roundrobin")
+                            .node("172.19.0.12:80", 1)
+                            .node("172.19.0.13:80", 2)
+                            .build())
+                    .build();
+            id2 = apiClient.create(route2);
+            var result = apiClient.getAll();
+            assertNotNull(result);
+            assertEquals(2, result.size());
+        }
     }
 
-    @Test
+    @Nested
     @DisplayName("[Success] Delete Route by ID")
-    void deleteByIdTest(ApiSixProperty property) {
-        var apiClient = new RouteApiClient(property);
+    class DeleteRouteById {
+        private static RouteApiClient apiClient;
+        private static String id;
 
-        var route = RouteRequest.builder()
-                .uri("/*")
-                .hosts(Set.of("test.s3.gabiacloud.com", "test.private.s3.gabiacloud.com"))
-                .upstream(UpstreamRequest.builder().node("172.19.0.11:80", 1).build())
-                .build();
-
-        var id = apiClient.create(route);
-        apiClient.delete(id);
-
-        assertThrowsExactly(ApiSixException.class, () -> apiClient.getById(id));
+        @Test
+        void test(ApiSixProperty property) {
+            apiClient = new RouteApiClient(property);
+            var route = RouteRequest.builder()
+                    .uri("/*")
+                    .hosts(Set.of("test.s3.gabiacloud.com", "test.private.s3.gabiacloud.com"))
+                    .upstream(
+                            UpstreamRequest.builder().node("172.19.0.11:80", 1).build())
+                    .build();
+            id = apiClient.create(route);
+            apiClient.delete(id);
+            assertThrowsExactly(ApiSixException.class, () -> apiClient.getById(id));
+        }
     }
 }
