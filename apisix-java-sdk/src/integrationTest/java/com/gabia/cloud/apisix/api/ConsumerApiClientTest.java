@@ -11,102 +11,132 @@ import com.gabia.cloud.apisix.model.ConsumerRequest;
 import com.gabia.cloud.apisix.plugin.CORSPluginConfiguration;
 import com.gabia.cloud.apisix.property.ApiSixProperty;
 import java.util.Map;
+import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
 
 @ApiSixTest
 public class ConsumerApiClientTest {
 
-    @Test
+    @Nested
     @DisplayName("[Success] Create Consumer")
-    void createTest(ApiSixProperty property) {
-        var apiClient = new ConsumerApiClient(property);
+    class CreateConsumer {
 
-        var corsPlugin = CORSPluginConfiguration.builder()
-                .allowOrigin("127.0.0.1")
-                .allowMethods("GET,POST,PUT,DELETE")
-                .allowHeaders("Content-Type,Authorization")
-                .exposeHeaders("X-Total-Count")
-                .maxAge(600)
-                .build();
+        private static ConsumerApiClient apiClient;
 
-        var consumer = ConsumerRequest.builder()
-                .username("testuser")
-                .desc("Test Consumer")
-                .plugin(corsPlugin.getName(), corsPlugin)
-                .labels(Map.of("env", "test"))
-                .build();
+        private static final String username = "testuser";
 
-        try {
-            apiClient.create(consumer);
-        } catch (Exception e) {
-            fail();
+        @AfterAll
+        static void tearDown() {
+            apiClient.delete(username);
         }
 
-        // Clean up after test
-        apiClient.delete(consumer.getUsername());
+        @Test
+        void test(ApiSixProperty property) {
+            apiClient = new ConsumerApiClient(property);
+
+            var corsPlugin = CORSPluginConfiguration.builder()
+                    .allowOrigin("127.0.0.1")
+                    .allowMethods("GET,POST,PUT,DELETE")
+                    .allowHeaders("Content-Type,Authorization")
+                    .exposeHeaders("X-Total-Count")
+                    .maxAge(600)
+                    .build();
+
+            var consumer = ConsumerRequest.builder()
+                    .username(username)
+                    .desc("Test Consumer")
+                    .plugin(corsPlugin.getName(), corsPlugin)
+                    .labels(Map.of("env", "test"))
+                    .build();
+
+            try {
+                apiClient.create(consumer);
+            } catch (Exception e) {
+                fail();
+            }
+        }
     }
 
-    @Test
+    @Nested
     @DisplayName("[Success] Get Consumer by ID")
-    void getByIdTest(ApiSixProperty property) {
-        var apiClient = new ConsumerApiClient(property);
+    class GetConsumerById {
 
-        var username = "testuser";
-        var consumer = ConsumerRequest.builder().username(username).build();
+        private static ConsumerApiClient apiClient;
 
-        apiClient.create(consumer);
+        private static final String username = "testuser";
 
-        var result = apiClient.getById(username);
-        assertNotNull(result);
-        assertEquals(username, result.getUsername());
+        @AfterAll
+        static void tearDown() {
+            apiClient.delete(username);
+        }
 
-        // Clean up after test
-        apiClient.delete(username);
+        @Test
+        void test(ApiSixProperty property) {
+            apiClient = new ConsumerApiClient(property);
+
+            var consumer = ConsumerRequest.builder().username(username).build();
+
+            apiClient.create(consumer);
+
+            var result = apiClient.getById(username);
+            assertNotNull(result);
+            assertEquals(username, result.getUsername());
+        }
     }
 
-    @Test
+    @Nested
     @DisplayName("[Failure] Get Consumer by Non-Existent ID")
-    void getByIdNonExistentTest(ApiSixProperty property) {
-        var apiClient = new ConsumerApiClient(property);
+    class GetConsumerByNonExistentId {
+        private static ConsumerApiClient apiClient;
+        private static final String nonExistentUsername = "nonexistentuser";
 
-        var nonExistentUsername = "nonexistentuser";
-
-        assertThrowsExactly(ApiSixException.class, () -> apiClient.getById(nonExistentUsername));
+        @Test
+        void test(ApiSixProperty property) {
+            apiClient = new ConsumerApiClient(property);
+            assertThrowsExactly(ApiSixException.class, () -> apiClient.getById(nonExistentUsername));
+        }
     }
 
-    @Test
+    @Nested
     @DisplayName("[Success] Get All Consumers")
-    void getAllTest(ApiSixProperty property) {
-        var apiClient = new ConsumerApiClient(property);
+    class GetAllConsumers {
+        private static ConsumerApiClient apiClient;
+        private static final String username1 = "testuser1";
+        private static final String username2 = "testuser2";
 
-        var consumer1 = ConsumerRequest.builder().username("testuser1").build();
+        @AfterAll
+        static void tearDown() {
+            apiClient.delete(username1);
+            apiClient.delete(username2);
+        }
 
-        apiClient.create(consumer1);
-
-        var consumer2 = ConsumerRequest.builder().username("testuser2").build();
-
-        apiClient.create(consumer2);
-
-        var result = apiClient.getAll();
-        assertEquals(2, result.size());
-
-        // Clean up after test
-        apiClient.delete(consumer1.getUsername());
-        apiClient.delete(consumer2.getUsername());
+        @Test
+        void test(ApiSixProperty property) {
+            apiClient = new ConsumerApiClient(property);
+            var consumer1 = ConsumerRequest.builder().username(username1).build();
+            apiClient.create(consumer1);
+            var consumer2 = ConsumerRequest.builder().username(username2).build();
+            apiClient.create(consumer2);
+            var result = apiClient.getAll();
+            assertEquals(2, result.size());
+        }
     }
 
-    @Test
+    @Nested
     @DisplayName("[Success] Delete Consumer by ID")
-    void deleteTest(ApiSixProperty property) {
-        var apiClient = new ConsumerApiClient(property);
+    class DeleteConsumerById {
+        private static ConsumerApiClient apiClient;
+        private static final String username = "testuser";
 
-        var username = "testuser";
-        var consumer = ConsumerRequest.builder().username(username).build();
-
-        apiClient.create(consumer);
-        apiClient.delete(username);
-
-        assertThrowsExactly(ApiSixException.class, () -> apiClient.getById(username));
+        @Test
+        void test(ApiSixProperty property) {
+            apiClient = new ConsumerApiClient(property);
+            var consumer = ConsumerRequest.builder().username(username).build();
+            apiClient.create(consumer);
+            apiClient.delete(username);
+            assertThrowsExactly(ApiSixException.class, () -> apiClient.getById(username));
+        }
     }
 }
