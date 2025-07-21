@@ -18,3 +18,4 @@ dependencyResolutionManagement {
 }
 
 include("apisix-java-sdk")
+include("apisix-gcloud-s3gateway")
