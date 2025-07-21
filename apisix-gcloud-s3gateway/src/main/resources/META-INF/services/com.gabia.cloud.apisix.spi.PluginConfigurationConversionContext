@@ -1,0 +1,6 @@
+com.gabia.cloud.apisix.s3gateway.spi.AuthzGcloudCasbinPluginConfigurationConversionContext
+com.gabia.cloud.apisix.s3gateway.spi.AuthzGcloudTenantPluginConfigurationConversionContext
+com.gabia.cloud.apisix.s3gateway.spi.AwsS3MethodExtractorPluginConfigurationConversionContext
+com.gabia.cloud.apisix.s3gateway.spi.AwsSigv4AuthPluginConfigurationConversionContext
+com.gabia.cloud.apisix.s3gateway.spi.AwsSigv4SignPluginConfigurationConversionContext
+com.gabia.cloud.apisix.s3gateway.spi.CcUriRewritePluginConfigurationConversionContext
