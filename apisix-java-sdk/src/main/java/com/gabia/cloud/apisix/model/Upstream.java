@@ -11,7 +11,7 @@ import org.jspecify.annotations.Nullable;
 @Getter
 @ToString
 @NoArgsConstructor(force = true, access = AccessLevel.PRIVATE)
-public final class UpstreamResponse {
+public final class Upstream implements Identifiable, Labelable, Auditable {
 
     @Nullable private final String id;
 
@@ -49,7 +49,7 @@ public final class UpstreamResponse {
 
     @Nullable private final Map<String, Integer> nodes;
 
-    @Nullable private final UpstreamTLS tls;
+    @Nullable private final UpstreamTls tls;
 
     @Nullable private final Instant createTime;
 

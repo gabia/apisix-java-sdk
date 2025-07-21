@@ -1,0 +1,43 @@
+package com.gabia.cloud.apisix.model;
+
+import com.gabia.cloud.apisix.plugin.PluginConfiguration;
+import java.time.Instant;
+import java.util.Collection;
+import java.util.Map;
+import lombok.AccessLevel;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.ToString;
+import org.jspecify.annotations.NonNull;
+import org.jspecify.annotations.Nullable;
+
+@ToString
+@NoArgsConstructor(access = AccessLevel.PRIVATE)
+public final class ConsumerGroup implements Identifiable, PluginConfigurable {
+
+    @Getter
+    @NonNull private String id;
+
+    @NonNull private Map<String, PluginConfiguration> plugins;
+
+    @Getter
+    @NonNull private Instant createTime;
+
+    @Getter
+    @NonNull private Instant updateTime;
+
+    @Override
+    @NonNull public Collection<PluginConfiguration> getPlugins() {
+        return plugins.values();
+    }
+
+    @Override
+    @Nullable public PluginConfiguration getPlugin(@NonNull String name) {
+        return plugins.get(name);
+    }
+
+    @Override
+    public <T extends PluginConfiguration> @Nullable T getPlugin(@NonNull String name, @NonNull Class<T> clazz) {
+        return clazz.cast(plugins.get(name));
+    }
+}

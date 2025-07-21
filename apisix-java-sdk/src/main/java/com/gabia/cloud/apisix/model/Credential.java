@@ -1,0 +1,53 @@
+package com.gabia.cloud.apisix.model;
+
+import com.gabia.cloud.apisix.plugin.PluginConfiguration;
+import java.time.Instant;
+import java.util.Collection;
+import java.util.Map;
+import lombok.AccessLevel;
+import lombok.EqualsAndHashCode;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.ToString;
+import org.jspecify.annotations.NonNull;
+import org.jspecify.annotations.Nullable;
+
+@ToString
+@NoArgsConstructor(force = true, access = AccessLevel.PRIVATE)
+@EqualsAndHashCode(onlyExplicitlyIncluded = true, cacheStrategy = EqualsAndHashCode.CacheStrategy.LAZY)
+public final class Credential implements Identifiable, PluginConfigurable, Labelable, Auditable {
+
+    @Getter
+    @NonNull @EqualsAndHashCode.Include
+    private final String id;
+
+    @Getter
+    @Nullable private final String name;
+
+    @NonNull private final Map<String, PluginConfiguration> plugins;
+
+    @Getter
+    @Nullable private final String desc;
+
+    @Getter
+    @NonNull private final Map<String, String> labels;
+
+    @Getter
+    @NonNull private final Instant createTime;
+
+    @Getter
+    @NonNull private final Instant updateTime;
+
+    public @NonNull Collection<PluginConfiguration> getPlugins() {
+        return plugins.values();
+    }
+
+    public @Nullable PluginConfiguration getPlugin(@NonNull String name) {
+        return plugins.get(name);
+    }
+
+    @Override
+    public <T extends PluginConfiguration> @Nullable T getPlugin(@NonNull String name, @NonNull Class<T> clazz) {
+        return clazz.cast(plugins.get(name));
+    }
+}
