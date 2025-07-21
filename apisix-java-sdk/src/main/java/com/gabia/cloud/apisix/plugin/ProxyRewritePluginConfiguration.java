@@ -7,12 +7,16 @@ import lombok.AccessLevel;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.ToString;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
 @Getter
 @Builder
+@ToString
 @AllArgsConstructor(access = AccessLevel.PRIVATE)
+@NoArgsConstructor(access = AccessLevel.PRIVATE, force = true)
 public final class ProxyRewritePluginConfiguration implements PluginConfiguration {
 
     @Nullable private final String uri;
@@ -34,8 +38,11 @@ public final class ProxyRewritePluginConfiguration implements PluginConfiguratio
 
     @Getter
     @Builder
+    @ToString
     @AllArgsConstructor(access = AccessLevel.PRIVATE)
+    @NoArgsConstructor(access = AccessLevel.PRIVATE, force = true)
     public static final class HeadersConfiguration {
+
         @Nullable private Map<String, String> add;
 
         @Nullable private Map<String, String> set;

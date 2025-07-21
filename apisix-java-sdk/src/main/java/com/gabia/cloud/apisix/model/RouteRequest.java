@@ -1,6 +1,8 @@
 package com.gabia.cloud.apisix.model;
 
 import com.gabia.cloud.apisix.plugin.PluginConfiguration;
+import java.util.Collection;
+import java.util.HashMap;
 import java.util.Map;
 import java.util.Set;
 import lombok.AccessLevel;
@@ -8,6 +10,7 @@ import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Getter;
 import lombok.Singular;
+import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
 @Getter
@@ -21,16 +24,16 @@ public final class RouteRequest {
 
     @Nullable private final String desc;
 
+    @Singular
     @Nullable private final Map<String, String> labels;
 
-    private final int status;
+    @Nullable private final Integer status;
 
-    private final boolean enableWebsocket;
+    @Nullable private final Boolean enableWebsocket;
 
-    private final int priority;
+    @Nullable private final Integer priority;
 
-    @Nullable @Singular
-    private final Map<String, PluginConfiguration> plugins;
+    @Nullable private final Map<String, PluginConfiguration> plugins;
 
     @Nullable private final String filterFunction;
 
@@ -58,7 +61,55 @@ public final class RouteRequest {
 
     @Nullable private final String remoteAddr;
 
+    @Singular
     @Nullable private final Set<String> methods;
 
     @Nullable private final Timeout timeout;
+
+    public RouteRequest.@NonNull RouteRequestBuilder from(@NonNull Route route) {
+        return RouteRequest.builder()
+                .id(route.getId())
+                .name(route.getName())
+                .desc(route.getDesc())
+                .labels(route.getLabels())
+                .status(route.getStatus())
+                .enableWebsocket(route.isEnableWebsocket())
+                .priority(route.getPriority())
+                .plugins(route.getPlugins())
+                .filterFunction(route.getFilterFunction())
+                .scriptId(route.getScriptId())
+                .script(route.getScript())
+                .serviceId(route.getServiceId())
+                .pluginConfigId(route.getPluginConfigId())
+                .upstreamId(route.getUpstreamId())
+                .upstream(
+                        route.getUpstream() != null
+                                ? UpstreamRequest.from(route.getUpstream()).build()
+                                : null)
+                .hosts(route.getHosts())
+                .host(route.getHost())
+                .uri(route.getUri())
+                .uris(route.getUris())
+                .remoteAddrs(route.getRemoteAddrs())
+                .remoteAddr(route.getRemoteAddr())
+                .methods(route.getMethods())
+                .timeout(route.getTimeout());
+    }
+
+    public static final class RouteRequestBuilder {
+
+        private final Map<String, PluginConfiguration> plugins = new HashMap<>();
+
+        @NonNull public RouteRequestBuilder plugin(@NonNull PluginConfiguration configuration) {
+            plugins.put(configuration.getName(), configuration);
+            return this;
+        }
+
+        @NonNull public RouteRequestBuilder plugins(@NonNull Collection<? extends PluginConfiguration> plugins) {
+            for (PluginConfiguration configuration : plugins) {
+                this.plugins.put(configuration.getName(), configuration);
+            }
+            return this;
+        }
+    }
 }

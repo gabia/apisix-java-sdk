@@ -6,6 +6,7 @@ import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Getter;
 import lombok.Singular;
+import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
 @Getter
@@ -39,10 +40,9 @@ public final class UpstreamRequest {
 
     @Nullable private final Timeout timeout;
 
-    @Nullable private final String id;
-
     @Nullable private final String discoveryType;
 
+    @Singular
     @Nullable private final Map<String, String> labels;
 
     @Nullable private final UpstreamDiscoveryArguments discoveryArgs;
@@ -50,5 +50,27 @@ public final class UpstreamRequest {
     @Nullable @Singular
     private final Map<String, Integer> nodes;
 
-    @Nullable private final UpstreamTLS tls;
+    @Nullable private final UpstreamTls tls;
+
+    public static UpstreamRequest.@NonNull UpstreamRequestBuilder from(@NonNull Upstream upstream) {
+        return UpstreamRequest.builder()
+                .name(upstream.getName())
+                .description(upstream.getDescription())
+                .key(upstream.getKey())
+                .retries(upstream.getRetries())
+                .retryTimeout(upstream.getRetryTimeout())
+                .passHost(upstream.getPassHost())
+                .upstreamHost(upstream.getUpstreamHost())
+                .type(upstream.getType())
+                .hashOn(upstream.getHashOn())
+                .scheme(upstream.getScheme())
+                .serviceName(upstream.getServiceName())
+                .keepalivePool(upstream.getKeepalivePool())
+                .timeout(upstream.getTimeout())
+                .discoveryType(upstream.getDiscoveryType())
+                .labels(upstream.getLabels())
+                .discoveryArgs(upstream.getDiscoveryArgs())
+                .nodes(upstream.getNodes())
+                .tls(upstream.getTls());
+    }
 }

@@ -1,0 +1,3 @@
+com.gabia.cloud.apisix.spi.BasicAuthPluginConfigurationConversionContext
+com.gabia.cloud.apisix.spi.CORSPluginConfigurationConversionContext
+com.gabia.cloud.apisix.spi.ProxyRewritePluginConfigurationContext

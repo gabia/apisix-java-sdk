@@ -29,7 +29,7 @@ dependencies {
     compileOnly("org.slf4j:slf4j-api")
 
     implementation(platform(libs.jackson.bom))
-    implementation("com.fasterxml.jackson.core:jackson-databind")
+    api("com.fasterxml.jackson.core:jackson-databind")
     implementation("com.fasterxml.jackson.datatype:jackson-datatype-jsr310")
 
     testImplementation(platform("org.junit:junit-bom:5.13.3"))
@@ -47,6 +47,8 @@ testing {
                 implementation(platform(libs.jackson.bom))
                 implementation("com.fasterxml.jackson.core:jackson-databind")
                 implementation("com.fasterxml.jackson.datatype:jackson-datatype-jsr310")
+
+                implementation("io.github.cdimascio:dotenv-java:3.2.0")
             }
         }
     }

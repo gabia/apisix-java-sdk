@@ -5,15 +5,19 @@ import lombok.AccessLevel;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.ToString;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
 @Getter
 @Builder
+@ToString
 @AllArgsConstructor(access = AccessLevel.PRIVATE)
-public final class CORSPluginConfiguration implements PluginConfiguration {
+@NoArgsConstructor(access = AccessLevel.PRIVATE, force = true)
+public final class CorsPluginConfiguration implements PluginConfiguration {
 
-    @Nullable private final String allowOrigin;
+    @Nullable private final String allowOrigins;
 
     @Nullable private final String allowMethods;
 
@@ -23,7 +27,7 @@ public final class CORSPluginConfiguration implements PluginConfiguration {
 
     @Nullable private final Integer maxAge;
 
-    @Nullable private final Boolean allowCredentials;
+    @Nullable private final Boolean allowCredential;
 
     @Nullable private final List<String> allowOriginsByRegex;
 
