@@ -13,7 +13,7 @@ include:
     - .gradle_interm_task
   variables:
     USE_EXTERNAL_APISIX: "true"
-    TEST_APISIX_HOST: "apisix:9180"
+    TEST_APISIX_HOST: "http://apisix:9180"
   script:
     - ${GRADLE_EXE} integrationTest
   artifacts:

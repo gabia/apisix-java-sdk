@@ -11,7 +11,7 @@ import org.jspecify.annotations.Nullable;
 @Builder
 @AllArgsConstructor(access = AccessLevel.PRIVATE)
 @NoArgsConstructor(force = true, access = AccessLevel.PRIVATE)
-public final class UpstreamTLS {
+public final class UpstreamTls {
 
     private final boolean verify;
 

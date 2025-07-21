@@ -1,7 +1,8 @@
 package com.gabia.cloud.apisix.model;
 
-import com.fasterxml.jackson.databind.JsonNode;
+import com.gabia.cloud.apisix.plugin.PluginConfiguration;
 import java.time.Instant;
+import java.util.Collection;
 import java.util.Map;
 import java.util.Set;
 import lombok.AccessLevel;
@@ -12,60 +13,98 @@ import lombok.ToString;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
-@Getter
 @ToString
 @NoArgsConstructor(force = true, access = AccessLevel.PRIVATE)
 @EqualsAndHashCode(onlyExplicitlyIncluded = true, cacheStrategy = EqualsAndHashCode.CacheStrategy.LAZY)
-public final class RouteResponse {
+public final class Route implements Identifiable, PluginConfigurable, Labelable, Auditable {
 
+    @Getter
     @NonNull @EqualsAndHashCode.Include
     private final String id;
 
+    @Getter
     @Nullable private final String name;
 
+    @Getter
     @Nullable private final String desc;
 
+    @Getter
     @Nullable private final Map<String, String> labels;
 
+    @Getter
     private final int status;
 
+    @Getter
     private final boolean enableWebsocket;
 
+    @Getter
     private final int priority;
 
-    @Nullable private final Map<String, JsonNode> plugins;
+    @NonNull private final Map<String, PluginConfiguration> plugins;
 
+    @Getter
     @Nullable private final String filterFunction;
 
+    @Getter
     @Nullable private final String scriptId;
 
+    @Getter
     @Nullable private final String script;
 
+    @Getter
     @Nullable private final String serviceId;
 
+    @Getter
     @Nullable private final String pluginConfigId;
 
+    @Getter
     @Nullable private final String upstreamId;
 
-    @Nullable private final UpstreamResponse upstream;
+    @Getter
+    @Nullable private final Upstream upstream;
 
+    @Getter
     @Nullable private final Set<String> hosts;
 
+    @Getter
     @Nullable private final String host;
 
+    @Getter
     @Nullable private final String uri;
 
+    @Getter
     @Nullable private final Set<String> uris;
 
+    @Getter
     @Nullable private final Set<String> remoteAddrs;
 
+    @Getter
     @Nullable private final String remoteAddr;
 
+    @Getter
     @Nullable private final Set<String> methods;
 
+    @Getter
     @Nullable private final Timeout timeout;
 
+    @Getter
     @NonNull private final Instant createTime;
 
+    @Getter
     @NonNull private final Instant updateTime;
+
+    @Override
+    public @NonNull Collection<? extends PluginConfiguration> getPlugins() {
+        return plugins.values();
+    }
+
+    @Override
+    public @Nullable PluginConfiguration getPlugin(@NonNull String name) {
+        return plugins.get(name);
+    }
+
+    @Override
+    public @Nullable <T extends PluginConfiguration> T getPlugin(@NonNull String name, @NonNull Class<T> clazz) {
+        return clazz.cast(plugins.get(name));
+    }
 }

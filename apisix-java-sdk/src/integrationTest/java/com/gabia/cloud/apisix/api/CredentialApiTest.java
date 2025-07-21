@@ -1,0 +1,247 @@
+package com.gabia.cloud.apisix.api;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertThrowsExactly;
+
+import com.gabia.cloud.apisix.annotation.ApiSixTest;
+import com.gabia.cloud.apisix.exception.ApiSixException;
+import com.gabia.cloud.apisix.model.Consumer;
+import com.gabia.cloud.apisix.model.ConsumerRequest;
+import com.gabia.cloud.apisix.model.CredentialRequest;
+import com.gabia.cloud.apisix.plugin.BasicAuthPluginConfiguration;
+import java.util.Map;
+import java.util.NoSuchElementException;
+import java.util.stream.StreamSupport;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Nested;
+import org.junit.jupiter.api.Test;
+
+@ApiSixTest
+final class CredentialApiTest {
+
+    @Nested
+    @DisplayName("[Success] Create Credential")
+    final class CreateCredential {
+
+        private ConsumerApi consumerApi;
+
+        private CredentialApi api;
+
+        private Consumer consumer;
+
+        @BeforeEach
+        void beforeEach(ConsumerApi consumerApi, CredentialApi api) {
+            this.consumerApi = consumerApi;
+            this.api = api;
+
+            var request = ConsumerRequest.builder()
+                    .username("test_consumer")
+                    .desc("This is a test consumer")
+                    .label("env", "test")
+                    .build();
+            consumer = consumerApi.apply(request);
+        }
+
+        @AfterEach
+        void afterEach() {
+            try {
+                consumerApi.delete(consumer);
+            } catch (NoSuchElementException | ApiSixException ignored) {
+                // Ignore exception during cleanup
+            }
+        }
+
+        @Test
+        void test() {
+
+            var basicAuthPlugin = BasicAuthPluginConfiguration.builder()
+                    .username("test")
+                    .password("test")
+                    .build();
+            var credential = CredentialRequest.builder()
+                    .name("test-credential")
+                    .plugin(basicAuthPlugin)
+                    .desc("This is a test credential")
+                    .label("env", "test")
+                    .build();
+
+            api.apply(consumer, "test-credential", credential);
+        }
+    }
+
+    @Nested
+    @DisplayName("[Success] Find Credential by ID")
+    final class FindCredentialById {
+        private static final String CONSUMER_NAME = "testuser";
+
+        private ConsumerApi consumerApi;
+
+        private CredentialApi api;
+
+        private Consumer consumer;
+
+        @BeforeEach
+        void beforeEach(ConsumerApi consumerApi, CredentialApi api) {
+            this.consumerApi = consumerApi;
+            this.api = api;
+
+            var request = ConsumerRequest.builder()
+                    .username(CONSUMER_NAME)
+                    .desc("This is a test consumer")
+                    .label("env", "test")
+                    .build();
+            consumer = consumerApi.apply(request);
+        }
+
+        @AfterEach
+        void afterEach() {
+            try {
+                consumerApi.delete(consumer);
+            } catch (NoSuchElementException | ApiSixException ignored) {
+            }
+        }
+
+        @Test
+        void test() {
+
+            var basicAuth = BasicAuthPluginConfiguration.builder()
+                    .username("test")
+                    .password("test")
+                    .build();
+            var credential = CredentialRequest.builder()
+                    .name("test_credential")
+                    .plugin(basicAuth)
+                    .desc("This is a test credential")
+                    .label("env", "test")
+                    .build();
+
+            api.apply(consumer, "test-credential", credential);
+            var result = api.findById(consumer, "test-credential");
+
+            assertEquals(credential.getName(), result.getName());
+            assertEquals(credential.getDesc(), result.getDesc());
+            assertEquals(credential.getLabels(), result.getLabels());
+
+            var basicAuthActual = result.getPlugin("basic-auth", BasicAuthPluginConfiguration.class);
+            assertNotNull(basicAuthActual);
+            assertEquals(basicAuth.getUsername(), basicAuthActual.getUsername());
+            assertEquals(basicAuth.getPassword(), basicAuthActual.getPassword());
+        }
+    }
+
+    @Nested
+    @DisplayName("[Success] Get All Credentials")
+    class FindAllCredentials {
+
+        private ConsumerApi consumerApi;
+
+        private CredentialApi api;
+
+        private Consumer consumer;
+
+        @BeforeEach
+        void beforeEach(ConsumerApi consumerApi, CredentialApi api) {
+            this.consumerApi = consumerApi;
+            this.api = api;
+
+            var request = ConsumerRequest.builder()
+                    .username("test_consumer")
+                    .desc("This is a test consumer")
+                    .label("env", "test")
+                    .build();
+            consumer = consumerApi.apply(request);
+        }
+
+        @AfterEach
+        void afterEach() {
+            try {
+                consumerApi.delete(consumer);
+            } catch (NoSuchElementException | ApiSixException ignored) {
+                // Ignore exception during cleanup
+            }
+        }
+
+        @Test
+        void test() {
+
+            var plugin = BasicAuthPluginConfiguration.builder()
+                    .username("test")
+                    .password("test")
+                    .build();
+            var credential1 = CredentialRequest.builder()
+                    .name("test-credential-1")
+                    .plugin(plugin)
+                    .desc("This is a test credential 1")
+                    .labels(Map.of("env", "test"))
+                    .build();
+            var credential2 = CredentialRequest.builder()
+                    .name("test-credential-2")
+                    .plugin(plugin)
+                    .desc("This is a test credential 2")
+                    .labels(Map.of("env", "test"))
+                    .build();
+
+            api.apply(consumer, "test-credential-1", credential1);
+            api.apply(consumer, "test-credential-2", credential2);
+
+            var result = StreamSupport.stream(api.findAll(consumer).spliterator(), false)
+                    .toList();
+            assertEquals(2, result.size());
+        }
+    }
+
+    @Nested
+    @DisplayName("[Success] Delete Credential")
+    class DeleteCredential {
+
+        private ConsumerApi consumerApi;
+
+        private CredentialApi api;
+
+        private Consumer consumer;
+
+        @BeforeEach
+        void beforeEach(ConsumerApi consumerApi, CredentialApi api) {
+            this.consumerApi = consumerApi;
+            this.api = api;
+
+            var request = ConsumerRequest.builder()
+                    .username("test_consumer")
+                    .desc("This is a test consumer")
+                    .label("env", "test")
+                    .build();
+            consumer = consumerApi.apply(request);
+
+            var plugin = BasicAuthPluginConfiguration.builder()
+                    .username("test")
+                    .password("test")
+                    .build();
+            var credential = CredentialRequest.builder()
+                    .name("test-credential")
+                    .plugin(plugin)
+                    .desc("This is a test credential")
+                    .labels(Map.of("env", "test"))
+                    .build();
+
+            api.apply(consumer, "test-credential", credential);
+        }
+
+        @AfterEach
+        void afterEach() {
+            try {
+                consumerApi.delete(consumer);
+            } catch (NoSuchElementException | ApiSixException ignored) {
+                // Ignore exception during cleanup
+            }
+        }
+
+        @Test
+        void test() {
+            api.delete(consumer, "test-credential");
+            assertThrowsExactly(NoSuchElementException.class, () -> api.findById(consumer, "test-credential"));
+        }
+    }
+}
