@@ -8,6 +8,7 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.ToString;
 import org.jspecify.annotations.NonNull;
+import org.jspecify.annotations.Nullable;
 
 @Getter
 @Builder
@@ -16,11 +17,12 @@ import org.jspecify.annotations.NonNull;
 @AllArgsConstructor(access = AccessLevel.PRIVATE)
 public final class AwsSigv4SignPluginConfiguration implements PluginConfiguration {
 
-    @NonNull private String upstreamId;
+    @Nullable
+    private String upstreamId;
 
-    @NonNull private String accessKey;
+    @Nullable private String accessKey;
 
-    @NonNull private String secretKey;
+    @Nullable private String secretKey;
 
     @NonNull @Override
     public String getName() {
