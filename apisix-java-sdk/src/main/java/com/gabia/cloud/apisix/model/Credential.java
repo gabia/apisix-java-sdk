@@ -30,7 +30,7 @@ public final class Credential implements Identifiable, PluginConfigurable, Label
     @Nullable private final String desc;
 
     @Getter
-    @NonNull private final Map<String, String> labels;
+    @Nullable private final Map<String, String> labels;
 
     @Getter
     @NonNull private final Instant createTime;
