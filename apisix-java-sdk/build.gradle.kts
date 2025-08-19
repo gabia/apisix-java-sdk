@@ -25,9 +25,6 @@ dependencies {
     implementation(platform(libs.jackson.bom))
     implementation("com.fasterxml.jackson.core:jackson-databind")
     implementation("com.fasterxml.jackson.datatype:jackson-datatype-jsr310")
-
-    testImplementation(platform("org.junit:junit-bom:5.13.4"))
-    testImplementation("org.junit.jupiter:junit-jupiter")
 }
 
 publishing {
@@ -40,6 +37,10 @@ publishing {
 
 testing {
     suites {
+        val test by getting(JvmTestSuite::class) {
+            useJUnitJupiter("5.13.4")
+        }
+
         val integrationTest by getting(JvmTestSuite::class) {
             dependencies {
                 implementation(platform(libs.testcontainers.bom))
