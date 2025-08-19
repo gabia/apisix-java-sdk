@@ -20,6 +20,4 @@ dependencies {
     compileOnly(libs.jspecify)
 
     implementation(project(":apisix-java-sdk"))
-
-    compileOnly(platform(libs.jackson.bom))
 }
