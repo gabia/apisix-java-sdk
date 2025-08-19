@@ -29,7 +29,7 @@ dependencies {
     compileOnly("org.slf4j:slf4j-api")
 
     implementation(platform(libs.jackson.bom))
-    api("com.fasterxml.jackson.core:jackson-databind")
+    implementation("com.fasterxml.jackson.core:jackson-databind")
     implementation("com.fasterxml.jackson.datatype:jackson-datatype-jsr310")
 
     testImplementation(platform("org.junit:junit-bom:5.13.4"))
