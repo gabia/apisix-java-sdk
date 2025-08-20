@@ -149,7 +149,7 @@ public final class UpstreamApi {
      * @throws ApiSixException if the request fails for any reason, including network issues or server errors
      */
     public void delete(@NonNull Identifiable entity) {
-        var request = property.newRequest(BASE_PATH.resolve("upstream/" + entity.getId()))
+        var request = property.newRequest(BASE_PATH.resolve("upstreams/" + entity.getId()))
                 .DELETE()
                 .build();
 
