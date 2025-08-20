@@ -5,7 +5,8 @@ import com.gabia.cloud.apisix.s3gateway.plugin.UserurlAuthPluginConfiguration;
 import com.gabia.cloud.apisix.spi.PluginConfigurationConversionContext;
 import org.jspecify.annotations.NonNull;
 
-public final class UserurlAuthPluginConfigurationConversionContext implements PluginConfigurationConversionContext<UserurlAuthPluginConfiguration> {
+public final class UserurlAuthPluginConfigurationConversionContext
+        implements PluginConfigurationConversionContext<UserurlAuthPluginConfiguration> {
 
     @Override
     public @NonNull String getName() {
