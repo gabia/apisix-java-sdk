@@ -87,7 +87,7 @@ public final class UpstreamApi {
         HttpRequest request;
         try {
             request = property.newRequest(BASE_PATH.resolve("upstreams"))
-                    .PUT(new JacksonBodyPublisher(mapper, upstream))
+                    .POST(new JacksonBodyPublisher(mapper, upstream))
                     .build();
         } catch (JsonProcessingException e) {
             throw new ApiSixException(e);
