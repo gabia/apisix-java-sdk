@@ -86,7 +86,7 @@ public final class ServiceApi {
         try {
             request = properties
                     .newRequest(BASE_PATH.resolve("services"))
-                    .PUT(new JacksonBodyPublisher(mapper, service))
+                    .POST(new JacksonBodyPublisher(mapper, service))
                     .build();
         } catch (JsonProcessingException e) {
             throw new ApiSixException(e);
