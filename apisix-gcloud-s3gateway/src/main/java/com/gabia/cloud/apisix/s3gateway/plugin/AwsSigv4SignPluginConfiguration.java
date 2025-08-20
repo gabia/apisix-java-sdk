@@ -17,8 +17,7 @@ import org.jspecify.annotations.Nullable;
 @AllArgsConstructor(access = AccessLevel.PRIVATE)
 public final class AwsSigv4SignPluginConfiguration implements PluginConfiguration {
 
-    @Nullable
-    private String upstreamId;
+    @Nullable private String upstreamId;
 
     @Nullable private String accessKey;
 
