@@ -7,6 +7,8 @@ import com.gabia.cloud.apisix.api.ConsumerApi;
 import com.gabia.cloud.apisix.api.ConsumerGroupApi;
 import com.gabia.cloud.apisix.api.CredentialApi;
 import com.gabia.cloud.apisix.api.RouteApi;
+import com.gabia.cloud.apisix.api.ServiceApi;
+import com.gabia.cloud.apisix.api.UpstreamApi;
 import com.gabia.cloud.apisix.component.ApiSixRequestExecutor;
 import com.gabia.cloud.apisix.component.PluginConfigurationModule;
 import com.gabia.cloud.apisix.property.ApiSixProperty;
@@ -31,7 +33,9 @@ public final class ApiSixComponentResolver implements BeforeAllCallback, Paramet
             ConsumerApi.class,
             ConsumerGroupApi.class,
             CredentialApi.class,
-            RouteApi.class);
+            RouteApi.class,
+            ServiceApi.class,
+            UpstreamApi.class);
 
     @Override
     public void beforeAll(ExtensionContext context) throws Exception {
@@ -61,6 +65,12 @@ public final class ApiSixComponentResolver implements BeforeAllCallback, Paramet
 
         var routeApi = new RouteApi(property, mapper, executor);
         store.put(RouteApi.class, routeApi);
+
+        var serviceApi = new ServiceApi(property, mapper, executor);
+        store.put(ServiceApi.class, serviceApi);
+
+        var upstreamApi = new UpstreamApi(property, mapper, executor);
+        store.put(UpstreamApi.class, upstreamApi);
     }
 
     @Override
