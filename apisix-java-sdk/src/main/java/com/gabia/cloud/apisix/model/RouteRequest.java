@@ -35,7 +35,7 @@ public final class RouteRequest {
 
     @Nullable private final Map<String, PluginConfiguration> plugins;
 
-    @Nullable private final String filterFunction;
+    @Nullable private final String filterFunc;
 
     @Nullable private final String scriptId;
 
@@ -76,7 +76,7 @@ public final class RouteRequest {
                 .enableWebsocket(route.isEnableWebsocket())
                 .priority(route.getPriority())
                 .plugins(route.getPlugins())
-                .filterFunction(route.getFilterFunction())
+                .filterFunc(route.getFilterFunc())
                 .scriptId(route.getScriptId())
                 .script(route.getScript())
                 .serviceId(route.getServiceId())
