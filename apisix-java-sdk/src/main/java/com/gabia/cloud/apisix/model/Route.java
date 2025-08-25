@@ -43,7 +43,7 @@ public final class Route implements Identifiable, PluginConfigurable, Labelable,
     @NonNull private final Map<String, PluginConfiguration> plugins;
 
     @Getter
-    @Nullable private final String filterFunction;
+    @Nullable private final String filterFunc;
 
     @Getter
     @Nullable private final String scriptId;
