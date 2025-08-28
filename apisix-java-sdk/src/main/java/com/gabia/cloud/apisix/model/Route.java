@@ -3,6 +3,7 @@ package com.gabia.cloud.apisix.model;
 import com.gabia.cloud.apisix.plugin.PluginConfiguration;
 import java.time.Instant;
 import java.util.Collection;
+import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import lombok.AccessLevel;
@@ -44,6 +45,9 @@ public final class Route implements Identifiable, PluginConfigurable, Labelable,
 
     @Getter
     @Nullable private final String filterFunc;
+
+    @Getter
+    @Nullable private final List<Object> vars;
 
     @Getter
     @Nullable private final String scriptId;
