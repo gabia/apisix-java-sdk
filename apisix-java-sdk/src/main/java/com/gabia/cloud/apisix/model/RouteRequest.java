@@ -3,6 +3,7 @@ package com.gabia.cloud.apisix.model;
 import com.gabia.cloud.apisix.plugin.PluginConfiguration;
 import java.util.Collection;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import lombok.AccessLevel;
@@ -36,6 +37,8 @@ public final class RouteRequest {
     @Nullable private final Map<String, PluginConfiguration> plugins;
 
     @Nullable private final String filterFunc;
+
+    @Nullable private final List<Object> vars;
 
     @Nullable private final String scriptId;
 
@@ -77,6 +80,7 @@ public final class RouteRequest {
                 .priority(route.getPriority())
                 .plugins(route.getPlugins())
                 .filterFunc(route.getFilterFunc())
+                .vars(route.getVars())
                 .scriptId(route.getScriptId())
                 .script(route.getScript())
                 .serviceId(route.getServiceId())
