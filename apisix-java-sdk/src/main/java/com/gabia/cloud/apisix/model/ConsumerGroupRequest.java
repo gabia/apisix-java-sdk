@@ -27,7 +27,7 @@ public final class ConsumerGroupRequest {
 
         private final Map<String, PluginConfiguration> plugins = new HashMap<>();
 
-        public ConsumerGroupRequestBuilder plugins(@NonNull Collection<? extends PluginConfiguration> configurations) {
+        @NonNull public ConsumerGroupRequestBuilder plugins(@NonNull Collection<? extends PluginConfiguration> configurations) {
             for (PluginConfiguration configuration : configurations) {
                 plugins.put(configuration.getName(), configuration);
             }
@@ -36,6 +36,11 @@ public final class ConsumerGroupRequest {
 
         @NonNull public ConsumerGroupRequestBuilder plugin(@NonNull PluginConfiguration configuration) {
             plugins.put(configuration.getName(), configuration);
+            return this;
+        }
+
+        @NonNull public ConsumerGroupRequestBuilder clearPlugins() {
+            plugins.clear();
             return this;
         }
     }

@@ -51,5 +51,10 @@ public final class ConsumerRequest {
             }
             return this;
         }
+
+        @NonNull public ConsumerRequestBuilder clearPlugins() {
+            plugins.clear();
+            return this;
+        }
     }
 }
