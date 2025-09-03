@@ -115,5 +115,10 @@ public final class RouteRequest {
             }
             return this;
         }
+
+        @NonNull public RouteRequestBuilder clearPlugins() {
+            plugins.clear();
+            return this;
+        }
     }
 }

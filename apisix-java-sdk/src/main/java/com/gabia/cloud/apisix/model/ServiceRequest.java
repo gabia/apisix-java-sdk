@@ -68,5 +68,10 @@ public final class ServiceRequest {
             }
             return this;
         }
+
+        @NonNull public ServiceRequestBuilder clearPlugins() {
+            plugins.clear();
+            return this;
+        }
     }
 }

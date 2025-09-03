@@ -50,5 +50,10 @@ public final class CredentialRequest implements Named {
             }
             return this;
         }
+
+        public @NonNull CredentialRequestBuilder clearPlugins() {
+            plugins.clear();
+            return this;
+        }
     }
 }
