@@ -110,8 +110,8 @@ public final class RouteRequest {
         }
 
         @NonNull public RouteRequestBuilder plugins(@NonNull Collection<? extends PluginConfiguration> plugins) {
-            for (PluginConfiguration configuration : plugins) {
-                this.plugins.put(configuration.getName(), configuration);
+            for (var plugin : plugins) {
+                this.plugins.put(plugin.getName(), plugin);
             }
             return this;
         }
