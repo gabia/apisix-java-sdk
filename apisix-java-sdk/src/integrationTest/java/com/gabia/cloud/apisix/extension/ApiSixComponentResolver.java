@@ -6,6 +6,7 @@ import com.fasterxml.jackson.databind.PropertyNamingStrategies;
 import com.gabia.cloud.apisix.api.ConsumerApi;
 import com.gabia.cloud.apisix.api.ConsumerGroupApi;
 import com.gabia.cloud.apisix.api.CredentialApi;
+import com.gabia.cloud.apisix.api.PluginConfigApi;
 import com.gabia.cloud.apisix.api.RouteApi;
 import com.gabia.cloud.apisix.api.ServiceApi;
 import com.gabia.cloud.apisix.api.UpstreamApi;
@@ -35,7 +36,8 @@ public final class ApiSixComponentResolver implements BeforeAllCallback, Paramet
             CredentialApi.class,
             RouteApi.class,
             ServiceApi.class,
-            UpstreamApi.class);
+            UpstreamApi.class,
+            PluginConfigApi.class);
 
     @Override
     public void beforeAll(ExtensionContext context) throws Exception {
@@ -71,6 +73,9 @@ public final class ApiSixComponentResolver implements BeforeAllCallback, Paramet
 
         var upstreamApi = new UpstreamApi(property, mapper, executor);
         store.put(UpstreamApi.class, upstreamApi);
+
+        var pluginConfigApi = new PluginConfigApi(property, mapper, executor);
+        store.put(PluginConfigApi.class, pluginConfigApi);
     }
 
     @Override
