@@ -22,4 +22,7 @@ dependencies {
     compileOnly(libs.jspecify)
 
     implementation(project(":apisix-java-sdk"))
+
+    implementation(platform(libs.jackson.bom))
+    compileOnly("com.fasterxml.jackson.core:jackson-annotations")
 }
