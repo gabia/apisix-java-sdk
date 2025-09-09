@@ -15,11 +15,10 @@ import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
 
 @ApiSixTest
-final class PluginConfigurationTest {
+final class ProxyRewritePluginConfigurationTest {
 
     @Nested
-    @DisplayName("proxy-rewrite")
-    final class ProxyRewriteConfig {
+    final class AddProxyRewriteConfig {
 
         private Route route;
 
@@ -38,6 +37,7 @@ final class PluginConfigurationTest {
         }
 
         @Test
+        @DisplayName("[Success] add proxy-rewrite")
         void test() {
 
             var config = ProxyRewritePluginConfiguration.builder()
