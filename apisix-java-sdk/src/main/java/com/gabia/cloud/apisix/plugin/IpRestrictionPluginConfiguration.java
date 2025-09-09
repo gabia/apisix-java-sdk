@@ -17,7 +17,7 @@ import org.jspecify.annotations.Nullable;
 @ToString
 @AllArgsConstructor(access = AccessLevel.PRIVATE)
 @NoArgsConstructor(access = AccessLevel.PRIVATE, force = true)
-public final class IpRestrictionsPluginConfiguration implements PluginConfiguration {
+public final class IpRestrictionPluginConfiguration implements PluginConfiguration {
 
     @Nullable @Singular
     @JsonProperty("whitelist")
@@ -33,6 +33,6 @@ public final class IpRestrictionsPluginConfiguration implements PluginConfigurat
 
     @Override
     public @NonNull String getName() {
-        return "ip-restrictions";
+        return "ip-restriction";
     }
 }
