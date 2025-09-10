@@ -1,5 +1,6 @@
 package com.gabia.cloud.apisix.s3gateway.plugin;
 
+import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.gabia.cloud.apisix.plugin.PluginConfiguration;
 import java.util.List;
@@ -36,6 +37,7 @@ public final class GcloudSubnetRestrictionPluginConfiguration implements PluginC
     @Getter
     @Builder
     @ToString
+    @JsonInclude(JsonInclude.Include.NON_EMPTY)
     @NoArgsConstructor(access = AccessLevel.PRIVATE)
     @AllArgsConstructor(access = AccessLevel.PRIVATE)
     public static final class Rule {

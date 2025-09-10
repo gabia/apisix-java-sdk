@@ -1,5 +1,6 @@
 package com.gabia.cloud.apisix.plugin;
 
+import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import java.util.Set;
 import lombok.AccessLevel;
@@ -15,6 +16,7 @@ import org.jspecify.annotations.Nullable;
 @Getter
 @Builder
 @ToString
+@JsonInclude(JsonInclude.Include.NON_EMPTY)
 @AllArgsConstructor(access = AccessLevel.PRIVATE)
 @NoArgsConstructor(access = AccessLevel.PRIVATE, force = true)
 public final class IpRestrictionPluginConfiguration implements PluginConfiguration {
