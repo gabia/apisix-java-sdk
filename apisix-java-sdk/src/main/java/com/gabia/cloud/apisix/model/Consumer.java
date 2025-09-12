@@ -25,10 +25,10 @@ public final class Consumer implements UserNamed, PluginConfigurable, Labelable,
     @Getter
     @Nullable private String groupId;
 
-    @Nullable private Map<String, PluginConfiguration> plugins;
+    @NonNull private Map<String, PluginConfiguration> plugins = Collections.emptyMap();
 
     @Getter
-    @Nullable private Map<String, String> labels;
+    @NonNull private Map<String, String> labels = Collections.emptyMap();
 
     @Getter
     @Nullable private String desc;
@@ -41,16 +41,16 @@ public final class Consumer implements UserNamed, PluginConfigurable, Labelable,
 
     @Override
     public @NonNull Collection<PluginConfiguration> getPlugins() {
-        return plugins != null ? plugins.values() : Collections.emptyList();
+        return plugins.values();
     }
 
     @Override
     public @Nullable PluginConfiguration getPlugin(@NonNull String name) {
-        return plugins != null ? plugins.get(name) : null;
+        return plugins.get(name);
     }
 
     @Override
     public <T extends PluginConfiguration> @Nullable T getPlugin(@NonNull String name, @NonNull Class<T> clazz) {
-        return plugins != null ? clazz.cast(plugins.get(name)) : null;
+        return clazz.cast(plugins.get(name));
     }
 }

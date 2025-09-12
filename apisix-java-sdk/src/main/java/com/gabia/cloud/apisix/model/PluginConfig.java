@@ -4,6 +4,7 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 import com.gabia.cloud.apisix.plugin.PluginConfiguration;
 import java.time.ZonedDateTime;
 import java.util.Collection;
+import java.util.Collections;
 import java.util.Map;
 import lombok.AccessLevel;
 import lombok.EqualsAndHashCode;
@@ -27,9 +28,9 @@ public final class PluginConfig implements Identifiable, PluginConfigurable, Lab
     private String description;
 
     @Getter
-    @Nullable private Map<String, String> labels;
+    @NonNull private Map<String, String> labels = Collections.emptyMap();
 
-    @NonNull private Map<String, PluginConfiguration> plugins;
+    @NonNull private Map<String, PluginConfiguration> plugins = Collections.emptyMap();
 
     @NonNull @JsonProperty("create_time")
     private ZonedDateTime createdTime;

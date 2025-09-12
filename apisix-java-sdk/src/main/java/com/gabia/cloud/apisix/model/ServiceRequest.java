@@ -1,6 +1,5 @@
 package com.gabia.cloud.apisix.model;
 
-import com.fasterxml.jackson.annotation.JsonInclude;
 import com.gabia.cloud.apisix.plugin.PluginConfiguration;
 import java.util.Collection;
 import java.util.HashMap;
@@ -18,7 +17,6 @@ import org.jspecify.annotations.Nullable;
 @Getter
 @Builder
 @ToString
-@JsonInclude(JsonInclude.Include.NON_EMPTY)
 @AllArgsConstructor(access = AccessLevel.PRIVATE)
 public final class ServiceRequest {
 

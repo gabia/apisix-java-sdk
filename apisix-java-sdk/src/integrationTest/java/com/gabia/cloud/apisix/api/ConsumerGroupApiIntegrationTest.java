@@ -31,10 +31,39 @@ final class ConsumerGroupApiIntegrationTest {
         void beforeEach(ConsumerGroupApi api) {
             this.api = api;
 
-            groups.add(api.apply("test-group-1", ConsumerGroupRequest.builder().build()));
-            groups.add(api.apply("test-group-2", ConsumerGroupRequest.builder().build()));
-            groups.add(api.apply("test-group-3", ConsumerGroupRequest.builder().build()));
-            groups.add(api.apply("test-group-4", ConsumerGroupRequest.builder().build()));
+            groups.add(api.apply(
+                    "test-group-1",
+                    ConsumerGroupRequest.builder()
+                            .plugin(BasicAuthPluginConfiguration.builder()
+                                    .username("test-user")
+                                    .password("password")
+                                    .build())
+                            .build()));
+
+            groups.add(api.apply(
+                    "test-group-2",
+                    ConsumerGroupRequest.builder()
+                            .plugin(BasicAuthPluginConfiguration.builder()
+                                    .username("test-user")
+                                    .password("password")
+                                    .build())
+                            .build()));
+            groups.add(api.apply(
+                    "test-group-3",
+                    ConsumerGroupRequest.builder()
+                            .plugin(BasicAuthPluginConfiguration.builder()
+                                    .username("test-user")
+                                    .password("password")
+                                    .build())
+                            .build()));
+            groups.add(api.apply(
+                    "test-group-4",
+                    ConsumerGroupRequest.builder()
+                            .plugin(BasicAuthPluginConfiguration.builder()
+                                    .username("test-user")
+                                    .password("password")
+                                    .build())
+                            .build()));
         }
 
         @Test
@@ -59,7 +88,14 @@ final class ConsumerGroupApiIntegrationTest {
         void beforeEach(ConsumerGroupApi api) {
             this.api = api;
 
-            group = api.apply("test-group", ConsumerGroupRequest.builder().build());
+            group = api.apply(
+                    "test-group",
+                    ConsumerGroupRequest.builder()
+                            .plugin(BasicAuthPluginConfiguration.builder()
+                                    .username("test-user")
+                                    .password("password")
+                                    .build())
+                            .build());
         }
 
         @AfterEach
@@ -113,7 +149,12 @@ final class ConsumerGroupApiIntegrationTest {
         @Test
         @DisplayName("[Success] Create or update consumer group")
         void testApply() {
-            var request = ConsumerGroupRequest.builder().build();
+            var request = ConsumerGroupRequest.builder()
+                    .plugin(BasicAuthPluginConfiguration.builder()
+                            .username("test-user")
+                            .password("password")
+                            .build())
+                    .build();
 
             group = api.apply("test-group", request);
 

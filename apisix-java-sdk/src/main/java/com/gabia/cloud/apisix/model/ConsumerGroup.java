@@ -3,6 +3,7 @@ package com.gabia.cloud.apisix.model;
 import com.gabia.cloud.apisix.plugin.PluginConfiguration;
 import java.time.Instant;
 import java.util.Collection;
+import java.util.Collections;
 import java.util.Map;
 import lombok.AccessLevel;
 import lombok.Getter;
@@ -18,7 +19,7 @@ public final class ConsumerGroup implements Identifiable, PluginConfigurable {
     @Getter
     @NonNull private String id;
 
-    @NonNull private Map<String, PluginConfiguration> plugins;
+    @NonNull private Map<String, PluginConfiguration> plugins = Collections.emptyMap();
 
     @Getter
     @NonNull private Instant createTime;

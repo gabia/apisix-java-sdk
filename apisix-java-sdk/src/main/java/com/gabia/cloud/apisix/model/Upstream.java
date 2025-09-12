@@ -1,11 +1,13 @@
 package com.gabia.cloud.apisix.model;
 
 import java.time.Instant;
+import java.util.Collections;
 import java.util.Map;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.ToString;
+import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
 @Getter
@@ -43,11 +45,11 @@ public final class Upstream implements Identifiable, Labelable, Auditable {
 
     @Nullable private final String discoveryType;
 
-    @Nullable private final Map<String, String> labels;
+    @NonNull private final Map<String, String> labels = Collections.emptyMap();
 
     @Nullable private final UpstreamDiscoveryArguments discoveryArgs;
 
-    @Nullable private final Map<String, Integer> nodes;
+    @NonNull private final Map<String, Integer> nodes = Collections.emptyMap();
 
     @Nullable private final UpstreamTls tls;
 
