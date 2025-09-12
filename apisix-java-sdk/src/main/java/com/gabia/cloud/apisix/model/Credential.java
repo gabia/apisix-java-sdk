@@ -3,6 +3,7 @@ package com.gabia.cloud.apisix.model;
 import com.gabia.cloud.apisix.plugin.PluginConfiguration;
 import java.time.Instant;
 import java.util.Collection;
+import java.util.Collections;
 import java.util.Map;
 import lombok.AccessLevel;
 import lombok.EqualsAndHashCode;
@@ -24,13 +25,13 @@ public final class Credential implements Identifiable, PluginConfigurable, Label
     @Getter
     @Nullable private final String name;
 
-    @NonNull private final Map<String, PluginConfiguration> plugins;
+    @NonNull private final Map<String, PluginConfiguration> plugins = Collections.emptyMap();
 
     @Getter
     @Nullable private final String desc;
 
     @Getter
-    @Nullable private final Map<String, String> labels;
+    @NonNull private final Map<String, String> labels = Collections.emptyMap();
 
     @Getter
     @NonNull private final Instant createTime;

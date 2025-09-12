@@ -3,6 +3,7 @@ package com.gabia.cloud.apisix.model;
 import com.gabia.cloud.apisix.plugin.PluginConfiguration;
 import java.time.Instant;
 import java.util.Collection;
+import java.util.Collections;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -30,7 +31,7 @@ public final class Route implements Identifiable, PluginConfigurable, Labelable,
     @Nullable private final String desc;
 
     @Getter
-    @Nullable private final Map<String, String> labels;
+    @NonNull private final Map<String, String> labels = Collections.emptyMap();
 
     @Getter
     private final int status;
@@ -41,13 +42,13 @@ public final class Route implements Identifiable, PluginConfigurable, Labelable,
     @Getter
     private final int priority;
 
-    @NonNull private final Map<String, PluginConfiguration> plugins;
+    @NonNull private final Map<String, PluginConfiguration> plugins = Collections.emptyMap();
 
     @Getter
     @Nullable private final String filterFunc;
 
     @Getter
-    @Nullable private final List<Object> vars;
+    @NonNull private final List<Object> vars;
 
     @Getter
     @Nullable private final String scriptId;
@@ -68,7 +69,7 @@ public final class Route implements Identifiable, PluginConfigurable, Labelable,
     @Nullable private final Upstream upstream;
 
     @Getter
-    @Nullable private final Set<String> hosts;
+    @NonNull private final Set<String> hosts = Collections.emptySet();
 
     @Getter
     @Nullable private final String host;
@@ -77,16 +78,16 @@ public final class Route implements Identifiable, PluginConfigurable, Labelable,
     @Nullable private final String uri;
 
     @Getter
-    @Nullable private final Set<String> uris;
+    @NonNull private final Set<String> uris = Collections.emptySet();
 
     @Getter
-    @Nullable private final Set<String> remoteAddrs;
+    @NonNull private final Set<String> remoteAddrs = Collections.emptySet();
 
     @Getter
     @Nullable private final String remoteAddr;
 
     @Getter
-    @Nullable private final Set<String> methods;
+    @NonNull private final Set<String> methods = Collections.emptySet();
 
     @Getter
     @Nullable private final Timeout timeout;
