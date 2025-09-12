@@ -1,6 +1,8 @@
 package com.gabia.cloud.apisix.extension;
 
 import com.fasterxml.jackson.annotation.JsonInclude;
+import com.fasterxml.jackson.annotation.JsonSetter;
+import com.fasterxml.jackson.annotation.Nulls;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.PropertyNamingStrategies;
 import com.gabia.cloud.apisix.api.ConsumerApi;
@@ -49,9 +51,11 @@ public final class ApiSixComponentResolver implements BeforeAllCallback, Paramet
 
         var mapper = new ObjectMapper();
         mapper.findAndRegisterModules();
-        mapper.setSerializationInclusion(JsonInclude.Include.NON_NULL);
+        mapper.setSerializationInclusion(JsonInclude.Include.NON_EMPTY);
         mapper.registerModule(new PluginConfigurationModule());
         mapper.setPropertyNamingStrategy(PropertyNamingStrategies.SNAKE_CASE);
+        mapper.setDefaultSetterInfo(
+                JsonSetter.Value.forValueNulls(Nulls.AS_EMPTY).withContentNulls(Nulls.AS_EMPTY));
 
         var executor = new ApiSixRequestExecutor(mapper, clientFactory);
         store.put(ApiSixRequestExecutor.class, executor);
