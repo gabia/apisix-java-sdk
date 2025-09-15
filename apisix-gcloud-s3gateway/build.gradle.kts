@@ -1,3 +1,7 @@
+import com.vanniktech.maven.publish.JavaLibrary
+import com.vanniktech.maven.publish.JavadocJar
+import com.vanniktech.maven.publish.SourcesJar
+
 plugins {
     id("com.gabia.cloud.apisix.formatter-conventions")
 
@@ -25,4 +29,8 @@ dependencies {
 
     implementation(platform(libs.jackson.bom))
     compileOnly("com.fasterxml.jackson.core:jackson-annotations")
+}
+
+mavenPublishing {
+    configure(JavaLibrary(javadocJar = JavadocJar.None(), sourcesJar = SourcesJar.None()))
 }
