@@ -1,0 +1,36 @@
+# 1.0.0 (2025-09-15)
+
+
+### Bug Fixes
+
+* add json include non empty ([c96b80f](https://gitlab.gabia.com/cloud/system/common-lib/apisix-java-sdk/commit/c96b80fdc3c0a2f77e18f75a17fb5600b7bffc6d))
+* change jackson dependency ([03ee9c9](https://gitlab.gabia.com/cloud/system/common-lib/apisix-java-sdk/commit/03ee9c90c5410da1764f34c43af90f548e42aeb0))
+* collection 필드의 값이 존재하지 않을 경우 빈 collection으로 초기화되도록 수정 ([1b2bc47](https://gitlab.gabia.com/cloud/system/common-lib/apisix-java-sdk/commit/1b2bc4755499a472bd7c327002b704be4fcb3918))
+* credential data model ([de81944](https://gitlab.gabia.com/cloud/system/common-lib/apisix-java-sdk/commit/de81944a4cef5601270acfb9f1ff676242b77887))
+* **deps:** update dependency com.fasterxml.jackson:jackson-bom to v2.19.2 ([f7c1115](https://gitlab.gabia.com/cloud/system/common-lib/apisix-java-sdk/commit/f7c111560db62246ef3e277a28597fafd0c8d833))
+* **deps:** update dependency com.fasterxml.jackson:jackson-bom to v2.20.0 ([9617c56](https://gitlab.gabia.com/cloud/system/common-lib/apisix-java-sdk/commit/9617c562732e732e2cfa35e4d5555f5ea047254c))
+* **deps:** update dependency org.junit:junit-bom to v5.13.3 ([b34b930](https://gitlab.gabia.com/cloud/system/common-lib/apisix-java-sdk/commit/b34b9309cc8f6a5a4c0e4096142fe80c1b245f60))
+* **deps:** update dependency org.junit:junit-bom to v5.13.4 ([a117f58](https://gitlab.gabia.com/cloud/system/common-lib/apisix-java-sdk/commit/a117f58ff536d026d94aaeee1e359dd3073306ba))
+* **deps:** update dependency org.testcontainers:testcontainers-bom to v1.21.3 ([59b7b68](https://gitlab.gabia.com/cloud/system/common-lib/apisix-java-sdk/commit/59b7b68ad9df271e1a73b993d0ff9b7f6cc031f7))
+* route parameter 수정 ([2a48203](https://gitlab.gabia.com/cloud/system/common-lib/apisix-java-sdk/commit/2a4820335939800d1db4d889d0c1cdafe3d5ea67))
+* typo ip-restriction plugin name ([7873215](https://gitlab.gabia.com/cloud/system/common-lib/apisix-java-sdk/commit/7873215351b534a9ae3e50326347cc4b4df6a4d0))
+* upstream api 잘못된 uri 수정 ([7601d58](https://gitlab.gabia.com/cloud/system/common-lib/apisix-java-sdk/commit/7601d58ec5bb667d086984e09ff939d57cc13d51))
+* 생성 요청 시 잘못된 http method를 사용하던 오류 수정 ([8f774f5](https://gitlab.gabia.com/cloud/system/common-lib/apisix-java-sdk/commit/8f774f5a0027428fed313beac07788b74f454d46))
+
+
+### Features
+
+* add apisix consumer api ([111c8c9](https://gitlab.gabia.com/cloud/system/common-lib/apisix-java-sdk/commit/111c8c9a17278534f969fab801a38a067eefb6bb))
+* add apisix credential api ([57a9ddf](https://gitlab.gabia.com/cloud/system/common-lib/apisix-java-sdk/commit/57a9ddfb09f88b7fad6ff7a93d3c5d18ef84fd05))
+* add apisix route api ([65bdf1a](https://gitlab.gabia.com/cloud/system/common-lib/apisix-java-sdk/commit/65bdf1a2082638080f663f20392e428927a148af))
+* add clearPlugins builder method ([891d1b1](https://gitlab.gabia.com/cloud/system/common-lib/apisix-java-sdk/commit/891d1b1a752aab86f0f2fade2099a72ccb3b64b3))
+* add gcloud-subnet-restriction ([559ac45](https://gitlab.gabia.com/cloud/system/common-lib/apisix-java-sdk/commit/559ac454f9593aae6520ceea6ad108b51edc41d1))
+* add ip-restriction plugin ([54fb8d6](https://gitlab.gabia.com/cloud/system/common-lib/apisix-java-sdk/commit/54fb8d61393dc90ffb71703a8078369f63bc72dd))
+* add plugin config api ([b6d8f17](https://gitlab.gabia.com/cloud/system/common-lib/apisix-java-sdk/commit/b6d8f17587b4c237d04ec00f4ca7ae8f1e0466b9))
+* add proxy-rewrite plugin ([986d438](https://gitlab.gabia.com/cloud/system/common-lib/apisix-java-sdk/commit/986d438b1c501e6fe75c7fb77664b1f6764c604c))
+* add response-rewrite plugin ([10b3d6c](https://gitlab.gabia.com/cloud/system/common-lib/apisix-java-sdk/commit/10b3d6c749c3885b9dc54c9f25512eb5e4bdfcb9))
+* add s3gateway ([f7793b1](https://gitlab.gabia.com/cloud/system/common-lib/apisix-java-sdk/commit/f7793b12b8b92bdc833b7251b7c182d4a6c8ab7c))
+* add userurl-auth ([6d9bee6](https://gitlab.gabia.com/cloud/system/common-lib/apisix-java-sdk/commit/6d9bee65367631237219e6b545882c3cf3439020))
+* casbin 플러그인에 anonymous roles 필드 추가 ([5d9d18f](https://gitlab.gabia.com/cloud/system/common-lib/apisix-java-sdk/commit/5d9d18f51be979fa38bd607bf7bbb8b15e3d0d5e))
+* 기본 플러그인 설정 모델 추가 ([842b5b7](https://gitlab.gabia.com/cloud/system/common-lib/apisix-java-sdk/commit/842b5b766bed98180db2c5ab21d33d992264fcf1))
+* 라우트 객체에 vars 필드 추가 ([5838dd5](https://gitlab.gabia.com/cloud/system/common-lib/apisix-java-sdk/commit/5838dd5222785aba16b7b290254bdeb06c329d5e))
