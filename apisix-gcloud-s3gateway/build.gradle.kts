@@ -24,3 +24,11 @@ dependencies {
     implementation(platform(libs.jackson.bom))
     compileOnly("com.fasterxml.jackson.core:jackson-annotations")
 }
+
+publishing {
+    publications {
+        create<MavenPublication>("maven") {
+            from(components["java"])
+        }
+    }
+}
