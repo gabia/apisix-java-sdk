@@ -8,6 +8,7 @@ import com.fasterxml.jackson.databind.PropertyNamingStrategies;
 import com.gabia.cloud.apisix.api.ConsumerApi;
 import com.gabia.cloud.apisix.api.ConsumerGroupApi;
 import com.gabia.cloud.apisix.api.CredentialApi;
+import com.gabia.cloud.apisix.api.GlobalRuleApi;
 import com.gabia.cloud.apisix.api.PluginConfigApi;
 import com.gabia.cloud.apisix.api.RouteApi;
 import com.gabia.cloud.apisix.api.ServiceApi;
@@ -39,7 +40,8 @@ public final class ApiSixComponentResolver implements BeforeAllCallback, Paramet
             RouteApi.class,
             ServiceApi.class,
             UpstreamApi.class,
-            PluginConfigApi.class);
+            PluginConfigApi.class,
+            GlobalRuleApi.class);
 
     @Override
     public void beforeAll(ExtensionContext context) throws Exception {
@@ -54,8 +56,7 @@ public final class ApiSixComponentResolver implements BeforeAllCallback, Paramet
         mapper.setSerializationInclusion(JsonInclude.Include.NON_EMPTY);
         mapper.registerModule(new PluginConfigurationModule());
         mapper.setPropertyNamingStrategy(PropertyNamingStrategies.SNAKE_CASE);
-        mapper.setDefaultSetterInfo(
-                JsonSetter.Value.forValueNulls(Nulls.AS_EMPTY).withContentNulls(Nulls.AS_EMPTY));
+        mapper.setDefaultSetterInfo(JsonSetter.Value.forValueNulls(Nulls.AS_EMPTY));
 
         var executor = new ApiSixRequestExecutor(mapper, clientFactory);
         store.put(ApiSixRequestExecutor.class, executor);
@@ -80,6 +81,9 @@ public final class ApiSixComponentResolver implements BeforeAllCallback, Paramet
 
         var pluginConfigApi = new PluginConfigApi(property, mapper, executor);
         store.put(PluginConfigApi.class, pluginConfigApi);
+
+        var globalRuleApi = new GlobalRuleApi(property, mapper, executor);
+        store.put(GlobalRuleApi.class, globalRuleApi);
     }
 
     @Override
