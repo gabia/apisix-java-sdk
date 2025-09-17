@@ -10,6 +10,7 @@ import com.gabia.cloud.apisix.api.ConsumerGroupApi;
 import com.gabia.cloud.apisix.api.CredentialApi;
 import com.gabia.cloud.apisix.api.GlobalRuleApi;
 import com.gabia.cloud.apisix.api.PluginConfigApi;
+import com.gabia.cloud.apisix.api.PluginMetadataApi;
 import com.gabia.cloud.apisix.api.RouteApi;
 import com.gabia.cloud.apisix.api.ServiceApi;
 import com.gabia.cloud.apisix.api.UpstreamApi;
@@ -41,7 +42,8 @@ public final class ApiSixComponentResolver implements BeforeAllCallback, Paramet
             ServiceApi.class,
             UpstreamApi.class,
             PluginConfigApi.class,
-            GlobalRuleApi.class);
+            GlobalRuleApi.class,
+            PluginMetadataApi.class);
 
     @Override
     public void beforeAll(ExtensionContext context) throws Exception {
@@ -84,6 +86,9 @@ public final class ApiSixComponentResolver implements BeforeAllCallback, Paramet
 
         var globalRuleApi = new GlobalRuleApi(property, mapper, executor);
         store.put(GlobalRuleApi.class, globalRuleApi);
+
+        var pluginMetadataApi = new PluginMetadataApi(property, mapper, executor);
+        store.put(PluginMetadataApi.class, pluginMetadataApi);
     }
 
     @Override
