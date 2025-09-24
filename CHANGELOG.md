@@ -1,3 +1,18 @@
+# [1.1.0](https://gitlab.gabia.com/cloud/system/common-lib/apisix-java-sdk/compare/1.0.0...1.1.0) (2025-09-24)
+
+
+### Bug Fixes
+
+* AwsSigv4AuthPluginConfiguration 필드를 nullable로 수정 ([83a87ca](https://gitlab.gabia.com/cloud/system/common-lib/apisix-java-sdk/commit/83a87cad34b043098cf3355d1feaff819907fe98))
+* 필드가 없는 PluginConfiguration도 직렬화되도록 설정 ([ceefd67](https://gitlab.gabia.com/cloud/system/common-lib/apisix-java-sdk/commit/ceefd67efa76c0117f5c3d3bf920fe9e5fe329fa))
+
+
+### Features
+
+* add gcloud-changelog plugin metadata configuration ([beae8af](https://gitlab.gabia.com/cloud/system/common-lib/apisix-java-sdk/commit/beae8af88a4402fcd494439f79f069446f60cfe0))
+* add global rule api ([6372bc1](https://gitlab.gabia.com/cloud/system/common-lib/apisix-java-sdk/commit/6372bc1ccbfd2a317237bd97562ae054c0fcf51f))
+* add plugin metadata api ([7040059](https://gitlab.gabia.com/cloud/system/common-lib/apisix-java-sdk/commit/704005908dc61d510a93321f60f63e43244794c1))
+
 # 1.0.0 (2025-09-15)
 
 
