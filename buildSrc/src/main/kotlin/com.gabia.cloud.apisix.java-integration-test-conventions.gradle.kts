@@ -5,7 +5,7 @@ plugins {
 testing {
     suites {
         val integrationTest by registering(JvmTestSuite::class) {
-            useJUnitJupiter("5.13.1")
+            useJUnitJupiter("6.0.0")
             dependencies {
                 implementation(project())
             }
