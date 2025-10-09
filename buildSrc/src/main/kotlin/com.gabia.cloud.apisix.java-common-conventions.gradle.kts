@@ -11,7 +11,7 @@ plugins {
 testing {
     suites {
         val test by getting(JvmTestSuite::class) {
-            useJUnitJupiter("5.13.1")
+            useJUnitJupiter("6.0.0")
         }
     }
 }
