@@ -11,7 +11,6 @@ import com.gabia.cloud.apisix.plugin.BasicAuthPluginConfiguration;
 import com.gabia.cloud.apisix.plugin.CorsPluginConfiguration;
 import java.util.LinkedList;
 import java.util.List;
-import java.util.NoSuchElementException;
 import java.util.Set;
 import java.util.stream.StreamSupport;
 import org.junit.jupiter.api.AfterEach;
@@ -236,7 +235,7 @@ class RouteApiIntegrationTest {
         void test() {
             api.delete(route);
 
-            assertThrowsExactly(NoSuchElementException.class, () -> api.findById(route));
+            assertNull(api.findById(route));
         }
     }
 }

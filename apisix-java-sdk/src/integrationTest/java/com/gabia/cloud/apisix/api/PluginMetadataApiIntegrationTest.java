@@ -8,7 +8,6 @@ import com.gabia.cloud.apisix.annotation.ApiSixTest;
 import com.gabia.cloud.apisix.exception.ApiSixException;
 import com.gabia.cloud.apisix.plugin.FileLoggerPluginMetadataConfiguration;
 import java.util.Map;
-import java.util.NoSuchElementException;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
@@ -37,7 +36,7 @@ class PluginMetadataApiIntegrationTest {
 
             try {
                 api.delete(pluginMetadata);
-            } catch (NoSuchElementException | ApiSixException ignored) {
+            } catch (ApiSixException ignored) {
             }
         }
 
@@ -82,7 +81,7 @@ class PluginMetadataApiIntegrationTest {
         void tearDown() {
             try {
                 api.delete(pluginMetadata);
-            } catch (NoSuchElementException | ApiSixException ignored) {
+            } catch (ApiSixException ignored) {
             }
         }
 

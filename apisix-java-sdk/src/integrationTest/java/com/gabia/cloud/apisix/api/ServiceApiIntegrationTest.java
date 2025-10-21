@@ -8,7 +8,6 @@ import com.gabia.cloud.apisix.model.Service;
 import com.gabia.cloud.apisix.model.ServiceRequest;
 import java.util.LinkedList;
 import java.util.List;
-import java.util.NoSuchElementException;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
@@ -263,7 +262,7 @@ class ServiceApiIntegrationTest {
         @Test
         void test() {
             api.delete(service);
-            assertThrowsExactly(NoSuchElementException.class, () -> api.findById(service));
+            assertNull(api.findById(service));
         }
     }
 }

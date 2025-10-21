@@ -2,7 +2,7 @@ package com.gabia.cloud.apisix.api;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
-import static org.junit.jupiter.api.Assertions.assertThrowsExactly;
+import static org.junit.jupiter.api.Assertions.assertNull;
 
 import com.gabia.cloud.apisix.annotation.ApiSixTest;
 import com.gabia.cloud.apisix.exception.ApiSixException;
@@ -11,7 +11,6 @@ import com.gabia.cloud.apisix.model.ConsumerRequest;
 import com.gabia.cloud.apisix.model.CredentialRequest;
 import com.gabia.cloud.apisix.plugin.BasicAuthPluginConfiguration;
 import java.util.Map;
-import java.util.NoSuchElementException;
 import java.util.stream.StreamSupport;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
@@ -49,7 +48,7 @@ final class CredentialApiTest {
         void afterEach() {
             try {
                 consumerApi.delete(consumer);
-            } catch (NoSuchElementException | ApiSixException ignored) {
+            } catch (ApiSixException ignored) {
                 // Ignore exception during cleanup
             }
         }
@@ -100,7 +99,7 @@ final class CredentialApiTest {
         void afterEach() {
             try {
                 consumerApi.delete(consumer);
-            } catch (NoSuchElementException | ApiSixException ignored) {
+            } catch (ApiSixException ignored) {
             }
         }
 
@@ -159,7 +158,7 @@ final class CredentialApiTest {
         void afterEach() {
             try {
                 consumerApi.delete(consumer);
-            } catch (NoSuchElementException | ApiSixException ignored) {
+            } catch (ApiSixException ignored) {
                 // Ignore exception during cleanup
             }
         }
@@ -233,7 +232,7 @@ final class CredentialApiTest {
         void afterEach() {
             try {
                 consumerApi.delete(consumer);
-            } catch (NoSuchElementException | ApiSixException ignored) {
+            } catch (ApiSixException ignored) {
                 // Ignore exception during cleanup
             }
         }
@@ -241,7 +240,7 @@ final class CredentialApiTest {
         @Test
         void test() {
             api.delete(consumer, "test-credential");
-            assertThrowsExactly(NoSuchElementException.class, () -> api.findById(consumer, "test-credential"));
+            assertNull(api.findById(consumer, "test-credential"));
         }
     }
 }

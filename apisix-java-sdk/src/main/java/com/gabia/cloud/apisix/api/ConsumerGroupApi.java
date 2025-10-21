@@ -14,6 +14,7 @@ import java.net.http.HttpRequest;
 import java.util.stream.StreamSupport;
 import lombok.AllArgsConstructor;
 import org.jspecify.annotations.NonNull;
+import org.jspecify.annotations.Nullable;
 
 @AllArgsConstructor
 public final class ConsumerGroupApi {
@@ -46,16 +47,17 @@ public final class ConsumerGroupApi {
     /**
      * <p>Finds a consumer group by its ID.</p>
      * @param id the ID of the consumer group to find
-     * @throws java.util.NoSuchElementException if the consumer group is not found
      * @throws ApiSixException if the request fails for any reason, including network issues or server errors
-     * @return a {@link ConsumerGroup} object representing the consumer group with the specified ID.
+     * @return a {@link ConsumerGroup} object representing the consumer group with the specified ID, or null if not found.
      */
-    @NonNull public ConsumerGroup findById(@NonNull String id) {
+    @Nullable public ConsumerGroup findById(@NonNull String id) {
         var request = property.newRequest(BASE_PATH.resolve("consumer_groups/" + id))
                 .GET()
                 .build();
 
         var response = executor.process(request);
+
+        if (response.statusCode() == 404) return null;
 
         return mapper.convertValue(response.body().get("value"), ConsumerGroup.class);
     }
@@ -64,7 +66,6 @@ public final class ConsumerGroupApi {
      * <p>Creates or updates a consumer group.</p>
      * @param id the ID of the consumer group to create or update
      * @param payload the request payload containing the details of the consumer group
-     * @throws java.util.NoSuchElementException if the consumer group is not found
      * @throws ApiSixException if the request fails for any reason, including network issues or server errors
      * @return a {@link ConsumerGroup} object representing the created or updated consumer group.
      */
@@ -87,7 +88,6 @@ public final class ConsumerGroupApi {
     /**
      * <p>Deletes a consumer group by its ID.</p>
      * @param entity the consumer group to delete
-     * @throws java.util.NoSuchElementException if the consumer group is not found
      * @throws ApiSixException if the request fails for any reason, including network issues or server errors
      */
     public void delete(@NonNull ConsumerGroup entity) {

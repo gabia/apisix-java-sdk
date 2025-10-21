@@ -15,6 +15,7 @@ import java.net.http.HttpRequest;
 import java.util.stream.StreamSupport;
 import lombok.AllArgsConstructor;
 import org.jspecify.annotations.NonNull;
+import org.jspecify.annotations.Nullable;
 
 @AllArgsConstructor
 public final class ConsumerApi {
@@ -47,31 +48,29 @@ public final class ConsumerApi {
     /**
      * <p>Finds a consumer by its username.</p>
      * @param entity the consumer identifier (username) to find
-     * @throws java.util.NoSuchElementException if the consumer is not found
      * @throws ApiSixException if the request fails for any reason, including network issues or server errors
      * @return a {@link Consumer} object representing the consumer with the specified username.
      */
-    @NonNull public Consumer findById(@NonNull UserNamed entity) {
+    @Nullable public Consumer findById(@NonNull UserNamed entity) {
         return findById(entity.getUsername());
     }
 
     /**
      * <p>Finds a consumer by its username.</p>
      * @param username the username of the consumer to find
-     * @throws java.util.NoSuchElementException if the consumer is not found
      * @throws ApiSixException if the request fails for any reason, including network issues or server errors
      * @return a {@link Consumer} object representing the consumer with the specified username.
      */
-    @NonNull public Consumer findById(@NonNull String username) {
+    @Nullable public Consumer findById(@NonNull String username) {
         var request = properties
                 .newRequest(BASE_PATH.resolve("consumers/" + username))
                 .GET()
                 .build();
 
         var response = executor.process(request);
+        if (response.statusCode() == 404) return null;
 
         var value = response.body().get("value");
-        assert value != null;
 
         return mapper.convertValue(value, Consumer.class);
     }
@@ -106,7 +105,6 @@ public final class ConsumerApi {
     /**
      * <p>Deletes a consumer by its username.</p>
      * @param entity the consumer identifier (username) to delete
-     * @throws java.util.NoSuchElementException if the consumer is not found
      * @throws ApiSixException if the request fails for any reason, including network issues or server errors
      */
     public void delete(@NonNull UserNamed entity) {
