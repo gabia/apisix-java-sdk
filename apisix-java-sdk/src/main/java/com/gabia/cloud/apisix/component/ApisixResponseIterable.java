@@ -8,7 +8,6 @@ import java.net.http.HttpResponse;
 import java.util.Collections;
 import java.util.Iterator;
 import java.util.Map;
-import java.util.NoSuchElementException;
 import lombok.AllArgsConstructor;
 import org.jspecify.annotations.NonNull;
 
@@ -83,15 +82,9 @@ public final class ApisixResponseIterable implements Iterable<JsonNode> {
         private void fetch(URI uri) {
             var request = property.newRequest(uri).GET().build();
 
-            HttpResponse<JsonNode> response;
-            try {
-                response = executor.process(request);
-            } catch (NoSuchElementException e) {
-                curr = Collections.emptyIterator();
-                return;
-            }
+            HttpResponse<JsonNode> response = executor.process(request);
 
-            if (response.body().get("list").isObject()) {
+            if (response.statusCode() == 404 || response.body().get("list").isObject()) {
                 curr = Collections.emptyIterator();
                 return;
             }

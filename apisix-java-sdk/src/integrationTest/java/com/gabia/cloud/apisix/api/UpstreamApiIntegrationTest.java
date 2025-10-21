@@ -8,7 +8,6 @@ import com.gabia.cloud.apisix.model.Upstream;
 import com.gabia.cloud.apisix.model.UpstreamRequest;
 import java.util.LinkedList;
 import java.util.List;
-import java.util.NoSuchElementException;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
@@ -179,7 +178,7 @@ class UpstreamApiIntegrationTest {
         @Test
         void test() {
             api.delete(upstream);
-            assertThrowsExactly(NoSuchElementException.class, () -> api.findById(upstream));
+            assertNull(api.findById(upstream));
         }
     }
 }

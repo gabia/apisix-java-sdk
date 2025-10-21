@@ -15,6 +15,7 @@ import java.net.http.HttpRequest;
 import java.util.stream.StreamSupport;
 import lombok.AllArgsConstructor;
 import org.jspecify.annotations.NonNull;
+import org.jspecify.annotations.Nullable;
 
 @AllArgsConstructor
 public final class UpstreamApi {
@@ -47,11 +48,10 @@ public final class UpstreamApi {
      * <p>Finds an upstream by its ID.</p>
      *
      * @param entity the upstream identifier (ID) to find
-     * @throws java.util.NoSuchElementException if the upstream is not found
      * @throws ApiSixException if the request fails for any reason, including network issues or server errors
-     * @return a {@link Upstream} object representing the upstream with the specified ID.
+     * @return a {@link Upstream} object representing the upstream with the specified ID, or null if not found.
      */
-    @NonNull public Upstream findById(@NonNull Identifiable entity) {
+    @Nullable public Upstream findById(@NonNull Identifiable entity) {
         return findById(entity.getId());
     }
 
@@ -59,16 +59,17 @@ public final class UpstreamApi {
      * <p>Finds an upstream by its ID.</p>
      *
      * @param id the ID of the upstream to find
-     * @throws java.util.NoSuchElementException if the upstream is not found
      * @throws ApiSixException if the request fails for any reason, including network issues or server errors
-     * @return a {@link Upstream} object representing the upstream with the specified ID.
+     * @return a {@link Upstream} object representing the upstream with the specified ID, or null if not found.
      */
-    @NonNull public Upstream findById(String id) {
+    @Nullable public Upstream findById(String id) {
 
         var request =
                 property.newRequest(BASE_PATH.resolve("upstreams/" + id)).GET().build();
 
         var response = executor.process(request);
+
+        if (response.statusCode() == 404) return null;
 
         var value = response.body().get("value");
         assert value != null;
@@ -145,7 +146,6 @@ public final class UpstreamApi {
      * <p>Deletes a specific upstream by its ID.</p>
      *
      * @param entity the upstream identifier (ID) to delete
-     * @throws java.util.NoSuchElementException if the upstream is not found
      * @throws ApiSixException if the request fails for any reason, including network issues or server errors
      */
     public void delete(@NonNull Identifiable entity) {

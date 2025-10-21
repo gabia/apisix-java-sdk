@@ -11,6 +11,7 @@ import java.net.URI;
 import java.net.http.HttpRequest;
 import lombok.AllArgsConstructor;
 import org.jspecify.annotations.NonNull;
+import org.jspecify.annotations.Nullable;
 
 @AllArgsConstructor
 public final class PluginMetadataApi {
@@ -28,15 +29,17 @@ public final class PluginMetadataApi {
      * @param id the plugin metadata identifier (ID) to find
      * @param clazz the class type of the plugin metadata configuration
      * @throws ApiSixException if the request fails for any reason, including network issues or server errors
-     * @return the {@link PluginMetadataConfiguration} object corresponding to the given ID
+     * @return the {@link PluginMetadataConfiguration} object corresponding to the given ID, or null if not found.
      */
-    @NonNull public <T extends PluginMetadataConfiguration> T findById(@NonNull String id, @NonNull Class<T> clazz) {
+    @Nullable public <T extends PluginMetadataConfiguration> T findById(@NonNull String id, @NonNull Class<T> clazz) {
         var request = properties
                 .newRequest(BASE_PATH.resolve("plugin_metadata/" + id))
                 .GET()
                 .build();
 
         var response = executor.process(request);
+
+        if (response.statusCode() == 404) return null;
 
         var value = response.body().get("value");
         assert value != null;
@@ -66,7 +69,6 @@ public final class PluginMetadataApi {
     /**
      * Deletes the plugin metadata with the specified ID.
      * @param id the identifier (ID) of the plugin metadata to delete
-     * @throws java.util.NoSuchElementException if no plugin metadata with the given ID exists
      * @throws ApiSixException if the request fails for any reason, including network issues or server errors
      */
     public void delete(@NonNull String id) {

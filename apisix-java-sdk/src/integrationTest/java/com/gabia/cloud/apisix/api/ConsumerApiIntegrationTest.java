@@ -2,7 +2,7 @@ package com.gabia.cloud.apisix.api;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
-import static org.junit.jupiter.api.Assertions.assertThrowsExactly;
+import static org.junit.jupiter.api.Assertions.assertNull;
 
 import com.gabia.cloud.apisix.annotation.ApiSixTest;
 import com.gabia.cloud.apisix.exception.ApiSixException;
@@ -12,7 +12,6 @@ import com.gabia.cloud.apisix.plugin.CorsPluginConfiguration;
 import java.util.LinkedList;
 import java.util.List;
 import java.util.Map;
-import java.util.NoSuchElementException;
 import java.util.stream.StreamSupport;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
@@ -42,7 +41,7 @@ public class ConsumerApiIntegrationTest {
 
             try {
                 api.delete(consumer);
-            } catch (NoSuchElementException | ApiSixException ignored) {
+            } catch (ApiSixException ignored) {
             }
         }
 
@@ -88,7 +87,7 @@ public class ConsumerApiIntegrationTest {
         void tearDown() {
             try {
                 api.delete(consumer);
-            } catch (NoSuchElementException | ApiSixException ignored) {
+            } catch (ApiSixException ignored) {
                 // Ignore if the consumer does not exist
             }
         }
@@ -117,7 +116,7 @@ public class ConsumerApiIntegrationTest {
 
         @Test
         void test() {
-            assertThrowsExactly(NoSuchElementException.class, () -> api.findById(nonExistentUsername));
+            assertNull(api.findById(nonExistentUsername));
         }
     }
 
@@ -146,7 +145,7 @@ public class ConsumerApiIntegrationTest {
             for (var consumer : consumers) {
                 try {
                     api.delete(consumer);
-                } catch (NoSuchElementException | ApiSixException ignored) {
+                } catch (ApiSixException ignored) {
                 }
             }
         }
@@ -178,7 +177,7 @@ public class ConsumerApiIntegrationTest {
         void test() {
             api.delete(consumer);
 
-            assertThrowsExactly(NoSuchElementException.class, () -> api.findById(consumer));
+            assertNull(api.findById(consumer));
         }
     }
 }

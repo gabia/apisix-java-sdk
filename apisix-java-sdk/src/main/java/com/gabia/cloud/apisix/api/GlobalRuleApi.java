@@ -15,6 +15,7 @@ import java.net.http.HttpRequest;
 import java.util.stream.StreamSupport;
 import lombok.AllArgsConstructor;
 import org.jspecify.annotations.NonNull;
+import org.jspecify.annotations.Nullable;
 
 @AllArgsConstructor
 public final class GlobalRuleApi {
@@ -48,26 +49,27 @@ public final class GlobalRuleApi {
      * <p>Finds a global rule by its identifiable entity.</p>
      * @param entity the identifiable entity representing the global rule to find
      * @throws ApiSixException if the request fails for any reason, including network issues or server errors
-     * @return the {@link GlobalRule} object representing the found global rule
+     * @return the {@link GlobalRule} object representing the found global rule, or null if not found.
      */
-    @NonNull public GlobalRule findById(@NonNull Identifiable entity) {
+    @Nullable public GlobalRule findById(@NonNull Identifiable entity) {
         return findById(entity.getId());
     }
 
     /**
      * <p>Finds a global rule by its ID.</p>
      * @param id the ID of the global rule to find
-     * @throws java.util.NoSuchElementException if no global rule with the specified ID is found
      * @throws ApiSixException if the request fails for any reason, including network issues or server errors
-     * @return the {@link GlobalRule} object representing the found global rule
+     * @return the {@link GlobalRule} object representing the found global rule, or null if not found.
      */
-    @NonNull public GlobalRule findById(@NonNull String id) {
+    @Nullable public GlobalRule findById(@NonNull String id) {
         var request = properties
                 .newRequest(BASE_PATH.resolve("global_rules/" + id))
                 .GET()
                 .build();
 
         var response = executor.process(request);
+
+        if (response.statusCode() == 404) return null;
 
         var value = response.body().get("value");
         assert value != null;
@@ -105,7 +107,6 @@ public final class GlobalRuleApi {
     /**
      * <p>Deletes a global rule identified by the specified entity.</p>
      * @param entity the identifiable entity representing the global rule to delete
-     * @throws java.util.NoSuchElementException if no global rule with the specified ID is found
      * @throws ApiSixException if the request fails for any reason, including network issues or server errors
      */
     public void delete(@NonNull Identifiable entity) {
