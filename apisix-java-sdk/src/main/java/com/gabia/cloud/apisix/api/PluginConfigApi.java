@@ -15,6 +15,7 @@ import java.net.http.HttpRequest;
 import java.util.stream.StreamSupport;
 import lombok.AllArgsConstructor;
 import org.jspecify.annotations.NonNull;
+import org.jspecify.annotations.Nullable;
 
 @AllArgsConstructor
 public final class PluginConfigApi {
@@ -47,22 +48,20 @@ public final class PluginConfigApi {
     /**
      * <p>Finds a plugin configuration by its ID.</p>
      * @param entity the plugin configuration identifier (ID) to find
-     * @throws java.util.NoSuchElementException if the plugin configuration is not found
      * @throws ApiSixException if the request fails for any reason, including network issues or server errors
-     * @return a {@link PluginConfig} object representing the plugin configuration with the specified ID.
+     * @return a {@link PluginConfig} object representing the plugin configuration with the specified ID, or null if not found.
      */
-    @NonNull public PluginConfig findById(@NonNull Identifiable entity) {
+    @Nullable public PluginConfig findById(@NonNull Identifiable entity) {
         return findById(entity.getId());
     }
 
     /**
      * <p>Finds a plugin configuration by its ID.</p>
      * @param id the plugin configuration identifier (ID) to find
-     * @throws java.util.NoSuchElementException if the plugin configuration is not found
      * @throws ApiSixException if the request fails for any reason, including network issues or server errors
-     * @return a {@link PluginConfig} object representing the plugin configuration with the specified ID.
+     * @return a {@link PluginConfig} object representing the plugin configuration with the specified ID, or null if not found.
      */
-    @NonNull public PluginConfig findById(@NonNull String id) {
+    @Nullable public PluginConfig findById(@NonNull String id) {
 
         var request = properties
                 .newRequest(BASE_PATH.resolve("plugin_configs/" + id))
@@ -70,6 +69,8 @@ public final class PluginConfigApi {
                 .build();
 
         var response = executor.process(request);
+
+        if (response.statusCode() == 404) return null;
 
         var value = response.body().get("value");
         assert value != null;
@@ -112,7 +113,6 @@ public final class PluginConfigApi {
     /**
      * <p>Deletes a plugin configuration by its ID.</p>
      * @param entity the plugin configuration identifier (ID) to delete
-     * @throws java.util.NoSuchElementException if the plugin configuration is not found
      * @throws ApiSixException if the request fails for any reason, including network issues or server errors
      */
     public void delete(@NonNull Identifiable entity) {

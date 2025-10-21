@@ -11,7 +11,6 @@ import com.gabia.cloud.apisix.plugin.CorsPluginConfiguration;
 import com.gabia.cloud.apisix.plugin.IpRestrictionPluginConfiguration;
 import java.util.LinkedList;
 import java.util.List;
-import java.util.NoSuchElementException;
 import java.util.stream.StreamSupport;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
@@ -38,7 +37,7 @@ class GlobalRuleApiIntegrationTest {
         void afterEach() {
             try {
                 api.delete(() -> id);
-            } catch (ApiSixException | NoSuchElementException ignored) {
+            } catch (ApiSixException ignored) {
                 // Ignore exception during cleanup
             }
         }
@@ -107,7 +106,7 @@ class GlobalRuleApiIntegrationTest {
 
             try {
                 api.delete(() -> globalRuleId);
-            } catch (ApiSixException | NoSuchElementException ignored) {
+            } catch (ApiSixException ignored) {
                 // Ignore exception during cleanup
             }
         }
@@ -174,7 +173,7 @@ class GlobalRuleApiIntegrationTest {
             for (var id : globalRuleIds) {
                 try {
                     api.delete(() -> id);
-                } catch (ApiSixException | NoSuchElementException ignored) {
+                } catch (ApiSixException ignored) {
                     // Ignore exception during cleanup
                 }
             }
@@ -220,7 +219,7 @@ class GlobalRuleApiIntegrationTest {
         void test() {
             api.delete(() -> globalRuleId);
 
-            assertThrowsExactly(NoSuchElementException.class, () -> api.findById(globalRuleId));
+            assertNull(api.findById(globalRuleId));
         }
     }
 
@@ -253,7 +252,7 @@ class GlobalRuleApiIntegrationTest {
 
             try {
                 api.delete(globalRule);
-            } catch (ApiSixException | NoSuchElementException ignored) {
+            } catch (ApiSixException ignored) {
                 // Ignore exception during cleanup
             }
         }

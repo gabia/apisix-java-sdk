@@ -15,6 +15,7 @@ import java.net.http.HttpRequest;
 import java.util.stream.StreamSupport;
 import lombok.AllArgsConstructor;
 import org.jspecify.annotations.NonNull;
+import org.jspecify.annotations.Nullable;
 
 @AllArgsConstructor
 public final class RouteApi {
@@ -48,27 +49,27 @@ public final class RouteApi {
     /**
      * <p>Finds a route by its ID.</p>
      * @param entity the route identifier (ID) to find
-     * @throws java.util.NoSuchElementException if the route is not found
      * @throws ApiSixException if the request fails for any reason, including network issues or server errors
-     * @return a {@link Route} object representing the route with the specified ID.
+     * @return a {@link Route} object representing the route with the specified ID, or null if not found.
      */
-    @NonNull public Route findById(@NonNull Identifiable entity) {
+    @Nullable public Route findById(@NonNull Identifiable entity) {
         return findById(entity.getId());
     }
 
     /**
      * <p>Finds a route by its ID.</p>
      * @param id the ID of the route to find
-     * @throws java.util.NoSuchElementException if the route is not found
      * @throws ApiSixException if the request fails for any reason, including network issues or server errors
-     * @return a {@link Route} object representing the route with the specified ID.
+     * @return a {@link Route} object representing the route with the specified ID, or null if not found.
      */
-    @NonNull public Route findById(@NonNull String id) {
+    @Nullable public Route findById(@NonNull String id) {
 
         var request =
                 properties.newRequest(BASE_PATH.resolve("routes/" + id)).GET().build();
 
         var response = executor.process(request);
+
+        if (response.statusCode() == 404) return null;
 
         var value = response.body().get("value");
         assert value != null;
@@ -107,7 +108,6 @@ public final class RouteApi {
      * <p>Creates or updates a route.</p>
      * @param entity the route identifier (ID) to create or update
      * @param route the route request containing the details of the route to create or update
-     * @throws java.util.NoSuchElementException if the route is not found
      * @throws ApiSixException if the request fails for any reason, including network issues or server errors
      * @return a {@link Route} object representing the created or updated route.
      */
@@ -119,7 +119,6 @@ public final class RouteApi {
      * <p>Creates or updates a route by its ID.</p>
      * @param id the ID of the route to create or update
      * @param route the route request containing the details of the route to create or update
-     * @throws java.util.NoSuchElementException if the route is not found
      * @throws ApiSixException if the request fails for any reason, including network issues or server errors
      * @return a {@link Route} object representing the created or updated route.
      */
@@ -147,7 +146,6 @@ public final class RouteApi {
     /**
      * <p>Deletes a route by its ID.</p>
      * @param entity the route identifier (ID) to delete
-     * @throws java.util.NoSuchElementException if the route is not found
      * @throws ApiSixException if the request fails for any reason, including network issues or server errors
      */
     public void delete(@NonNull Identifiable entity) {

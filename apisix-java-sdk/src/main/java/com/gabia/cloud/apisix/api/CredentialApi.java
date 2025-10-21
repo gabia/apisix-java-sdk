@@ -15,6 +15,7 @@ import java.net.http.HttpRequest;
 import java.util.stream.StreamSupport;
 import lombok.AllArgsConstructor;
 import org.jspecify.annotations.NonNull;
+import org.jspecify.annotations.Nullable;
 
 @AllArgsConstructor
 public final class CredentialApi {
@@ -52,11 +53,10 @@ public final class CredentialApi {
      * <p>Finds a specific credential by its ID for a given consumer.</p>
      * @param consumer the consumer identifier (username) for which to find the credential
      * @param id the ID of the credential to find
-     * @throws java.util.NoSuchElementException if the credential is not found
      * @throws ApiSixException if the request fails for any reason, including network issues or server errors
-     * @return a {@link Credential} object representing the credential with the specified ID for the given consumer.
+     * @return a {@link Credential} object representing the credential with the specified ID for the given consumer, or null if not found.
      */
-    @NonNull public Credential findById(@NonNull UserNamed consumer, @NonNull String id) {
+    @Nullable public Credential findById(@NonNull UserNamed consumer, @NonNull String id) {
 
         var request = properties
                 .newRequest(BASE_PATH.resolve(consumer.getUsername() + "/credentials/" + id))
@@ -64,6 +64,8 @@ public final class CredentialApi {
                 .build();
 
         var response = executor.process(request);
+
+        if (response.statusCode() == 404) return null;
 
         var value = response.body().get("value");
         assert value != null;
@@ -76,7 +78,6 @@ public final class CredentialApi {
      * @param consumer the consumer identifier (username) for which to create or update the credential
      * @param id the ID of the credential to create or update
      * @param credential the credential request object containing the details of the credential to create or update
-     * @throws java.util.NoSuchElementException if the credential is not found
      * @throws ApiSixException if the request fails for any reason, including network issues or server errors
      * @return a {@link Credential} object representing the created or updated credential for the specified consumer.
      */
@@ -101,7 +102,6 @@ public final class CredentialApi {
      * <p>Deletes a specific credential by its ID for a given consumer.</p>
      * @param consumer the consumer identifier (username) for which to delete the credential
      * @param id the ID of the credential to delete
-     * @throws java.util.NoSuchElementException if the credential is not found
      * @throws ApiSixException if the request fails for any reason, including network issues or server errors
      */
     public void delete(@NonNull UserNamed consumer, @NonNull String id) {

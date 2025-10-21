@@ -9,7 +9,6 @@ import com.gabia.cloud.apisix.model.ConsumerGroupRequest;
 import com.gabia.cloud.apisix.plugin.BasicAuthPluginConfiguration;
 import java.util.LinkedList;
 import java.util.List;
-import java.util.NoSuchElementException;
 import java.util.stream.StreamSupport;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
@@ -102,7 +101,7 @@ final class ConsumerGroupApiIntegrationTest {
         void afterEach() {
             try {
                 api.delete(group);
-            } catch (NoSuchElementException | ApiSixException ignored) {
+            } catch (ApiSixException ignored) {
                 // Ignore exception during cleanup
             }
         }
@@ -119,7 +118,7 @@ final class ConsumerGroupApiIntegrationTest {
         @Test
         @DisplayName("[Failure] Find non-existing consumer group by ID")
         void findByIdNotFound() {
-            assertThrowsExactly(NoSuchElementException.class, () -> api.findById("non-existing-group"));
+            assertNull(api.findById("non-existing-group"));
         }
     }
 
@@ -141,7 +140,7 @@ final class ConsumerGroupApiIntegrationTest {
 
             try {
                 api.delete(group);
-            } catch (NoSuchElementException | ApiSixException ignored) {
+            } catch (ApiSixException ignored) {
                 // Ignore exception during cleanup
             }
         }

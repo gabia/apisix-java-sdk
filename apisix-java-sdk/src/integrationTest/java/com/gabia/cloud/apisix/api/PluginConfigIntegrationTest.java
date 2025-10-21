@@ -9,7 +9,6 @@ import com.gabia.cloud.apisix.model.PluginConfigRequest;
 import com.gabia.cloud.apisix.plugin.ProxyRewritePluginConfiguration;
 import java.util.LinkedList;
 import java.util.List;
-import java.util.NoSuchElementException;
 import java.util.stream.StreamSupport;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
@@ -90,8 +89,8 @@ final class PluginConfigIntegrationTest {
         void afterEach() {
             try {
                 var config = api.findById(CONFIG_ID);
-                api.delete(config);
-            } catch (NoSuchElementException | ApiSixException ignored) {
+                if (config != null) api.delete(config);
+            } catch (ApiSixException ignored) {
             }
         }
 
@@ -161,7 +160,7 @@ final class PluginConfigIntegrationTest {
         @DisplayName("[성공] ID로 플러그인 설정 삭제")
         void test() {
             assertDoesNotThrow(() -> api.delete(config));
-            assertThrows(NoSuchElementException.class, () -> api.findById(config.getId()));
+            assertNull(api.findById(config.getId()));
         }
     }
 }

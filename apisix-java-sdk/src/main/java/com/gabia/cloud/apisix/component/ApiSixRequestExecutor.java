@@ -7,7 +7,6 @@ import java.io.IOException;
 import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
-import java.util.NoSuchElementException;
 import java.util.function.Supplier;
 import lombok.AllArgsConstructor;
 import org.jspecify.annotations.NonNull;
@@ -23,8 +22,7 @@ public final class ApiSixRequestExecutor {
      *
      * @param request the request to process
      * @throws ApiSixException if the request fails for any reason, including network issues or server errors
-     * @throws NoSuchElementException if the resource is not found (404)
-     * @return
+     * @return the HTTP response, which may have a 404 status code if the resource is not found
      */
     @NonNull public HttpResponse<JsonNode> process(@NonNull HttpRequest request) {
         HttpResponse<JsonNode> response;
@@ -37,7 +35,8 @@ public final class ApiSixRequestExecutor {
             throw new ApiSixException(e);
         }
 
-        if (response.statusCode() == 404) throw new NoSuchElementException("Resource not found: " + request.uri());
+        // 404는 요청자가 처리하도록
+        if (response.statusCode() == 404) return response;
 
         if (response.statusCode() != 200 && response.statusCode() != 201) {
             String message;
