@@ -46,7 +46,7 @@ public final class ApiSixComponentResolver implements BeforeAllCallback, Paramet
             PluginMetadataApi.class);
 
     @Override
-    public void beforeAll(ExtensionContext context) throws Exception {
+    public void beforeAll(ExtensionContext context) {
         var store = context.getRoot().getStore(NAMESPACE);
 
         var property = store.get(ApiSixProperty.class, ApiSixProperty.class);
@@ -55,7 +55,7 @@ public final class ApiSixComponentResolver implements BeforeAllCallback, Paramet
 
         var mapper = new ObjectMapper();
         mapper.findAndRegisterModules();
-        mapper.setSerializationInclusion(JsonInclude.Include.NON_EMPTY);
+        mapper.setDefaultPropertyInclusion(JsonInclude.Include.NON_EMPTY);
         mapper.registerModule(new PluginConfigurationModule());
         mapper.setPropertyNamingStrategy(PropertyNamingStrategies.SNAKE_CASE);
         mapper.setDefaultSetterInfo(JsonSetter.Value.forValueNulls(Nulls.AS_EMPTY));
