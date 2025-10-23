@@ -8,7 +8,7 @@
     "@semantic-release/gitlab": "13.2.9",
     "husky": "9.1.7",
     "prettier": "3.6.2",
-    "lint-staged": "16.2.4"
+    "lint-staged": "16.2.5"
   },
   "scripts": {
     "prepare": "husky && git config --local blame.ignoreRevsFile .git-blame-ignore-revs"
