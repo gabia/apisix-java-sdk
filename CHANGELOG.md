@@ -1,3 +1,23 @@
+# [2.0.0](https://gitlab.gabia.com/cloud/system/common-lib/apisix-java-sdk/compare/1.1.0...2.0.0) (2025-10-27)
+
+
+### Bug Fixes
+
+* **deps:** Upgrade junit to 6.0.0 ([cd6fe85](https://gitlab.gabia.com/cloud/system/common-lib/apisix-java-sdk/commit/cd6fe850604875537c8e92139a0da5749aa7143b))
+
+
+### Features
+
+* limit-count 플러그인 추가 ([59beca9](https://gitlab.gabia.com/cloud/system/common-lib/apisix-java-sdk/commit/59beca93a09e6b221e99c9f766ff67db362ff3ff))
+* 엔티티가 없는 경우 null을 반환하도록 수정 ([6778cb1](https://gitlab.gabia.com/cloud/system/common-lib/apisix-java-sdk/commit/6778cb1228954630ef5dd9c70e0a8d0fba10689f))
+
+
+### BREAKING CHANGES
+
+* API가 null을 반환함
+
+See merge request cloud/system/common-lib/apisix-java-sdk!54
+
 # [1.1.0](https://gitlab.gabia.com/cloud/system/common-lib/apisix-java-sdk/compare/1.0.0...1.1.0) (2025-09-24)
 
 
