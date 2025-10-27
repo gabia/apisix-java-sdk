@@ -1,3 +1,12 @@
+# [2.1.0](https://gitlab.gabia.com/cloud/system/common-lib/apisix-java-sdk/compare/2.0.0...2.1.0) (2025-10-27)
+
+
+### Features
+
+* add gcloud-tenant-injector ([07d9f90](https://gitlab.gabia.com/cloud/system/common-lib/apisix-java-sdk/commit/07d9f9004b1c469b57861960ed927209028d05e0))
+* add mmdb-lookup ([53ae158](https://gitlab.gabia.com/cloud/system/common-lib/apisix-java-sdk/commit/53ae15822c4af6ffedc4560c599a0c522ff87e8e))
+* add s3-metrics ([1a3280b](https://gitlab.gabia.com/cloud/system/common-lib/apisix-java-sdk/commit/1a3280b9db911307ece668d7255258a4c4e2770d))
+
 # [2.0.0](https://gitlab.gabia.com/cloud/system/common-lib/apisix-java-sdk/compare/1.1.0...2.0.0) (2025-10-27)
 
 
