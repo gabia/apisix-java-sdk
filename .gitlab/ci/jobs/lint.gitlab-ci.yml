@@ -1,0 +1,10 @@
+include:
+  - project: cloud/system/infra/gitlabci-common
+    file:
+      - /node_tasks.gitlab-ci.yml
+
+.prettier_check_task:
+  extends: .node_task
+  interruptible: true
+  script:
+    - npx prettier --check .
