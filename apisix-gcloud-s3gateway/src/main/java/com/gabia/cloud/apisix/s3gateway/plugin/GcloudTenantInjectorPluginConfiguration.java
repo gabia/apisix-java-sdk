@@ -16,9 +16,7 @@ import org.jspecify.annotations.NonNull;
 @AllArgsConstructor(access = AccessLevel.PRIVATE)
 public final class GcloudTenantInjectorPluginConfiguration implements PluginConfiguration {
 
-    @NonNull private String tenantId;
-
-    @NonNull private String tenantUserName;
+    @NonNull private String tenantUserId;
 
     @Override
     public @NonNull String getName() {
