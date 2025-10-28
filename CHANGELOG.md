@@ -1,3 +1,10 @@
+# [2.2.0](https://gitlab.gabia.com/cloud/system/common-lib/apisix-java-sdk/compare/2.1.0...2.2.0) (2025-10-28)
+
+
+### Features
+
+* gcloud-tenant-injector 필드 변경 ([3a78ad2](https://gitlab.gabia.com/cloud/system/common-lib/apisix-java-sdk/commit/3a78ad2f8732941bcf2ad2dfd69d2b8b0a40d0d8))
+
 # [2.1.0](https://gitlab.gabia.com/cloud/system/common-lib/apisix-java-sdk/compare/2.0.0...2.1.0) (2025-10-27)
 
 
