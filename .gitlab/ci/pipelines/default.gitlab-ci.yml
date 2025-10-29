@@ -12,9 +12,22 @@ include:
     file:
       - /template/mergerequest-pipeline-workflow.gitlab-ci.yml
       - /semantic_release_tasks.gitlab-ci.yml
+      - /autofix.gitlab-ci.yml
   - local: .gitlab/ci/jobs/lint.gitlab-ci.yml
   - local: .gitlab/ci/jobs/build.gitlab-ci.yml
   - local: .gitlab/ci/jobs/integration-test.gitlab-ci.yml
+
+autofix:prettier:
+  stage: .pre
+  extends: .autofix_prettier
+  rules:
+    - if: $CI_MERGE_REQUEST_TARGET_BRANCH_NAME == $CI_DEFAULT_BRANCH
+
+autofix:spotless:
+  stage: .pre
+  extends: .autofix_spotless
+  rules:
+    - if: $CI_MERGE_REQUEST_TARGET_BRANCH_NAME == $CI_DEFAULT_BRANCH
 
 lint:
   stage: lint
