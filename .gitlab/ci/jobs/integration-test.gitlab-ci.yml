@@ -6,7 +6,7 @@ include:
 
 .integration_test_task:
   services:
-    - name: repo.gabia.com/gcloud/system/apisix-test:3.12.0
+    - name: repo.gabia.com/gcloud/system/apisix-all-in-one:3.12.0
       alias: apisix
   extends:
     - .java_base
