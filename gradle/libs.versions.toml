@@ -2,7 +2,7 @@
 
 gradle-gcloud-conventions = { module = "com.gabia.cloud.gradle:gcloud-conventions", version = "0.10.0" }
 
-jackson-bom = { module = "com.fasterxml.jackson:jackson-bom", version = "2.20.0" }
+jackson-bom = { module = "com.fasterxml.jackson:jackson-bom", version = "2.20.1" }
 
 testcontainers-bom = { module = "org.testcontainers:testcontainers-bom", version = "1.21.3" }
 
