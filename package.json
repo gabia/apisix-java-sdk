@@ -5,7 +5,7 @@
     "@semantic-release/git": "10.0.1",
     "@semantic-release/gitlab": "13.2.9",
     "prettier": "3.6.2",
-    "semantic-release": "25.0.1",
+    "semantic-release": "25.0.2",
     "semantic-release-replace-plugin": "1.2.7"
   },
   "scripts": {
