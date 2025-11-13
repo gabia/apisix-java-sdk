@@ -69,7 +69,7 @@ public final class RouteRequest {
 
     @Nullable private final Timeout timeout;
 
-    public RouteRequest.@NonNull RouteRequestBuilder from(@NonNull Route route) {
+    @NonNull public static RouteRequestBuilder from(@NonNull Route route) {
         return RouteRequest.builder()
                 .id(route.getId())
                 .name(route.getName())
