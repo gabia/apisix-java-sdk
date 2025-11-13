@@ -1,3 +1,11 @@
+## [2.2.1](https://gitlab.gabia.com/cloud/system/common-lib/apisix-java-sdk/compare/2.2.0...2.2.1) (2025-11-13)
+
+
+### Bug Fixes
+
+* **deps:** update dependency com.fasterxml.jackson:jackson-bom to v2.20.1 ([3528b0e](https://gitlab.gabia.com/cloud/system/common-lib/apisix-java-sdk/commit/3528b0e11c60f7b95f00d9e4f92522aa4e4cfffe))
+* RouteRequest의 from 메서드를 static으로 수정 ([f6711f7](https://gitlab.gabia.com/cloud/system/common-lib/apisix-java-sdk/commit/f6711f74fa54fb7b3703408f14adc21a7621e547))
+
 # [2.2.0](https://gitlab.gabia.com/cloud/system/common-lib/apisix-java-sdk/compare/2.1.0...2.2.0) (2025-10-28)
 
 
