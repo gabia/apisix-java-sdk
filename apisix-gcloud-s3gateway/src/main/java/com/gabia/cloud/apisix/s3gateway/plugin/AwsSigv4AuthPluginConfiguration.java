@@ -19,6 +19,8 @@ import org.jspecify.annotations.Nullable;
 @AllArgsConstructor(access = AccessLevel.PRIVATE)
 public final class AwsSigv4AuthPluginConfiguration implements PluginConfiguration {
 
+    @Nullable private String alias;
+
     @Nullable private String accessKey;
 
     @Nullable private String secretKey;
