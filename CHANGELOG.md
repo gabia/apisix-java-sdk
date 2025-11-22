@@ -1,3 +1,10 @@
+# [2.3.0](https://gitlab.gabia.com/cloud/system/common-lib/apisix-java-sdk/compare/2.2.1...2.3.0) (2025-11-22)
+
+
+### Features
+
+* AwsSigv4AuthPluginConfiguration에 alias 필드 추가 ([e67732f](https://gitlab.gabia.com/cloud/system/common-lib/apisix-java-sdk/commit/e67732ffd2d7b898b2c4c8c6aa917a9e2320c7a1))
+
 ## [2.2.1](https://gitlab.gabia.com/cloud/system/common-lib/apisix-java-sdk/compare/2.2.0...2.2.1) (2025-11-13)
 
 
