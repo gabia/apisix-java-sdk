@@ -4,10 +4,8 @@ import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.gabia.cloud.apisix.exception.ApiSixException;
 import java.io.IOException;
-import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
-import java.util.function.Supplier;
 import lombok.AllArgsConstructor;
 import org.jspecify.annotations.NonNull;
 
@@ -16,7 +14,7 @@ public final class ApiSixRequestExecutor {
 
     @NonNull private final ObjectMapper mapper;
 
-    @NonNull private final Supplier<HttpClient> clientFactory;
+    @NonNull private final ApisixRequestProcessor processor;
 
     /**
      *
@@ -26,12 +24,12 @@ public final class ApiSixRequestExecutor {
      */
     @NonNull public HttpResponse<JsonNode> process(@NonNull HttpRequest request) {
         HttpResponse<JsonNode> response;
-        try (var client = clientFactory.get()) {
-            response = client.send(request, new JacksonNodeBodyHandler(mapper));
+        try {
+            response = processor.apply(mapper, request);
         } catch (InterruptedException e) {
             Thread.currentThread().interrupt();
             throw new ApiSixException(e);
-        } catch (IOException e) {
+        } catch (IOException | RuntimeException e) {
             throw new ApiSixException(e);
         }
 
