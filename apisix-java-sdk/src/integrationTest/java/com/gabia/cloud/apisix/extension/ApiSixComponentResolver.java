@@ -15,6 +15,7 @@ import com.gabia.cloud.apisix.api.RouteApi;
 import com.gabia.cloud.apisix.api.ServiceApi;
 import com.gabia.cloud.apisix.api.UpstreamApi;
 import com.gabia.cloud.apisix.component.ApiSixRequestExecutor;
+import com.gabia.cloud.apisix.component.DefaultApisixRequestProcessor;
 import com.gabia.cloud.apisix.component.PluginConfigurationModule;
 import com.gabia.cloud.apisix.property.ApiSixProperty;
 import java.net.http.HttpClient;
@@ -60,7 +61,7 @@ public final class ApiSixComponentResolver implements BeforeAllCallback, Paramet
         mapper.setPropertyNamingStrategy(PropertyNamingStrategies.SNAKE_CASE);
         mapper.setDefaultSetterInfo(JsonSetter.Value.forValueNulls(Nulls.AS_EMPTY));
 
-        var executor = new ApiSixRequestExecutor(mapper, clientFactory);
+        var executor = new ApiSixRequestExecutor(mapper, new DefaultApisixRequestProcessor(clientFactory));
         store.put(ApiSixRequestExecutor.class, executor);
 
         var consumerGroupApi = new ConsumerGroupApi(property, mapper, executor);
