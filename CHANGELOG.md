@@ -1,3 +1,11 @@
+# [2.4.0](https://gitlab.gabia.com/cloud/system/common-lib/apisix-java-sdk/compare/2.3.0...2.4.0) (2025-12-02)
+
+
+### Features
+
+* apisix-java-sdk-resilience4j 모듈 추가 ([4370c69](https://gitlab.gabia.com/cloud/system/common-lib/apisix-java-sdk/commit/4370c692986dca0038c778ef9a9c7822af106670))
+* ApisixRequestExecutor에서 HttpClient를 직접 사용하지 않고 Processor를 사용하도록 수정 ([0e6fbd1](https://gitlab.gabia.com/cloud/system/common-lib/apisix-java-sdk/commit/0e6fbd16b94a5c94fc9876f2d2d979434d4f755d)), closes [cloud/system/system_common_issue_wiki#917](https://gitlab.gabia.com/cloud/system/system_common_issue_wiki/issues/917)
+
 # [2.3.0](https://gitlab.gabia.com/cloud/system/common-lib/apisix-java-sdk/compare/2.2.1...2.3.0) (2025-11-22)
 
 
