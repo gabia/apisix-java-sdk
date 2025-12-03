@@ -1,7 +1,7 @@
 {
   "name": "apisix-java-sdk",
   "devDependencies": {
-    "prettier": "3.7.2"
+    "prettier": "3.7.3"
   },
   "scripts": {
     "prepare": "git config --local blame.ignoreRevsFile .git-blame-ignore-revs"
