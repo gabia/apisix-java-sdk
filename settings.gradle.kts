@@ -14,3 +14,4 @@ rootProject.name = "apisix-java-sdk"
 include("apisix-java-sdk")
 include("apisix-gcloud-s3gateway")
 include("apisix-java-sdk-resilience4j")
+include("apisix-java-sdk-bom")
