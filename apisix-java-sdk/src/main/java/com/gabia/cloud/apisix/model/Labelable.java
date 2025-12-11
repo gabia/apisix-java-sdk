@@ -1,9 +1,9 @@
 package com.gabia.cloud.apisix.model;
 
 import java.util.Map;
-import org.jspecify.annotations.Nullable;
+import org.jspecify.annotations.NonNull;
 
 public interface Labelable {
 
-    @Nullable Map<String, String> getLabels();
+    @NonNull Map<String, String> getLabels();
 }
