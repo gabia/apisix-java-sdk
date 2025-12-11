@@ -4,6 +4,7 @@ import java.time.Instant;
 import java.util.Collections;
 import java.util.Map;
 import lombok.AccessLevel;
+import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.ToString;
@@ -13,8 +14,10 @@ import org.jspecify.annotations.Nullable;
 @Getter
 @ToString
 @NoArgsConstructor(force = true, access = AccessLevel.PRIVATE)
+@EqualsAndHashCode(cacheStrategy = EqualsAndHashCode.CacheStrategy.LAZY, onlyExplicitlyIncluded = true)
 public final class Upstream implements Identifiable, Labelable, Auditable {
 
+    @EqualsAndHashCode.Include
     @Nullable private final String id;
 
     @Nullable private final String description;

@@ -6,6 +6,7 @@ import java.util.Collection;
 import java.util.Collections;
 import java.util.Map;
 import lombok.AccessLevel;
+import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.ToString;
@@ -14,9 +15,11 @@ import org.jspecify.annotations.Nullable;
 
 @ToString
 @NoArgsConstructor(access = AccessLevel.PRIVATE)
+@EqualsAndHashCode(cacheStrategy = EqualsAndHashCode.CacheStrategy.LAZY, onlyExplicitlyIncluded = true)
 public final class ConsumerGroup implements Identifiable, PluginConfigurable {
 
     @Getter
+    @EqualsAndHashCode.Include
     @NonNull private String id;
 
     @NonNull private Map<String, PluginConfiguration> plugins = Collections.emptyMap();

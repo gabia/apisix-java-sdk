@@ -15,10 +15,11 @@ import org.jspecify.annotations.Nullable;
 
 @ToString
 @NoArgsConstructor(access = AccessLevel.PRIVATE)
-@EqualsAndHashCode(cacheStrategy = EqualsAndHashCode.CacheStrategy.LAZY)
+@EqualsAndHashCode(cacheStrategy = EqualsAndHashCode.CacheStrategy.LAZY, onlyExplicitlyIncluded = true)
 public final class GlobalRule implements Identifiable, PluginConfigurable, Auditable {
 
     @Getter
+    @EqualsAndHashCode.Include
     @NonNull private String id;
 
     @NonNull private Map<String, PluginConfiguration> plugins = Collections.emptyMap();
