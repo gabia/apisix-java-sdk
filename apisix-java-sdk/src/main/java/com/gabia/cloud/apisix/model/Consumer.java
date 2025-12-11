@@ -1,7 +1,7 @@
 package com.gabia.cloud.apisix.model;
 
 import com.gabia.cloud.apisix.plugin.PluginConfiguration;
-import java.time.Instant;
+import java.time.ZonedDateTime;
 import java.util.Collection;
 import java.util.Collections;
 import java.util.Map;
@@ -34,10 +34,10 @@ public final class Consumer implements UserNamed, PluginConfigurable, Labelable,
     @Nullable private String desc;
 
     @Getter
-    @NonNull private Instant createTime;
+    @NonNull private ZonedDateTime createTime;
 
     @Getter
-    @NonNull private Instant updateTime;
+    @NonNull private ZonedDateTime updateTime;
 
     @Override
     public @NonNull Collection<PluginConfiguration> getPlugins() {

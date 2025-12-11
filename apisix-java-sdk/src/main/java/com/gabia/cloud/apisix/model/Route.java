@@ -1,7 +1,7 @@
 package com.gabia.cloud.apisix.model;
 
 import com.gabia.cloud.apisix.plugin.PluginConfiguration;
-import java.time.Instant;
+import java.time.ZonedDateTime;
 import java.util.Collection;
 import java.util.Collections;
 import java.util.List;
@@ -93,10 +93,10 @@ public final class Route implements Identifiable, PluginConfigurable, Labelable,
     @Nullable private final Timeout timeout;
 
     @Getter
-    @NonNull private final Instant createTime;
+    @NonNull private final ZonedDateTime createTime;
 
     @Getter
-    @NonNull private final Instant updateTime;
+    @NonNull private final ZonedDateTime updateTime;
 
     @Override
     public @NonNull Collection<? extends PluginConfiguration> getPlugins() {

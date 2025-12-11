@@ -1,7 +1,7 @@
 package com.gabia.cloud.apisix.model;
 
 import com.gabia.cloud.apisix.plugin.PluginConfiguration;
-import java.time.Instant;
+import java.time.ZonedDateTime;
 import java.util.Collection;
 import java.util.Collections;
 import java.util.Map;
@@ -25,10 +25,10 @@ public final class ConsumerGroup implements Identifiable, PluginConfigurable {
     @NonNull private Map<String, PluginConfiguration> plugins = Collections.emptyMap();
 
     @Getter
-    @NonNull private Instant createTime;
+    @NonNull private ZonedDateTime createTime;
 
     @Getter
-    @NonNull private Instant updateTime;
+    @NonNull private ZonedDateTime updateTime;
 
     @Override
     @NonNull public Collection<PluginConfiguration> getPlugins() {

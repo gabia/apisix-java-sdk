@@ -1,7 +1,7 @@
 package com.gabia.cloud.apisix.model;
 
 import com.gabia.cloud.apisix.plugin.PluginConfiguration;
-import java.time.Instant;
+import java.time.ZonedDateTime;
 import java.util.Collection;
 import java.util.Collections;
 import java.util.List;
@@ -47,10 +47,10 @@ public final class Service implements Identifiable, PluginConfigurable, Labelabl
     @NonNull private List<String> hosts = Collections.emptyList();
 
     @Getter
-    @NonNull private Instant createTime;
+    @NonNull private ZonedDateTime createTime;
 
     @Getter
-    @NonNull private Instant updateTime;
+    @NonNull private ZonedDateTime updateTime;
 
     @Override
     public @NonNull Collection<? extends PluginConfiguration> getPlugins() {
