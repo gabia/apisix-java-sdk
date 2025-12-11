@@ -1,7 +1,7 @@
 package com.gabia.cloud.apisix.model;
 
 import com.gabia.cloud.apisix.plugin.PluginConfiguration;
-import java.time.Instant;
+import java.time.ZonedDateTime;
 import java.util.Collection;
 import java.util.Collections;
 import java.util.Map;
@@ -34,10 +34,10 @@ public final class Credential implements Identifiable, PluginConfigurable, Label
     @NonNull private final Map<String, String> labels = Collections.emptyMap();
 
     @Getter
-    @NonNull private final Instant createTime;
+    @NonNull private final ZonedDateTime createTime;
 
     @Getter
-    @NonNull private final Instant updateTime;
+    @NonNull private final ZonedDateTime updateTime;
 
     public @NonNull Collection<PluginConfiguration> getPlugins() {
         return plugins.values();

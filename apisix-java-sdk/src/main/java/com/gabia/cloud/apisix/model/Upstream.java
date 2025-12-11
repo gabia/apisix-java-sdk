@@ -1,6 +1,6 @@
 package com.gabia.cloud.apisix.model;
 
-import java.time.Instant;
+import java.time.ZonedDateTime;
 import java.util.Collections;
 import java.util.Map;
 import lombok.AccessLevel;
@@ -56,7 +56,7 @@ public final class Upstream implements Identifiable, Labelable, Auditable {
 
     @Nullable private final UpstreamTls tls;
 
-    @Nullable private final Instant createTime;
+    @NonNull private final ZonedDateTime createTime;
 
-    @Nullable private final Instant updateTime;
+    @NonNull private final ZonedDateTime updateTime;
 }
