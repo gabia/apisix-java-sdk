@@ -20,43 +20,43 @@ public final class Upstream implements Identifiable, Labelable, Auditable {
     @EqualsAndHashCode.Include
     @Nullable private final String id;
 
-    @Nullable private final String description;
+    @Nullable private String description;
 
-    @Nullable private final String key;
+    @Nullable private String key;
 
-    @Nullable private final Integer retries;
+    @Nullable private Integer retries;
 
-    @Nullable private final Integer retryTimeout;
+    @Nullable private Integer retryTimeout;
 
-    @Nullable private final String passHost;
+    @Nullable private String passHost;
 
-    @Nullable private final String upstreamHost;
+    @Nullable private String upstreamHost;
 
-    @Nullable private final String type;
+    @Nullable private String type;
 
-    @Nullable private final String hashOn;
+    @Nullable private String hashOn;
 
-    @Nullable private final String name;
+    @Nullable private String name;
 
-    @Nullable private final String scheme;
+    @Nullable private String scheme;
 
-    @Nullable private final String serviceName;
+    @Nullable private String serviceName;
 
-    @Nullable private final KeepalivePool keepalivePool;
+    @Nullable private KeepalivePool keepalivePool;
 
-    @Nullable private final Timeout timeout;
+    @Nullable private Timeout timeout;
 
-    @Nullable private final String discoveryType;
+    @Nullable private String discoveryType;
 
-    @NonNull private final Map<String, String> labels = Collections.emptyMap();
+    @NonNull private Map<String, String> labels = Collections.emptyMap();
 
-    @Nullable private final UpstreamDiscoveryArguments discoveryArgs;
+    @Nullable private UpstreamDiscoveryArguments discoveryArgs;
 
-    @NonNull private final Map<String, Integer> nodes = Collections.emptyMap();
+    @NonNull private Map<String, Integer> nodes = Collections.emptyMap();
 
-    @Nullable private final UpstreamTls tls;
+    @Nullable private UpstreamTls tls;
 
-    @NonNull private final ZonedDateTime createTime;
+    @NonNull private ZonedDateTime createTime;
 
-    @NonNull private final ZonedDateTime updateTime;
+    @NonNull private ZonedDateTime updateTime;
 }

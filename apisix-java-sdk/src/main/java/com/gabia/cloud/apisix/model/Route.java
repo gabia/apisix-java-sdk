@@ -22,81 +22,81 @@ public final class Route implements Identifiable, PluginConfigurable, Labelable,
 
     @Getter
     @NonNull @EqualsAndHashCode.Include
-    private final String id;
+    private String id;
 
     @Getter
-    @Nullable private final String name;
+    @Nullable private String name;
 
     @Getter
-    @Nullable private final String desc;
+    @Nullable private String desc;
 
     @Getter
-    @NonNull private final Map<String, String> labels = Collections.emptyMap();
+    @NonNull private Map<String, String> labels = Collections.emptyMap();
 
     @Getter
-    private final int status;
+    private int status;
 
     @Getter
-    private final boolean enableWebsocket;
+    private boolean enableWebsocket;
 
     @Getter
-    private final int priority;
+    private int priority;
 
-    @NonNull private final Map<String, PluginConfiguration> plugins = Collections.emptyMap();
-
-    @Getter
-    @Nullable private final String filterFunc;
+    @NonNull private Map<String, PluginConfiguration> plugins = Collections.emptyMap();
 
     @Getter
-    @NonNull private final List<Object> vars;
+    @Nullable private String filterFunc;
 
     @Getter
-    @Nullable private final String scriptId;
+    @NonNull private List<Object> vars;
 
     @Getter
-    @Nullable private final String script;
+    @Nullable private String scriptId;
 
     @Getter
-    @Nullable private final String serviceId;
+    @Nullable private String script;
 
     @Getter
-    @Nullable private final String pluginConfigId;
+    @Nullable private String serviceId;
 
     @Getter
-    @Nullable private final String upstreamId;
+    @Nullable private String pluginConfigId;
 
     @Getter
-    @Nullable private final Upstream upstream;
+    @Nullable private String upstreamId;
 
     @Getter
-    @NonNull private final Set<String> hosts = Collections.emptySet();
+    @Nullable private Upstream upstream;
 
     @Getter
-    @Nullable private final String host;
+    @NonNull private Set<String> hosts = Collections.emptySet();
 
     @Getter
-    @Nullable private final String uri;
+    @Nullable private String host;
 
     @Getter
-    @NonNull private final Set<String> uris = Collections.emptySet();
+    @Nullable private String uri;
 
     @Getter
-    @NonNull private final Set<String> remoteAddrs = Collections.emptySet();
+    @NonNull private Set<String> uris = Collections.emptySet();
 
     @Getter
-    @Nullable private final String remoteAddr;
+    @NonNull private Set<String> remoteAddrs = Collections.emptySet();
 
     @Getter
-    @NonNull private final Set<String> methods = Collections.emptySet();
+    @Nullable private String remoteAddr;
 
     @Getter
-    @Nullable private final Timeout timeout;
+    @NonNull private Set<String> methods = Collections.emptySet();
 
     @Getter
-    @NonNull private final ZonedDateTime createTime;
+    @Nullable private Timeout timeout;
 
     @Getter
-    @NonNull private final ZonedDateTime updateTime;
+    @NonNull private ZonedDateTime createTime;
+
+    @Getter
+    @NonNull private ZonedDateTime updateTime;
 
     @Override
     public @NonNull Collection<? extends PluginConfiguration> getPlugins() {
