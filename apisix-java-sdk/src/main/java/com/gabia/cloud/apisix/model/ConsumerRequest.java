@@ -28,6 +28,7 @@ public final class ConsumerRequest {
     public static ConsumerRequest.@NonNull ConsumerRequestBuilder from(@NonNull Consumer consumer) {
         return ConsumerRequest.builder()
                 .username(consumer.getUsername())
+                .labels(consumer.getLabels())
                 .groupId(consumer.getGroupId())
                 .plugins(consumer.getPlugins())
                 .desc(consumer.getDesc());
