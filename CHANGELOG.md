@@ -1,3 +1,32 @@
+# [3.0.0](https://gitlab.gabia.com/cloud/system/common-lib/apisix-java-sdk/compare/2.4.0...3.0.0) (2025-12-12)
+
+
+### Bug Fixes
+
+* add missing labels field ([1f26baa](https://gitlab.gabia.com/cloud/system/common-lib/apisix-java-sdk/commit/1f26baa5f4444cd8575f4479acf6f0d7bfe7717e))
+
+
+### Features
+
+* add apisix-java-sdk-bom ([6f46a5d](https://gitlab.gabia.com/cloud/system/common-lib/apisix-java-sdk/commit/6f46a5d15d78b7c5ac562b9d96631cb1b546ca51))
+* add equals and hashcode ([8f48ef7](https://gitlab.gabia.com/cloud/system/common-lib/apisix-java-sdk/commit/8f48ef70ee1b32dae1bc98fadd3d85b39b58cd8a))
+* change instant to zoneddatetime ([e5f6270](https://gitlab.gabia.com/cloud/system/common-lib/apisix-java-sdk/commit/e5f62708d83bd94ebbce6d272fbf447dcea0dc4f))
+* labelable이 NonNull하게 수정 ([399c73d](https://gitlab.gabia.com/cloud/system/common-lib/apisix-java-sdk/commit/399c73d1515ac0d4d46d4eeb90f19cc5d933e3c8))
+* remove final ([b9024d5](https://gitlab.gabia.com/cloud/system/common-lib/apisix-java-sdk/commit/b9024d50f29f47f81bfc1a0160e396cbf1db662d))
+
+
+### BREAKING CHANGES
+
+* model final 키워드 수정
+
+See merge request cloud/system/common-lib/apisix-java-sdk!82
+* 모델 데이터 타입 변경
+
+See merge request cloud/system/common-lib/apisix-java-sdk!81
+* 인터페이스 Nullability 변경
+
+See merge request cloud/system/common-lib/apisix-java-sdk!78
+
 # [2.4.0](https://gitlab.gabia.com/cloud/system/common-lib/apisix-java-sdk/compare/2.3.0...2.4.0) (2025-12-02)
 
 
