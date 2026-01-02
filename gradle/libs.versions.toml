@@ -6,11 +6,11 @@ java = "21"
 
 [libraries]
 
-gradle-spotless = { module = "com.diffplug.spotless:com.diffplug.spotless.gradle.plugin", version = "7.0.4" }
+gradle-spotless = { module = "com.diffplug.spotless:com.diffplug.spotless.gradle.plugin", version = "8.10.4" }
 
-gradle-lombok = { module = "io.freefair.gradle:lombok-plugin", version = "8.14.2" }
+gradle-lombok = { module = "io.freefair.gradle:lombok-plugin", version = "9.8.2" }
 
-gradle-maven-publish = { module = "com.vanniktech:gradle-maven-publish-plugin", version = "0.34.0" }
+gradle-maven-publish = { module = "com.vanniktech:gradle-maven-publish-plugin", version = "0.37.0" }
 
 spring-boot3-dependencies = { module = "org.springframework.boot:spring-boot-dependencies", version = "3.5.13" }
 
