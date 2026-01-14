@@ -6,7 +6,6 @@
 ## 🔍 테스트 내용
 -->
 
-
 /draft
 /assign me
 
