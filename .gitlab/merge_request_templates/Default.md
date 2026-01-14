@@ -6,8 +6,6 @@
 ## 🔍 테스트 내용
 -->
 
-@cloud/system
-
 /draft
 /assign me
 
