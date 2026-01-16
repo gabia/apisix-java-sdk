@@ -1,3 +1,13 @@
+## [3.0.1](https://gitlab.gabia.com/cloud/system/common-lib/apisix-java-sdk/compare/3.0.0...3.0.1) (2026-01-16)
+
+
+### Bug Fixes
+
+* **deps:** update dependency com.gabia.cloud.gradle:gcloud-conventions to v2 ([0d7982c](https://gitlab.gabia.com/cloud/system/common-lib/apisix-java-sdk/commit/0d7982c081cdce7d23ff45f4511200aa6665c5fc))
+* **deps:** update dependency org.mockito:mockito-bom to v5.21.0 ([95c10f6](https://gitlab.gabia.com/cloud/system/common-lib/apisix-java-sdk/commit/95c10f66c83562a13cf43419323148ff5927940f))
+* **deps:** update dependency org.testcontainers:testcontainers-bom to v1.21.4 ([65c69f5](https://gitlab.gabia.com/cloud/system/common-lib/apisix-java-sdk/commit/65c69f5615471e3b37d9d6b215f2a36ce8db5f08))
+* retry config builder 제네릭 수정 ([02c597e](https://gitlab.gabia.com/cloud/system/common-lib/apisix-java-sdk/commit/02c597eb2320ba9a57d8eee7d17609acc48f26e9))
+
 # [3.0.0](https://gitlab.gabia.com/cloud/system/common-lib/apisix-java-sdk/compare/2.4.0...3.0.0) (2025-12-12)
 
 
