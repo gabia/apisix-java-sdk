@@ -47,8 +47,9 @@ public final class Resilience4jRetryApisixRequestProcessor implements ApisixRequ
     }
 
     @NonNull public static Resilience4jRetryApisixRequestProcessor of(
-            @Nullable Consumer<RetryConfig.Builder<?>> configurer, @NonNull Supplier<HttpClient> clientFactory) {
-        var builder = RetryConfig.custom()
+            @Nullable Consumer<RetryConfig.Builder<HttpResponse<JsonNode>>> configurer,
+            @NonNull Supplier<HttpClient> clientFactory) {
+        var builder = RetryConfig.<HttpResponse<JsonNode>>custom()
                 .ignoreExceptions(HttpClientInterruptedException.class)
                 .retryExceptions(RuntimeException.class);
 
