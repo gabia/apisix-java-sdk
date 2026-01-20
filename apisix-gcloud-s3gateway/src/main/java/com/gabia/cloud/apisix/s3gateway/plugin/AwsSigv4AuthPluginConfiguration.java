@@ -1,6 +1,8 @@
 package com.gabia.cloud.apisix.s3gateway.plugin;
 
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.gabia.cloud.apisix.plugin.PluginConfiguration;
+import com.gabia.cloud.apisix.s3gateway.util.RolesSetDeserializer;
 import java.util.Set;
 import lombok.AccessLevel;
 import lombok.AllArgsConstructor;
@@ -26,6 +28,7 @@ public final class AwsSigv4AuthPluginConfiguration implements PluginConfiguratio
     @Nullable private String secretKey;
 
     @Nullable @Singular
+    @JsonDeserialize(using = RolesSetDeserializer.class)
     private Set<String> roles;
 
     @Override
