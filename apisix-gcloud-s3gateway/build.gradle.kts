@@ -29,6 +29,9 @@ dependencies {
 
     implementation(platform(libs.jackson.bom))
     compileOnly("com.fasterxml.jackson.core:jackson-annotations")
+    implementation("com.fasterxml.jackson.core:jackson-databind")
+
+    testImplementation("com.fasterxml.jackson.core:jackson-databind")
 }
 
 mavenPublishing {
