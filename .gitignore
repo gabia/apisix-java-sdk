@@ -4,6 +4,14 @@
 # Ignore Gradle build output directory
 bin/
 build/
+.build-cache/
+
+/gradle-*.properties
+
+# Eclipse
+.classpath
+.project
+.settings/
 
 # vscode
 .vscode/*
@@ -13,14 +21,20 @@ build/
 # idea
 .idea/
 
+# Backup and temp files
 *.bak
 *.tmp
 *.temp
 
-/gradle-*.properties
-
+# dotenv files
 *.env
 
+# mac
 .DS_Store
 
+### Windows ###
+Thumbs.db
+[Dd]esktop.ini
+
+# NodeJS
 node_modules/
