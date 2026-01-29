@@ -1,3 +1,11 @@
+## [3.0.2](https://gitlab.gabia.com/cloud/system/common-lib/apisix-java-sdk/compare/3.0.1...3.0.2) (2026-01-29)
+
+
+### Bug Fixes
+
+* apisix에서 roles가 빈 오브젝트 형식으로 들어오는 경우도 역직렬화할 수 있도록 수정 ([192713a](https://gitlab.gabia.com/cloud/system/common-lib/apisix-java-sdk/commit/192713a8e927004a682a90c75f29652389ca3e83))
+* **deps:** update dependency com.fasterxml.jackson:jackson-bom to v2.21.0 ([203c7d9](https://gitlab.gabia.com/cloud/system/common-lib/apisix-java-sdk/commit/203c7d9d96a6e3805662f6344dce2b2af47f1643))
+
 ## [3.0.1](https://gitlab.gabia.com/cloud/system/common-lib/apisix-java-sdk/compare/3.0.0...3.0.1) (2026-01-16)
 
 
