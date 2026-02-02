@@ -9,9 +9,11 @@ build/
 /gradle-*.properties
 
 # Eclipse
+.factorypath
 .classpath
 .project
 .settings/
+out/
 
 # vscode
 .vscode/*
