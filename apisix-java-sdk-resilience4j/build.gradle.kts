@@ -31,7 +31,7 @@ dependencies {
     compileOnly("com.fasterxml.jackson.core:jackson-annotations")
     implementation("com.fasterxml.jackson.core:jackson-databind")
 
-    api("io.github.resilience4j:resilience4j-retry:2.3.0")
+    api("io.github.resilience4j:resilience4j-retry:2.4.0")
 
     testImplementation(platform(libs.mockito.bom))
     testImplementation("org.mockito:mockito-junit-jupiter")
