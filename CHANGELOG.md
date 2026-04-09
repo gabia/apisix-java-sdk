@@ -1,3 +1,14 @@
+## [3.0.3](https://gitlab.gabia.com/cloud/system/common-lib/apisix-java-sdk/compare/3.0.2...3.0.3) (2026-04-09)
+
+
+### Bug Fixes
+
+* **deps:** update dependency com.fasterxml.jackson:jackson-bom to v2.21.1 ([64b14f0](https://gitlab.gabia.com/cloud/system/common-lib/apisix-java-sdk/commit/64b14f0c5b1c39221bf863104404d8d28cf42c1a))
+* **deps:** update dependency com.fasterxml.jackson:jackson-bom to v2.21.2 ([f509d7f](https://gitlab.gabia.com/cloud/system/common-lib/apisix-java-sdk/commit/f509d7ffa6a7ec2d848ffdeef9b82c39574a157d))
+* **deps:** update dependency io.github.resilience4j:resilience4j-retry to v2.4.0 ([ad0271e](https://gitlab.gabia.com/cloud/system/common-lib/apisix-java-sdk/commit/ad0271ec702da625b6f26c8c57420eaf713b6917))
+* **deps:** update dependency org.mockito:mockito-bom to v5.22.0 ([1af8fa1](https://gitlab.gabia.com/cloud/system/common-lib/apisix-java-sdk/commit/1af8fa1b057477500bd0921b5825e7fb668095a4))
+* **deps:** update dependency org.mockito:mockito-bom to v5.23.0 ([1b9915f](https://gitlab.gabia.com/cloud/system/common-lib/apisix-java-sdk/commit/1b9915f322f3445814246954081d2e0f319110b7))
+
 ## [3.0.2](https://gitlab.gabia.com/cloud/system/common-lib/apisix-java-sdk/compare/3.0.1...3.0.2) (2026-01-29)
 
 
