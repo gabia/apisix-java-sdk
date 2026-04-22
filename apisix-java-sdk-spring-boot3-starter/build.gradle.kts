@@ -1,0 +1,57 @@
+import org.springframework.boot.gradle.plugin.SpringBootPlugin
+
+plugins {
+    id("com.gabia.cloud.apisix.java-library-conventions")
+
+    id("com.gabia.cloud.gradle.lombok-conventions")
+
+    id("com.gabia.cloud.gradle.maven-publish-conventions")
+
+    id("com.gabia.cloud.apisix.maven-publish-conventions")
+
+    id("org.springframework.boot") version "3.5.13"
+}
+
+java {
+    toolchain {
+        languageVersion.set(JavaLanguageVersion.of(21))
+    }
+}
+
+dependencies {
+    api(project(":apisix-java-sdk"))
+
+    implementation(platform(SpringBootPlugin.BOM_COORDINATES))
+    annotationProcessor(platform((SpringBootPlugin.BOM_COORDINATES)))
+
+    implementation("org.springframework.boot:spring-boot-starter")
+    implementation("org.springframework.boot:spring-boot-starter-json")
+    implementation("org.springframework.boot:spring-boot-starter-validation")
+
+    annotationProcessor("org.springframework.boot:spring-boot-autoconfigure-processor")
+    annotationProcessor("org.springframework.boot:spring-boot-configuration-processor")
+
+    testImplementation("org.springframework.boot:spring-boot-starter-test") {
+        exclude(group = "org.junit.vintage", module = "junit-vintage-engine")
+    }
+}
+
+val bootJar by tasks.getting {
+    enabled = false
+}
+
+val bootRun by tasks.getting {
+    enabled = false
+}
+
+val test by tasks.getting(Test::class) {
+    jvmArgs(listOf("-Dspring.profiles.active=test"))
+}
+
+publishing {
+    publications {
+        create<MavenPublication>("maven") {
+            from(components["java"])
+        }
+    }
+}
