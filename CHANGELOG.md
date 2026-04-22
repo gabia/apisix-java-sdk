@@ -1,3 +1,10 @@
+# [3.1.0](https://gitlab.gabia.com/cloud/system/common-lib/apisix-java-sdk/compare/3.0.3...3.1.0) (2026-04-22)
+
+
+### Features
+
+* add Spring Boot 3/4 starter modules ([71ae8c6](https://gitlab.gabia.com/cloud/system/common-lib/apisix-java-sdk/commit/71ae8c6164b6b85601af622eb1809ef032f5bd12)), closes [cloud/system/system_common_issue_wiki#1075](https://gitlab.gabia.com/cloud/system/system_common_issue_wiki/issues/1075)
+
 ## [3.0.3](https://gitlab.gabia.com/cloud/system/common-lib/apisix-java-sdk/compare/3.0.2...3.0.3) (2026-04-09)
 
 
