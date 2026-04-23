@@ -3,22 +3,14 @@ import com.vanniktech.maven.publish.JavadocJar
 import com.vanniktech.maven.publish.SourcesJar
 
 plugins {
+    id("com.gabia.cloud.apisix.lombok-conventions")
+
     id("com.gabia.cloud.apisix.formatter-conventions")
 
     id("com.gabia.cloud.apisix.java-library-conventions")
 
-    id("com.gabia.cloud.apisix.lombok-conventions")
-
     id("com.gabia.cloud.apisix.maven-publish-conventions")
 
-    id("com.gabia.cloud.apisix.maven-publish-conventions")
-
-}
-
-java {
-    toolchain {
-        languageVersion.set(JavaLanguageVersion.of(21))
-    }
 }
 
 dependencies {

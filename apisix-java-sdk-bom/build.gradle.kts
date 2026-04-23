@@ -5,8 +5,6 @@ plugins {
 
     id("com.gabia.cloud.apisix.maven-publish-conventions")
 
-    id("com.gabia.cloud.apisix.maven-publish-conventions")
-
     `java-platform`
 }
 
