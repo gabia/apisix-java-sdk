@@ -1,5 +1,5 @@
 plugins {
-    id("com.gabia.cloud.apisix.java-common-conventions")
+    `jvm-test-suite`
 }
 
 testing {

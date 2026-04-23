@@ -1,19 +1,18 @@
 plugins {
+
+    alias(libs.plugins.gcloud.java.library.conventions)
+
+    alias(libs.plugins.gcloud.lombok.conventions)
+
+    alias(libs.plugins.gcloud.maven.publish.conventions)
+
+    alias(libs.plugins.gcloud.java.formatter.conventions)
+
     id("com.gabia.cloud.apisix.java-library-conventions")
-
-    id("com.gabia.cloud.gradle.lombok-conventions")
-
-    id("com.gabia.cloud.gradle.maven-publish-conventions")
 
     id("com.gabia.cloud.apisix.maven-publish-conventions")
 
     id("com.gabia.cloud.apisix.java-integration-test-conventions")
-}
-
-java {
-    toolchain {
-        languageVersion.set(JavaLanguageVersion.of(21))
-    }
 }
 
 dependencies {

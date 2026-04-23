@@ -1,3 +1,21 @@
+[versions]
+
+gcloud-gradle-plugin = "2.0.0"
+
+[plugins]
+
+gcloud-common-conventions = { id = "com.gabia.cloud.gradle.common-conventions", version.ref = "gcloud-gradle-plugin" }
+
+gcloud-java-library-conventions = { id = "com.gabia.cloud.gradle.java-library-conventions", version.ref = "gcloud-gradle-plugin" }
+
+gcloud-git-versioning-conventions = { id = "com.gabia.cloud.gradle.git-versioning-conventions", version.ref = "gcloud-gradle-plugin" }
+
+gcloud-java-formatter-conventions = { id = "com.gabia.cloud.gradle.java-formatter-conventions", version.ref = "gcloud-gradle-plugin" }
+
+gcloud-lombok-conventions = { id = "com.gabia.cloud.gradle.lombok-conventions", version.ref = "gcloud-gradle-plugin" }
+
+gcloud-maven-publish-conventions = { id = "com.gabia.cloud.gradle.maven-publish-conventions", version.ref = "gcloud-gradle-plugin" }
+
 [libraries]
 
 gradle-gcloud-conventions = { module = "com.gabia.cloud.gradle:gcloud-conventions", version = "2.0.0" }

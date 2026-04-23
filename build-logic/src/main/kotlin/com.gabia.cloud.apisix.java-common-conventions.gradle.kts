@@ -1,11 +1,14 @@
 import org.gradle.api.plugins.jvm.JvmTestSuite
 
 plugins {
-    id("com.gabia.cloud.gradle.java-common-conventions")
+    java
+}
 
-    id("com.gabia.cloud.gradle.java-formatter-conventions")
 
-    `jvm-test-suite`
+java {
+    toolchain {
+        languageVersion.set(JavaLanguageVersion.of(21))
+    }
 }
 
 testing {

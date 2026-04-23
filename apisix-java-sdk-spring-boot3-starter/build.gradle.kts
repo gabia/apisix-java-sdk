@@ -1,21 +1,20 @@
 import org.springframework.boot.gradle.plugin.SpringBootPlugin
 
 plugins {
+
+    alias(libs.plugins.gcloud.java.library.conventions)
+
+    alias(libs.plugins.gcloud.lombok.conventions)
+
+    alias(libs.plugins.gcloud.maven.publish.conventions)
+
+    alias(libs.plugins.gcloud.java.formatter.conventions)
+
     id("com.gabia.cloud.apisix.java-library-conventions")
-
-    id("com.gabia.cloud.gradle.lombok-conventions")
-
-    id("com.gabia.cloud.gradle.maven-publish-conventions")
 
     id("com.gabia.cloud.apisix.maven-publish-conventions")
 
     id("org.springframework.boot") version "3.5.13"
-}
-
-java {
-    toolchain {
-        languageVersion.set(JavaLanguageVersion.of(21))
-    }
 }
 
 dependencies {
