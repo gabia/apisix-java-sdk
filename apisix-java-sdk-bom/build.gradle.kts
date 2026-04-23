@@ -1,7 +1,7 @@
 plugins {
-    id("com.gabia.cloud.gradle.common-conventions")
+    alias(libs.plugins.gcloud.common.conventions)
 
-    id("com.gabia.cloud.gradle.maven-publish-conventions")
+    alias(libs.plugins.gcloud.maven.publish.conventions)
 
     id("com.gabia.cloud.apisix.maven-publish-conventions")
 
