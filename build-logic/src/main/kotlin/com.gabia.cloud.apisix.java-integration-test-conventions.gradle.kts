@@ -12,3 +12,18 @@ testing {
         }
     }
 }
+
+configurations {
+    val implementation by getting
+
+    val integrationTestImplementation by getting
+
+    integrationTestImplementation.extendsFrom(implementation)
+}
+
+val integrationTest by tasks.getting(Test::class) {
+    reports {
+        html.required.set(true)
+        junitXml.required.set(true)
+    }
+}
