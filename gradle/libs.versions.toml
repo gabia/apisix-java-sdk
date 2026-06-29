@@ -12,9 +12,9 @@ gradle-lombok = { module = "io.freefair.gradle:lombok-plugin", version = "9.8.2"
 
 gradle-maven-publish = { module = "com.vanniktech:gradle-maven-publish-plugin", version = "0.37.0" }
 
-spring-boot3-dependencies = { module = "org.springframework.boot:spring-boot-dependencies", version = "3.5.14" }
+spring-boot3-dependencies = { module = "org.springframework.boot:spring-boot-dependencies", version = "3.5.15" }
 
-spring-boot4-dependencies = { module = "org.springframework.boot:spring-boot-dependencies", version = "4.0.6" }
+spring-boot4-dependencies = { module = "org.springframework.boot:spring-boot-dependencies", version = "4.1.0" }
 
 jackson-bom = { module = "com.fasterxml.jackson:jackson-bom", version = "2.22.0" }
 
