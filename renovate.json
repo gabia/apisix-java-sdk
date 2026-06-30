@@ -1,4 +1,18 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "extends": ["config:recommended"]
+  "extends": ["config:recommended"],
+  "packageRules": [
+    {
+      "matchCategories": ["java"],
+      "matchFileNames": ["apisix-java-sdk-spring-boot3-starter/**"],
+      "matchDepNames": ["org.springframework.boot"],
+      "allowedVersions": "<4.0"
+    },
+    {
+      "matchCategories": ["java"],
+      "matchFileNames": ["apisix-java-sdk-spring-boot4-starter/**"],
+      "matchDepNames": ["org.springframework.boot"],
+      "allowedVersions": "<5.0"
+    }
+  ]
 }
