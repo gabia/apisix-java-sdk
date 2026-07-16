@@ -1,3 +1,22 @@
+# [3.2.0](https://gitlab.gabia.com/cloud/system/common-lib/apisix-java-sdk/compare/3.1.0...3.2.0) (2026-07-16)
+
+
+### Bug Fixes
+
+* **deps:** update dependency com.fasterxml.jackson:jackson-bom to v2.21.3 ([e788d20](https://gitlab.gabia.com/cloud/system/common-lib/apisix-java-sdk/commit/e788d206a57fc44ffc3b280098c51165d022ddee))
+* **deps:** update dependency com.fasterxml.jackson:jackson-bom to v2.22.0 ([1ad5e04](https://gitlab.gabia.com/cloud/system/common-lib/apisix-java-sdk/commit/1ad5e04827bacc5a2fcb09b6d9276cf3e80fb43e))
+* **deps:** update dependency com.fasterxml.jackson:jackson-bom to v2.22.1 ([a21cc2e](https://gitlab.gabia.com/cloud/system/common-lib/apisix-java-sdk/commit/a21cc2ee044b1f90510347891a993494e5ad9d2e))
+* **deps:** update dependency org.slf4j:slf4j-bom to v2.0.18 ([72bffea](https://gitlab.gabia.com/cloud/system/common-lib/apisix-java-sdk/commit/72bffeaba43c141cf386012d4d7bcf2d903e93c7))
+* **deps:** update dependency org.testcontainers:testcontainers-bom to v2 ([71f9d2a](https://gitlab.gabia.com/cloud/system/common-lib/apisix-java-sdk/commit/71f9d2a141ed8518c71f2d13d61c511cda79685d))
+* **deps:** update spring boot ([021556a](https://gitlab.gabia.com/cloud/system/common-lib/apisix-java-sdk/commit/021556ad3bf5ac8f3e7e82547bbc163465dd59d4))
+* request body plugins 필드가 비었을 때 직렬화 가능하도록 수정 ([85d899a](https://gitlab.gabia.com/cloud/system/common-lib/apisix-java-sdk/commit/85d899a6c6b13b8b11c5b940415e9c68475563f3))
+
+
+### Features
+
+* gabiacloud_consumer_dispatch 플러그인 추가 ([44720dc](https://gitlab.gabia.com/cloud/system/common-lib/apisix-java-sdk/commit/44720dce8328a30f7bea17f6da877362cf4c1cf2))
+* key-auth 플러그인 추가 ([518272f](https://gitlab.gabia.com/cloud/system/common-lib/apisix-java-sdk/commit/518272f24ad5ae5d904617867c28d74d420a38cf))
+
 # [3.1.0](https://gitlab.gabia.com/cloud/system/common-lib/apisix-java-sdk/compare/3.0.3...3.1.0) (2026-04-22)
 
 
