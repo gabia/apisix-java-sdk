@@ -1,5 +1,6 @@
 package com.gabia.cloud.apisix.model;
 
+import com.fasterxml.jackson.annotation.JsonInclude;
 import com.gabia.cloud.apisix.plugin.PluginConfiguration;
 import java.util.Collection;
 import java.util.HashMap;
@@ -17,6 +18,7 @@ import org.jspecify.annotations.NonNull;
 @AllArgsConstructor(access = AccessLevel.PRIVATE)
 public final class ConsumerGroupRequest {
 
+    @JsonInclude(JsonInclude.Include.NON_NULL)
     @NonNull private Map<String, PluginConfiguration> plugins;
 
     public static ConsumerGroupRequest.@NonNull ConsumerGroupRequestBuilder from(@NonNull ConsumerGroup group) {
