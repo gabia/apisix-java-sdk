@@ -177,5 +177,17 @@ final class ConsumerGroupApiIntegrationTest {
             assertEquals("test-group-with-plugin", group.getId());
             assertNotNull(group.getPlugin("basic-auth"));
         }
+
+        @Test
+        @DisplayName("[Success] Create with empty plugin")
+        void testApplyWithEmptyPlugins() {
+            var request = ConsumerGroupRequest.builder().build();
+
+            group = api.apply("test-group-empty-plugins", request);
+
+            assertNotNull(group);
+            assertEquals("test-group-empty-plugins", group.getId());
+            assertTrue(group.getPlugins().isEmpty());
+        }
     }
 }
