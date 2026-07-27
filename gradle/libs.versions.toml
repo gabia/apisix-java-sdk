@@ -18,7 +18,7 @@ gcloud-maven-publish-conventions = { id = "com.gabia.cloud.gradle.maven-publish-
 
 [libraries]
 
-gradle-gcloud-conventions = { module = "com.gabia.cloud.gradle:gcloud-conventions", version = "2.0.0" }
+gradle-gcloud-conventions = { module = "com.gabia.cloud.gradle:gcloud-conventions", version = "3.0.0" }
 
 jackson-bom = { module = "com.fasterxml.jackson:jackson-bom", version = "2.22.1" }
 
