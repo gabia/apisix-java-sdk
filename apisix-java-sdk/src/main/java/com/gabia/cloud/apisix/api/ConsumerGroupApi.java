@@ -82,7 +82,10 @@ public final class ConsumerGroupApi {
 
         executor.process(request);
 
-        return findById(id);
+        var result = findById(id);
+        assert result != null;
+
+        return result;
     }
 
     /**
