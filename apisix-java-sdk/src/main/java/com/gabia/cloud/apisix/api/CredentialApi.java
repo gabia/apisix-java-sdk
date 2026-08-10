@@ -95,7 +95,10 @@ public final class CredentialApi {
 
         executor.process(request);
 
-        return findById(consumer, id);
+        var result = findById(consumer, id);
+        assert result != null;
+
+        return result;
     }
 
     /**
