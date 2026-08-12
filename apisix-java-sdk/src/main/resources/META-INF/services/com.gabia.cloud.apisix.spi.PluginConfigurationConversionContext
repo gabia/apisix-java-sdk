@@ -5,3 +5,4 @@ com.gabia.cloud.apisix.spi.IpRestrictionPluginConfigurationConversionContext
 com.gabia.cloud.apisix.spi.ResponseRewritePluginConfigurationConversionContext
 com.gabia.cloud.apisix.spi.LimitCountPluginConfigurationConversionContext
 com.gabia.cloud.apisix.spi.KeyAuthPluginConfigurationConversionContext
+com.gabia.cloud.apisix.spi.RealIpPluginConfigurationConversionContext
