@@ -1,3 +1,17 @@
+# [3.3.0](https://gitlab.gabia.com/cloud/system/common-lib/apisix-java-sdk/compare/3.2.0...3.3.0) (2026-08-14)
+
+
+### Bug Fixes
+
+* **deps:** update dependency com.gabia.cloud.gradle:gcloud-conventions to v3 ([3cfd2e3](https://gitlab.gabia.com/cloud/system/common-lib/apisix-java-sdk/commit/3cfd2e337cbaa1161ffd407b19ca38fef85dba7d))
+
+
+### Features
+
+* consumer_dispatch 제공하는 gcloud-cloudlog-gateway ([4f478a5](https://gitlab.gabia.com/cloud/system/common-lib/apisix-java-sdk/commit/4f478a5bd4895ee5292a41cea2ab8d0254f41339))
+* real-ip 플러그인 추가 ([1ff6e64](https://gitlab.gabia.com/cloud/system/common-lib/apisix-java-sdk/commit/1ff6e649fe79bf650427cd15b4c00c269fc24c98))
+* s3 metrics logger ([8dc1116](https://gitlab.gabia.com/cloud/system/common-lib/apisix-java-sdk/commit/8dc1116eec26e2c1ecbe3bff84a3e1f9e6999149))
+
 # [3.2.0](https://gitlab.gabia.com/cloud/system/common-lib/apisix-java-sdk/compare/3.1.0...3.2.0) (2026-07-16)
 
 
