@@ -1,3 +1,10 @@
+# [3.4.0](https://gitlab.gabia.com/cloud/system/common-lib/apisix-java-sdk/compare/3.3.0...3.4.0) (2026-08-14)
+
+
+### Features
+
+* add apisix-gcloud-cloudlog-gateway to bom ([b07ccca](https://gitlab.gabia.com/cloud/system/common-lib/apisix-java-sdk/commit/b07ccca02267e846631f487852a03db7e0e9f474))
+
 # [3.3.0](https://gitlab.gabia.com/cloud/system/common-lib/apisix-java-sdk/compare/3.2.0...3.3.0) (2026-08-14)
 
 
