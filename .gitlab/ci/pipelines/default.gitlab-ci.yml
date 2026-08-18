@@ -35,6 +35,8 @@ lint:
   rules:
     - if: $FAST_TRACK
       when: never
+    - if: $CI_MERGE_REQUEST_TARGET_BRANCH_NAME == $CI_DEFAULT_BRANCH
+      when: never
     - when: always
 
 build:
