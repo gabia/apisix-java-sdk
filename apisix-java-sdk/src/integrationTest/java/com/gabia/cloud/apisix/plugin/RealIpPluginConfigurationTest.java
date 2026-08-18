@@ -37,8 +37,8 @@ final class RealIpPluginConfigurationTest {
         }
 
         @Test
-        @DisplayName("[Success] add real-ip")
-        void test() {
+        @DisplayName("[성공] real-ip 플러그인 추가")
+        void addsRealIpConfig() {
             var config = RealIpPluginConfiguration.builder()
                     .source("http_x_forwarded_for")
                     .trustedAddress("127.0.0.1/32")

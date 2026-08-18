@@ -18,7 +18,6 @@ import org.junit.jupiter.api.Test;
 class ServiceApiIntegrationTest {
 
     @Nested
-    @DisplayName("[Success] Create Service")
     class CreateService {
         private ServiceApi api;
         private UpstreamApi upstreamApi;
@@ -53,7 +52,8 @@ class ServiceApiIntegrationTest {
         }
 
         @Test
-        void test() {
+        @DisplayName("[성공] Service 생성")
+        void createsService() {
             var request = ServiceRequest.builder()
                     .host("s3.kr.gabiacloud.com")
                     .desc("test service")
@@ -65,7 +65,6 @@ class ServiceApiIntegrationTest {
     }
 
     @Nested
-    @DisplayName("[Success] Create Service by ID")
     class ApplyServiceById {
         private static final String id = "test-service";
         private ServiceApi api;
@@ -101,7 +100,8 @@ class ServiceApiIntegrationTest {
         }
 
         @Test
-        void test() {
+        @DisplayName("[성공] ID로 Service 생성")
+        void appliesServiceById() {
             var request = ServiceRequest.builder()
                     .host("s3.kr.gabiacloud.com")
                     .desc("test service by id")
@@ -113,7 +113,6 @@ class ServiceApiIntegrationTest {
     }
 
     @Nested
-    @DisplayName("[Success] Find Service by ID")
     class FindServiceById {
         private ServiceApi api;
         private UpstreamApi upstreamApi;
@@ -154,7 +153,8 @@ class ServiceApiIntegrationTest {
         }
 
         @Test
-        void test() {
+        @DisplayName("[성공] ID로 Service 조회")
+        void findsServiceById() {
             var result = api.findById(this.service);
             assertNotNull(result);
             assertEquals(service.getDesc(), result.getDesc());
@@ -162,7 +162,6 @@ class ServiceApiIntegrationTest {
     }
 
     @Nested
-    @DisplayName("[Success] Get All Services")
     class GetAllServices {
         private ServiceApi api;
         private UpstreamApi upstreamApi;
@@ -216,7 +215,8 @@ class ServiceApiIntegrationTest {
         }
 
         @Test
-        void test() {
+        @DisplayName("[성공] 전체 Service 조회")
+        void findsAllServices() {
             var result = api.findAll();
             assertNotNull(result);
             assertTrue(result.spliterator().getExactSizeIfKnown() >= 2
@@ -225,7 +225,6 @@ class ServiceApiIntegrationTest {
     }
 
     @Nested
-    @DisplayName("[Success] Delete Service by ID")
     class DeleteServiceById {
         private Service service;
         private ServiceApi api;
@@ -260,7 +259,8 @@ class ServiceApiIntegrationTest {
         }
 
         @Test
-        void test() {
+        @DisplayName("[성공] ID로 Service 삭제")
+        void deletesServiceById() {
             api.delete(service);
             assertNull(api.findById(service));
         }

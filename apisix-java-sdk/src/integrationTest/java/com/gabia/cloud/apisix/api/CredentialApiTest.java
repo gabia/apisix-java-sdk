@@ -22,7 +22,6 @@ import org.junit.jupiter.api.Test;
 final class CredentialApiTest {
 
     @Nested
-    @DisplayName("[Success] Create Credential")
     final class CreateCredential {
 
         private ConsumerApi consumerApi;
@@ -54,7 +53,8 @@ final class CredentialApiTest {
         }
 
         @Test
-        void test() {
+        @DisplayName("[성공] Credential 생성")
+        void appliesCredential() {
 
             var basicAuthPlugin = BasicAuthPluginConfiguration.builder()
                     .username("test")
@@ -72,7 +72,6 @@ final class CredentialApiTest {
     }
 
     @Nested
-    @DisplayName("[Success] Find Credential by ID")
     final class FindCredentialById {
         private static final String CONSUMER_NAME = "testuser";
 
@@ -104,7 +103,8 @@ final class CredentialApiTest {
         }
 
         @Test
-        void test() {
+        @DisplayName("[성공] ID로 Credential 조회")
+        void findsCredentialById() {
 
             var basicAuth = BasicAuthPluginConfiguration.builder()
                     .username("test")
@@ -132,7 +132,6 @@ final class CredentialApiTest {
     }
 
     @Nested
-    @DisplayName("[Success] Get All Credentials")
     class FindAllCredentials {
 
         private ConsumerApi consumerApi;
@@ -164,7 +163,8 @@ final class CredentialApiTest {
         }
 
         @Test
-        void test() {
+        @DisplayName("[성공] 전체 Credential 조회")
+        void findsAllCredentials() {
 
             var plugin = BasicAuthPluginConfiguration.builder()
                     .username("test")
@@ -193,7 +193,6 @@ final class CredentialApiTest {
     }
 
     @Nested
-    @DisplayName("[Success] Delete Credential")
     class DeleteCredential {
 
         private ConsumerApi consumerApi;
@@ -238,7 +237,8 @@ final class CredentialApiTest {
         }
 
         @Test
-        void test() {
+        @DisplayName("[성공] Credential 삭제")
+        void deletesCredential() {
             api.delete(consumer, "test-credential");
             assertNull(api.findById(consumer, "test-credential"));
         }

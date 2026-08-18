@@ -23,7 +23,6 @@ import org.junit.jupiter.api.Test;
 class RouteApiIntegrationTest {
 
     @Nested
-    @DisplayName("[Success] Create Route")
     class CreateRoute {
 
         private RouteApi api;
@@ -34,7 +33,8 @@ class RouteApiIntegrationTest {
         }
 
         @Test
-        void test() {
+        @DisplayName("[성공] Route 생성")
+        void createsRoute() {
 
             var corsPlugin = CorsPluginConfiguration.builder()
                     .allowOrigins("*")
@@ -57,7 +57,6 @@ class RouteApiIntegrationTest {
     }
 
     @Nested
-    @DisplayName("[Success] Create Route by ID")
     class ApplyRouteById {
         private static final String id = "test-route";
 
@@ -69,7 +68,8 @@ class RouteApiIntegrationTest {
         }
 
         @Test
-        void test() {
+        @DisplayName("[성공] ID로 Route 생성")
+        void appliesRouteById() {
             var route = RouteRequest.builder()
                     .uri("/*")
                     .hosts(Set.of("test.s3.gabiacloud.com", "test.private.s3.gabiacloud.com"))
@@ -82,7 +82,6 @@ class RouteApiIntegrationTest {
     }
 
     @Nested
-    @DisplayName("[Success] Find Route by ID")
     class FindRouteById {
 
         private RouteApi api;
@@ -126,7 +125,8 @@ class RouteApiIntegrationTest {
         }
 
         @Test
-        void test() {
+        @DisplayName("[성공] ID로 Route 조회")
+        void findsRouteById() {
 
             var result = api.findById(this.route);
             assertNotNull(result);
@@ -158,7 +158,6 @@ class RouteApiIntegrationTest {
     }
 
     @Nested
-    @DisplayName("[Success] Get All Routes")
     class GetAllRoutes {
 
         private RouteApi api;
@@ -200,7 +199,8 @@ class RouteApiIntegrationTest {
         }
 
         @Test
-        void test() {
+        @DisplayName("[성공] 전체 Route 조회")
+        void findsAllRoutes() {
 
             var result =
                     StreamSupport.stream(api.findAll().spliterator(), false).toList();
@@ -211,7 +211,6 @@ class RouteApiIntegrationTest {
     }
 
     @Nested
-    @DisplayName("[Success] Delete Route by ID")
     class DeleteRouteById {
 
         private Route route;
@@ -232,7 +231,8 @@ class RouteApiIntegrationTest {
         }
 
         @Test
-        void test() {
+        @DisplayName("[성공] ID로 Route 삭제")
+        void deletesRouteById() {
             api.delete(route);
 
             assertNull(api.findById(route));

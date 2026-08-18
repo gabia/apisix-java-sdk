@@ -22,7 +22,6 @@ import org.junit.jupiter.api.Test;
 class GlobalRuleApiIntegrationTest {
 
     @Nested
-    @DisplayName("[Success] Apply Global Rule by ID")
     class ApplyGlobalRuleById {
         private static final String id = "test-global-rule";
 
@@ -43,7 +42,8 @@ class GlobalRuleApiIntegrationTest {
         }
 
         @Test
-        void test() {
+        @DisplayName("[성공] ID로 Global Rule 생성")
+        void appliesGlobalRuleById() {
             var corsPlugin = CorsPluginConfiguration.builder()
                     .allowOrigins("*")
                     .allowMethods("GET,POST,PUT,DELETE")
@@ -69,7 +69,6 @@ class GlobalRuleApiIntegrationTest {
     }
 
     @Nested
-    @DisplayName("[Success] Find Global Rule by ID")
     class FindGlobalRuleById {
 
         private GlobalRuleApi api;
@@ -112,7 +111,8 @@ class GlobalRuleApiIntegrationTest {
         }
 
         @Test
-        void test() {
+        @DisplayName("[성공] ID로 Global Rule 조회")
+        void findsGlobalRuleById() {
             var result = api.findById(globalRuleId);
             assertNotNull(result);
             assertEquals(globalRuleId, result.getId());
@@ -133,7 +133,6 @@ class GlobalRuleApiIntegrationTest {
     }
 
     @Nested
-    @DisplayName("[Success] Get All Global Rules")
     class GetAllGlobalRules {
 
         private GlobalRuleApi api;
@@ -180,7 +179,8 @@ class GlobalRuleApiIntegrationTest {
         }
 
         @Test
-        void test() {
+        @DisplayName("[성공] 전체 Global Rule 조회")
+        void findsAllGlobalRules() {
             var result =
                     StreamSupport.stream(api.findAll().spliterator(), false).toList();
 
@@ -193,7 +193,6 @@ class GlobalRuleApiIntegrationTest {
     }
 
     @Nested
-    @DisplayName("[Success] Delete Global Rule by ID")
     class DeleteGlobalRuleById {
 
         private String globalRuleId;
@@ -216,7 +215,8 @@ class GlobalRuleApiIntegrationTest {
         }
 
         @Test
-        void test() {
+        @DisplayName("[성공] ID로 Global Rule 삭제")
+        void deletesGlobalRuleById() {
             api.delete(() -> globalRuleId);
 
             assertNull(api.findById(globalRuleId));
@@ -224,7 +224,6 @@ class GlobalRuleApiIntegrationTest {
     }
 
     @Nested
-    @DisplayName("[Success] Find Global Rule by Entity")
     class FindGlobalRuleByEntity {
 
         private GlobalRuleApi api;
@@ -258,7 +257,8 @@ class GlobalRuleApiIntegrationTest {
         }
 
         @Test
-        void test() {
+        @DisplayName("[성공] 엔티티로 Global Rule 조회")
+        void findsGlobalRuleByEntity() {
             var result = api.findById(globalRule);
             assertNotNull(result);
             assertEquals(globalRule.getId(), result.getId());

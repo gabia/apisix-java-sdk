@@ -37,8 +37,8 @@ final class LimitCountPluginConfigurationTest {
         }
 
         @Test
-        @DisplayName("[Success] add limit-count")
-        void test() {
+        @DisplayName("[성공] limit-count 플러그인 추가")
+        void addsLimitCountConfig() {
             var config = LimitCountPluginConfiguration.builder()
                     .count(10)
                     .timeWindow(60)
