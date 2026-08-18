@@ -3,20 +3,59 @@ include:
   - project: cloud/system/infra/gitlabci-common
     file:
       - /gradle_tasks.gitlab-ci.yml
+      - /scripts/wait_for_service.gitlab-ci.yml
 
-.integration_test_task:
+variables:
+  APISIX_ADMIN_KEY: $TEST_APISIX_APIKEY
+
+.integration_test_task_template:
   services:
-    - name: repo.gabia.com/gcloud/system/apisix-all-in-one:3.12.0
+    - name: quay.io/coreos/etcd:v3.7.1
+      alias: etcd
+      variables:
+        ALLOW_NONE_AUTHENTICATION: "yes"
+        ETCD_ADVERTISE_CLIENT_URLS: http://127.0.0.1:2370
+    - name: $APISIX_IMAGE
       alias: apisix
+      entrypoint:
+        - /bin/bash
+        - -c
+        - |
+          until [ -f "$CI_PROJECT_DIR/.git/index" ]; do sleep 0.1; done;
+          while [ -f "$CI_PROJECT_DIR/.git/index.lock" ]; do sleep 0.1; done;
+          sed "s/__APISIX_ADMIN_KEY__/$APISIX_ADMIN_KEY/" "$CI_PROJECT_DIR/.gitlab/apisix/config.yaml" > /usr/local/apisix/conf/config.yaml \
+            || (echo "ERROR: Failed to copy config.yaml" >&2 && exit 1)
+          exec /docker-entrypoint.sh docker-start \
+            || (echo "ERROR: Original entrypoint failed" >&2 && exit 1)
   extends:
     - .java_base
     - .gradle_interm_task
+  interruptible: true
   variables:
     USE_EXTERNAL_APISIX: "true"
-    TEST_APISIX_HOST: "http://apisix:9180"
+    TEST_APISIX_HOST: http://apisix:9180
   script:
+    - |
+      export WAIT_HOST=apisix
+      export WAIT_PORT=9180
+    - !reference [.scripts, wait_for_service_bash]
     - ${GRADLE_EXE} integrationTest
   artifacts:
     reports:
       junit:
         - "**/build/test-results/integrationTest/TEST-*.xml"
+
+# 알려진 이슈: apisix 3.13.0, 3.14.1은 plugin_metadata를 DELETE한 뒤 재조회하면
+# 정상 404 JSON 대신 500(HTML) 응답을 반환하는 apisix 자체 버그가 있어
+# PluginMetadataApiIntegrationTest의 일부 테스트가 실패한다. 3.15.0부터 해결됨.
+# SDK 문제가 아니므로 별도 워크어라운드 없이 알려진 실패로 남겨둔다.
+.integration_test_task:
+  extends: .integration_test_task_template
+  parallel:
+    matrix:
+      - APISIX_IMAGE:
+          - docker.io/apache/apisix:3.13.0-debian
+          - docker.io/apache/apisix:3.14.1-debian
+          - docker.io/apache/apisix:3.15.0-debian
+          - docker.io/apache/apisix:3.16.0-debian
+          - docker.io/apache/apisix:3.17.0-debian
