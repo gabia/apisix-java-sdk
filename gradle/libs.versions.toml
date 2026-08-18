@@ -22,6 +22,6 @@ testcontainers-bom = { module = "org.testcontainers:testcontainers-bom", version
 
 slf4j-bom = { module = "org.slf4j:slf4j-bom", version = "2.0.18" }
 
-jspecify = { module = "org.jspecify:jspecify", version = "1.0.0" }
+jspecify = { module = "org.jspecify:jspecify", version = "1.0.1" }
 
 mockito-bom = { module = "org.mockito:mockito-bom", version = "5.23.0" }
