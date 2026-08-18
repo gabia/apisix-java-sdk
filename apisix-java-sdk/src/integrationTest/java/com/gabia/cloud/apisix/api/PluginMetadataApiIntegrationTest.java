@@ -2,7 +2,7 @@ package com.gabia.cloud.apisix.api;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
-import static org.junit.jupiter.api.Assertions.assertThrowsExactly;
+import static org.junit.jupiter.api.Assertions.assertNull;
 
 import com.gabia.cloud.apisix.annotation.ApiSixTest;
 import com.gabia.cloud.apisix.exception.ApiSixException;
@@ -107,11 +107,9 @@ class PluginMetadataApiIntegrationTest {
         }
 
         @Test
-        @DisplayName("[실패] 존재하지 않는 ID면 예외 발생")
+        @DisplayName("[실패] 존재하지 않는 ID면 null 반환")
         void throwsExceptionWhenPluginMetadataDoesNotExist() {
-            assertThrowsExactly(
-                    ApiSixException.class,
-                    () -> api.findById(nonExistentPluginName, FileLoggerPluginMetadataConfiguration.class));
+            assertNull(api.findById(nonExistentPluginName, FileLoggerPluginMetadataConfiguration.class));
         }
     }
 
@@ -141,9 +139,7 @@ class PluginMetadataApiIntegrationTest {
         void deletesPluginMetadataById() {
             api.delete(pluginMetadata);
 
-            assertThrowsExactly(
-                    ApiSixException.class,
-                    () -> api.findById(pluginMetadata.getName(), FileLoggerPluginMetadataConfiguration.class));
+            assertNull(api.findById(pluginMetadata.getName(), FileLoggerPluginMetadataConfiguration.class));
         }
     }
 
@@ -173,9 +169,7 @@ class PluginMetadataApiIntegrationTest {
         void deletesPluginMetadataByConfiguration() {
             api.delete(pluginMetadata.getName());
 
-            assertThrowsExactly(
-                    ApiSixException.class,
-                    () -> api.findById(pluginMetadata.getName(), FileLoggerPluginMetadataConfiguration.class));
+            assertNull(api.findById(pluginMetadata.getName(), FileLoggerPluginMetadataConfiguration.class));
         }
     }
 }
