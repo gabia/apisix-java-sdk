@@ -21,7 +21,6 @@ import org.junit.jupiter.api.Test;
 final class KeyAuthPluginConfigurationTest {
 
     @Nested
-    @DisplayName("[Success] Create key-auth Credential")
     final class CreateKeyAuthCredential {
 
         private ConsumerApi consumerApi;
@@ -53,7 +52,8 @@ final class KeyAuthPluginConfigurationTest {
         }
 
         @Test
-        void test() {
+        @DisplayName("[성공] key-auth Credential 생성")
+        void appliesKeyAuthCredential() {
 
             var keyAuthPlugin =
                     KeyAuthPluginConfiguration.builder().key("test-key").build();
@@ -69,7 +69,6 @@ final class KeyAuthPluginConfigurationTest {
     }
 
     @Nested
-    @DisplayName("[Success] Find key-auth Credential by ID")
     final class FindKeyAuthCredentialById {
 
         private ConsumerApi consumerApi;
@@ -101,7 +100,8 @@ final class KeyAuthPluginConfigurationTest {
         }
 
         @Test
-        void test() {
+        @DisplayName("[성공] ID로 key-auth Credential 조회")
+        void findsKeyAuthCredentialById() {
 
             var keyAuth = KeyAuthPluginConfiguration.builder().key("test-key").build();
             var credential = CredentialRequest.builder()
@@ -125,7 +125,6 @@ final class KeyAuthPluginConfigurationTest {
     }
 
     @Nested
-    @DisplayName("[Success] Delete key-auth Credential")
     final class DeleteKeyAuthCredential {
 
         private ConsumerApi consumerApi;
@@ -167,7 +166,8 @@ final class KeyAuthPluginConfigurationTest {
         }
 
         @Test
-        void test() {
+        @DisplayName("[성공] key-auth Credential 삭제")
+        void deletesKeyAuthCredential() {
             api.delete(consumer, "test-credential");
             assertNull(api.findById(consumer, "test-credential"));
         }

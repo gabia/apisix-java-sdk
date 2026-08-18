@@ -66,8 +66,8 @@ final class ConsumerGroupApiIntegrationTest {
         }
 
         @Test
-        @DisplayName("[Success] Find all consumer groups")
-        void findAll() {
+        @DisplayName("[성공] 전체 Consumer Group 조회")
+        void findsAllConsumerGroups() {
             var items = StreamSupport.stream(api.findAll().spliterator(), false).toList();
 
             assertNotNull(items);
@@ -107,8 +107,8 @@ final class ConsumerGroupApiIntegrationTest {
         }
 
         @Test
-        @DisplayName("[Success] Find consumer group by ID")
-        void findById() {
+        @DisplayName("[성공] ID로 Consumer Group 조회")
+        void findsConsumerGroupById() {
             var item = api.findById("test-group");
 
             assertNotNull(item);
@@ -116,8 +116,8 @@ final class ConsumerGroupApiIntegrationTest {
         }
 
         @Test
-        @DisplayName("[Failure] Find non-existing consumer group by ID")
-        void findByIdNotFound() {
+        @DisplayName("[실패] 존재하지 않는 ID면 null을 반환")
+        void returnsNullWhenConsumerGroupDoesNotExist() {
             assertNull(api.findById("non-existing-group"));
         }
     }
@@ -146,8 +146,8 @@ final class ConsumerGroupApiIntegrationTest {
         }
 
         @Test
-        @DisplayName("[Success] Create or update consumer group")
-        void testApply() {
+        @DisplayName("[성공] Consumer Group 생성")
+        void appliesConsumerGroup() {
             var request = ConsumerGroupRequest.builder()
                     .plugin(BasicAuthPluginConfiguration.builder()
                             .username("test-user")
@@ -162,8 +162,8 @@ final class ConsumerGroupApiIntegrationTest {
         }
 
         @Test
-        @DisplayName("[Success] Create with plugin")
-        void testApplyWithPlugin() {
+        @DisplayName("[성공] 플러그인과 함께 Consumer Group 생성")
+        void appliesConsumerGroupWithPlugin() {
             var request = ConsumerGroupRequest.builder()
                     .plugin(BasicAuthPluginConfiguration.builder()
                             .username("test-user")
@@ -179,8 +179,8 @@ final class ConsumerGroupApiIntegrationTest {
         }
 
         @Test
-        @DisplayName("[Success] Create with empty plugin")
-        void testApplyWithEmptyPlugins() {
+        @DisplayName("[성공] 플러그인 없이 Consumer Group 생성")
+        void appliesConsumerGroupWithEmptyPlugins() {
             var request = ConsumerGroupRequest.builder().build();
 
             group = api.apply("test-group-empty-plugins", request);
