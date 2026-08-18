@@ -20,6 +20,6 @@ public final class ConsumerDispatchPluginConfiguration implements PluginConfigur
 
     @Override
     public @NonNull String getName() {
-        return "consumer_dispatch";
+        return "consumer-dispatch";
     }
 }

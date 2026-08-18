@@ -10,7 +10,7 @@ public final class ConsumerDispatchPluginConfigurationConversionContext
 
     @Override
     public @NonNull String getName() {
-        return "consumer_dispatch";
+        return "consumer-dispatch";
     }
 
     @Override
