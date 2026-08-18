@@ -38,8 +38,8 @@ public class ResponseRewritePluginConfigurationTest {
         }
 
         @Test
-        @DisplayName("[Success] add response-rewrite")
-        void test() {
+        @DisplayName("[성공] response-rewrite 플러그인 추가")
+        void addsResponseRewriteConfig() {
             var config = ResponseRewritePluginConfiguration.builder()
                     .statusCode(404)
                     .headers(ResponseRewritePluginConfiguration.HeadersConfiguration.builder()

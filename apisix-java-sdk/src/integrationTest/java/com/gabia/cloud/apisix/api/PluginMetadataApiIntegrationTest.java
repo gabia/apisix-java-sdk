@@ -18,7 +18,6 @@ import org.junit.jupiter.api.Test;
 class PluginMetadataApiIntegrationTest {
 
     @Nested
-    @DisplayName("[Success] Apply Plugin Metadata")
     class ApplyPluginMetadata {
 
         private PluginMetadataApi api;
@@ -41,7 +40,8 @@ class PluginMetadataApiIntegrationTest {
         }
 
         @Test
-        void test() {
+        @DisplayName("[성공] Plugin Metadata 생성")
+        void appliesPluginMetadata() {
             pluginMetadata = FileLoggerPluginMetadataConfiguration.builder()
                     .logFormat(Map.of(
                             "host", "$host",
@@ -54,7 +54,6 @@ class PluginMetadataApiIntegrationTest {
     }
 
     @Nested
-    @DisplayName("[Success] Find Plugin Metadata by ID")
     class FindPluginMetadataById {
 
         private static final String pluginName = "file-logger";
@@ -86,7 +85,8 @@ class PluginMetadataApiIntegrationTest {
         }
 
         @Test
-        void test() {
+        @DisplayName("[성공] ID로 Plugin Metadata 조회")
+        void findsPluginMetadataById() {
             var result = api.findById(pluginName, FileLoggerPluginMetadataConfiguration.class);
 
             assertNotNull(result);
@@ -96,7 +96,6 @@ class PluginMetadataApiIntegrationTest {
     }
 
     @Nested
-    @DisplayName("[Failure] Find Plugin Metadata by Non-Existent ID")
     class FindPluginMetadataByNonExistentId {
         private static final String nonExistentPluginName = "nonexistent-plugin";
 
@@ -108,7 +107,8 @@ class PluginMetadataApiIntegrationTest {
         }
 
         @Test
-        void test() {
+        @DisplayName("[실패] 존재하지 않는 ID면 예외 발생")
+        void throwsExceptionWhenPluginMetadataDoesNotExist() {
             assertThrowsExactly(
                     ApiSixException.class,
                     () -> api.findById(nonExistentPluginName, FileLoggerPluginMetadataConfiguration.class));
@@ -116,7 +116,6 @@ class PluginMetadataApiIntegrationTest {
     }
 
     @Nested
-    @DisplayName("[Success] Delete Plugin Metadata by ID")
     class DeletePluginMetadataById {
 
         private PluginMetadataApi api;
@@ -138,7 +137,8 @@ class PluginMetadataApiIntegrationTest {
         }
 
         @Test
-        void test() {
+        @DisplayName("[성공] ID로 Plugin Metadata 삭제")
+        void deletesPluginMetadataById() {
             api.delete(pluginMetadata);
 
             assertThrowsExactly(
@@ -148,7 +148,6 @@ class PluginMetadataApiIntegrationTest {
     }
 
     @Nested
-    @DisplayName("[Success] Delete Plugin Metadata by Configuration")
     class DeletePluginMetadataByConfiguration {
 
         private PluginMetadataApi api;
@@ -170,7 +169,8 @@ class PluginMetadataApiIntegrationTest {
         }
 
         @Test
-        void test() {
+        @DisplayName("[성공] 설정 객체로 Plugin Metadata 삭제")
+        void deletesPluginMetadataByConfiguration() {
             api.delete(pluginMetadata.getName());
 
             assertThrowsExactly(

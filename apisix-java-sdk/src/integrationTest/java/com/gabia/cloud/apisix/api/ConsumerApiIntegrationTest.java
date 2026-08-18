@@ -23,7 +23,6 @@ import org.junit.jupiter.api.Test;
 public class ConsumerApiIntegrationTest {
 
     @Nested
-    @DisplayName("[Success] Create Consumer")
     class CreateConsumer {
 
         private ConsumerApi api;
@@ -46,7 +45,8 @@ public class ConsumerApiIntegrationTest {
         }
 
         @Test
-        void test() {
+        @DisplayName("[성공] Consumer 생성")
+        void appliesConsumer() {
             var corsPlugin = CorsPluginConfiguration.builder()
                     .allowOrigins("http://example.com,https://example.com")
                     .allowMethods("GET,POST,PUT,DELETE")
@@ -67,7 +67,6 @@ public class ConsumerApiIntegrationTest {
     }
 
     @Nested
-    @DisplayName("[Success] Find Consumer by ID")
     class FindConsumerById {
 
         private static final String username = "testuser";
@@ -93,7 +92,8 @@ public class ConsumerApiIntegrationTest {
         }
 
         @Test
-        void test() {
+        @DisplayName("[성공] ID로 Consumer 조회")
+        void findsConsumerById() {
 
             var result = api.findById(username);
 
@@ -103,7 +103,6 @@ public class ConsumerApiIntegrationTest {
     }
 
     @Nested
-    @DisplayName("[Failure] Get Consumer by Non-Existent ID")
     class FindConsumerByNonExistentId {
         private static final String nonExistentUsername = "nonexistentuser";
 
@@ -115,13 +114,13 @@ public class ConsumerApiIntegrationTest {
         }
 
         @Test
-        void test() {
+        @DisplayName("[실패] 존재하지 않는 ID면 null을 반환")
+        void returnsNullWhenConsumerDoesNotExist() {
             assertNull(api.findById(nonExistentUsername));
         }
     }
 
     @Nested
-    @DisplayName("[Success] Find All Consumers")
     class FindAllConsumers {
 
         private ConsumerApi api;
@@ -151,7 +150,8 @@ public class ConsumerApiIntegrationTest {
         }
 
         @Test
-        void test() {
+        @DisplayName("[성공] 전체 Consumer 조회")
+        void findsAllConsumers() {
             var result =
                     StreamSupport.stream(api.findAll().spliterator(), false).toList();
             assertEquals(consumers.size(), result.size());
@@ -159,7 +159,6 @@ public class ConsumerApiIntegrationTest {
     }
 
     @Nested
-    @DisplayName("[Success] Delete Consumer by ID")
     class DeleteConsumerById {
 
         private ConsumerApi api;
@@ -174,7 +173,8 @@ public class ConsumerApiIntegrationTest {
         }
 
         @Test
-        void test() {
+        @DisplayName("[성공] ID로 Consumer 삭제")
+        void deletesConsumerById() {
             api.delete(consumer);
 
             assertNull(api.findById(consumer));

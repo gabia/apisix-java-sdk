@@ -37,8 +37,8 @@ final class ProxyRewritePluginConfigurationTest {
         }
 
         @Test
-        @DisplayName("[Success] add proxy-rewrite")
-        void test() {
+        @DisplayName("[성공] proxy-rewrite 플러그인 추가")
+        void addsProxyRewriteConfig() {
 
             var config = ProxyRewritePluginConfiguration.builder()
                     .regexUri(List.of("^/(.*)", "/tygwak/$1"))

@@ -18,7 +18,6 @@ import org.junit.jupiter.api.Test;
 class UpstreamApiIntegrationTest {
 
     @Nested
-    @DisplayName("[Success] Create Upstream")
     class CreateUpstream {
         private UpstreamApi api;
 
@@ -39,7 +38,8 @@ class UpstreamApiIntegrationTest {
         }
 
         @Test
-        void test() {
+        @DisplayName("[성공] Upstream 생성")
+        void createsUpstream() {
             var request = UpstreamRequest.builder()
                     .type("roundrobin")
                     .passHost("node")
@@ -52,7 +52,6 @@ class UpstreamApiIntegrationTest {
     }
 
     @Nested
-    @DisplayName("[Success] Create Upstream by ID")
     class ApplyUpstreamById {
         private static final String id = "test-upstream";
         private UpstreamApi api;
@@ -73,7 +72,8 @@ class UpstreamApiIntegrationTest {
         }
 
         @Test
-        void test() {
+        @DisplayName("[성공] ID로 Upstream 생성")
+        void appliesUpstreamById() {
             var request = UpstreamRequest.builder()
                     .type("roundrobin")
                     .passHost("node")
@@ -85,7 +85,6 @@ class UpstreamApiIntegrationTest {
     }
 
     @Nested
-    @DisplayName("[Success] Find Upstream by ID")
     class FindUpstreamById {
         private UpstreamApi api;
         private Upstream upstream;
@@ -111,7 +110,8 @@ class UpstreamApiIntegrationTest {
         }
 
         @Test
-        void test() {
+        @DisplayName("[성공] ID로 Upstream 조회")
+        void findsUpstreamById() {
             var result = api.findById(this.upstream);
             assertNotNull(result);
             assertEquals(upstream.getType(), result.getType());
@@ -120,7 +120,6 @@ class UpstreamApiIntegrationTest {
     }
 
     @Nested
-    @DisplayName("[Success] Get All Upstreams")
     class GetAllUpstreams {
         private UpstreamApi api;
         private List<Upstream> upstreams = new LinkedList<>();
@@ -151,7 +150,8 @@ class UpstreamApiIntegrationTest {
         }
 
         @Test
-        void test() {
+        @DisplayName("[성공] 전체 Upstream 조회")
+        void findsAllUpstreams() {
             var result = api.findAll();
             assertNotNull(result);
             assertTrue(result.spliterator().getExactSizeIfKnown() >= 2
@@ -160,7 +160,6 @@ class UpstreamApiIntegrationTest {
     }
 
     @Nested
-    @DisplayName("[Success] Delete Upstream by ID")
     class DeleteUpstreamById {
         private Upstream upstream;
         private UpstreamApi api;
@@ -176,7 +175,8 @@ class UpstreamApiIntegrationTest {
         }
 
         @Test
-        void test() {
+        @DisplayName("[성공] ID로 Upstream 삭제")
+        void deletesUpstreamById() {
             api.delete(upstream);
             assertNull(api.findById(upstream));
         }

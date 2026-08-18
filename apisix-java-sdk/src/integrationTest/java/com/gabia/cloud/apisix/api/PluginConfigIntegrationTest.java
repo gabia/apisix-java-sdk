@@ -61,8 +61,8 @@ final class PluginConfigIntegrationTest {
         }
 
         @Test
-        @DisplayName("[성공] 목록 조회")
-        void testListAll() {
+        @DisplayName("[성공] 전체 플러그인 설정 조회")
+        void findsAllPluginConfigs() {
             var actual =
                     StreamSupport.stream(api.findAll().spliterator(), false).toList();
 
@@ -96,7 +96,7 @@ final class PluginConfigIntegrationTest {
 
         @Test
         @DisplayName("[성공] ID로 플러그인 설정 생성")
-        void testApplyById() {
+        void appliesPluginConfigById() {
             var config = api.apply(
                     CONFIG_ID,
                     PluginConfigRequest.builder()
@@ -113,7 +113,7 @@ final class PluginConfigIntegrationTest {
 
         @Test
         @DisplayName("[성공] ID로 플러그인 설정 수정")
-        void testUpdateById() {
+        void updatesPluginConfigById() {
             var config = api.apply(
                     CONFIG_ID,
                     PluginConfigRequest.builder()
@@ -158,7 +158,7 @@ final class PluginConfigIntegrationTest {
 
         @Test
         @DisplayName("[성공] ID로 플러그인 설정 삭제")
-        void test() {
+        void deletesPluginConfigById() {
             assertDoesNotThrow(() -> api.delete(config));
             assertNull(api.findById(config.getId()));
         }
