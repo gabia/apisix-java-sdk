@@ -5,6 +5,7 @@
 bin/
 build/
 .build-cache/
+.kotlin/
 
 /gradle-*.properties
 
