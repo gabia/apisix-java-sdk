@@ -1,3 +1,21 @@
+# [3.5.0](https://gitlab.gabia.com/cloud/system/common-lib/apisix-java-sdk/compare/3.4.0...3.5.0) (2026-09-01)
+
+
+### Bug Fixes
+
+* **deps:** update dependency com.fasterxml.jackson:jackson-bom to v2.22.2 ([076b161](https://gitlab.gabia.com/cloud/system/common-lib/apisix-java-sdk/commit/076b161e7921f9679ba3fac0d60ef1d62b33dfab))
+* **deps:** update dependency com.gabia.cloud.gradle:gcloud-conventions to v3.3.0 ([8d4af54](https://gitlab.gabia.com/cloud/system/common-lib/apisix-java-sdk/commit/8d4af541c90b7f0587772e892cc852b7e4105d9e))
+* **deps:** update dependency com.gabia.cloud.gradle:gcloud-conventions to v3.4.0 ([f9d50dd](https://gitlab.gabia.com/cloud/system/common-lib/apisix-java-sdk/commit/f9d50dd0d67773bcbe4fbc846232cfc79085c197))
+* **deps:** update dependency org.jspecify:jspecify to v1.0.1 ([6e962e0](https://gitlab.gabia.com/cloud/system/common-lib/apisix-java-sdk/commit/6e962e074bfc291a0d437ab3e71e4eb7ae84dcfe))
+* 빈 응답 값을 파싱하다 오류나는 문제 수정 ([b6e1fa6](https://gitlab.gabia.com/cloud/system/common-lib/apisix-java-sdk/commit/b6e1fa670efa75fe8fc0641e409b67b1c5cfae31))
+
+
+### Features
+
+* aws-sigv4-auth 플러그인 만료 시각 필드 추가 ([8fb5ff5](https://gitlab.gabia.com/cloud/system/common-lib/apisix-java-sdk/commit/8fb5ff5ac882f32cedd87f56a322f6e8f47b9a41))
+* **cloudlog:** 플러그인 이름 표준화 ([0535e2a](https://gitlab.gabia.com/cloud/system/common-lib/apisix-java-sdk/commit/0535e2abed4e2cdc270a816d389bf474fd98b262))
+* gcloud-changelog 플러그인 메타데이터 정의 ([524333c](https://gitlab.gabia.com/cloud/system/common-lib/apisix-java-sdk/commit/524333c853b47d84804d95e6d3cd51768508121a))
+
 # [3.4.0](https://gitlab.gabia.com/cloud/system/common-lib/apisix-java-sdk/compare/3.3.0...3.4.0) (2026-08-14)
 
 
