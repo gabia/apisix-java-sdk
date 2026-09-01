@@ -31,6 +31,8 @@ public final class AwsSigv4AuthPluginConfiguration implements PluginConfiguratio
     @JsonDeserialize(using = RolesSetDeserializer.class)
     private Set<String> roles;
 
+    @Nullable private Long expiresAt;
+
     @Override
     public @NonNull String getName() {
         return "aws-sigv4-auth";
