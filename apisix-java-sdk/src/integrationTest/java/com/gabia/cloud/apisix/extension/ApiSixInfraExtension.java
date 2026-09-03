@@ -26,6 +26,7 @@ public final class ApiSixInfraExtension implements BeforeAllCallback {
             property = ApiSixProperty.builder()
                     .host(URI.create(DotenvExtension.get("TEST_APISIX_HOST")))
                     .apiKey(DotenvExtension.get("TEST_APISIX_APIKEY"))
+                    .timeout(ApiSixProperty.DEFAULT_TIMEOUT)
                     .build();
         } else {
             containers.start();
@@ -34,6 +35,7 @@ public final class ApiSixInfraExtension implements BeforeAllCallback {
             property = ApiSixProperty.builder()
                     .host(URI.create(String.format("http://%s:%d", host, port)))
                     .apiKey("edd1c9f034335f136f87ad84b625c8f1")
+                    .timeout(ApiSixProperty.DEFAULT_TIMEOUT)
                     .build();
         }
 
