@@ -1,3 +1,12 @@
+# [3.6.0](https://gitlab.gabia.com/cloud/system/common-lib/apisix-java-sdk/compare/3.5.0...3.6.0) (2026-09-04)
+
+
+### Features
+
+* add attach-consumer-label plugin ([3f11a4c](https://gitlab.gabia.com/cloud/system/common-lib/apisix-java-sdk/commit/3f11a4cdaee22e546377b0fd54756f0c8e3541a1))
+* add cloud-s3 plugin configuration ([6035fa8](https://gitlab.gabia.com/cloud/system/common-lib/apisix-java-sdk/commit/6035fa8e9ee2114f90289e851f31f4394320b1bf))
+* add timeout ([4052251](https://gitlab.gabia.com/cloud/system/common-lib/apisix-java-sdk/commit/40522515a63bfc34b85d5db092d6eca20db3e518))
+
 # [3.5.0](https://gitlab.gabia.com/cloud/system/common-lib/apisix-java-sdk/compare/3.4.0...3.5.0) (2026-09-01)
 
 
