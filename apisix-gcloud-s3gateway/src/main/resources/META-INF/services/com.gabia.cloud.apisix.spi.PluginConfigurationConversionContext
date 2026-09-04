@@ -7,3 +7,5 @@ com.gabia.cloud.apisix.s3gateway.spi.CcUriRewritePluginConfigurationConversionCo
 com.gabia.cloud.apisix.s3gateway.spi.MmdbLookupPluginConfigurationConversionContext
 com.gabia.cloud.apisix.s3gateway.spi.UserurlAuthPluginConfigurationConversionContext
 com.gabia.cloud.apisix.s3gateway.spi.S3MetricsLoggerPluginConfigurationConversionContext
+com.gabia.cloud.apisix.s3gateway.spi.CloudS3UriRewritePluginConfigurationConversionContext
+com.gabia.cloud.apisix.s3gateway.spi.S3ProxyAuthRewritePluginConfigurationConversionContext
