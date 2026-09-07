@@ -4,7 +4,7 @@ plugins {
 
 testing {
     suites {
-        val integrationTest by registering(JvmTestSuite::class) {
+        register<JvmTestSuite>("integrationTest") {
             useJUnitJupiter("6.0.0")
             dependencies {
                 implementation(project())
@@ -14,14 +14,14 @@ testing {
 }
 
 configurations {
-    val implementation by getting
+    val implementation = getByName("implementation")
 
-    val integrationTestImplementation by getting
+    val integrationTestImplementation = getByName("integrationTestImplementation")
 
     integrationTestImplementation.extendsFrom(implementation)
 }
 
-val integrationTest by tasks.getting(Test::class) {
+val integrationTest = tasks.named<Test>("integrationTest") {
     reports {
         html.required.set(true)
         junitXml.required.set(true)
