@@ -1,6 +1,6 @@
 [versions]
 
-gcloud-gradle-plugin = "2.0.0"
+gcloud-gradle-plugin = "2.0.1"
 
 [plugins]
 
