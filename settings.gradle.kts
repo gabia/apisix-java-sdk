@@ -3,7 +3,7 @@ rootProject.name = "apisix-java-sdk"
 pluginManagement {
     repositories {
         maven {
-            url = java.net.URI("https://dev-nexus.gabia.com/repository/maven-public")
+            url = java.net.URI("https://repo.gabia.com/repository/maven-repository")
         }
 
         gradlePluginPortal()
