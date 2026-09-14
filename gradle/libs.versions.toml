@@ -20,7 +20,7 @@ jackson-bom = { module = "com.fasterxml.jackson:jackson-bom", version = "2.22.2"
 
 testcontainers-bom = { module = "org.testcontainers:testcontainers-bom", version = "2.0.5" }
 
-slf4j-bom = { module = "org.slf4j:slf4j-bom", version = "2.0.18" }
+slf4j-bom = { module = "org.slf4j:slf4j-bom", version = "2.0.19" }
 
 jspecify = { module = "org.jspecify:jspecify", version = "1.0.1" }
 
