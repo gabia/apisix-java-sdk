@@ -1,4 +1,7 @@
 plugins {
+    alias(libs.plugins.gcloud.common.conventions)
+
+    alias(libs.plugins.gcloud.maven.repository.conventions)
 
     alias(libs.plugins.gcloud.java.library.conventions)
 
@@ -6,7 +9,7 @@ plugins {
 
     alias(libs.plugins.gcloud.maven.publish.conventions)
 
-    alias(libs.plugins.gcloud.java.formatter.conventions)
+    id("com.gabia.cloud.gradle.java-formatter-conventions")
 
     id("com.gabia.cloud.apisix.java-library-conventions")
 

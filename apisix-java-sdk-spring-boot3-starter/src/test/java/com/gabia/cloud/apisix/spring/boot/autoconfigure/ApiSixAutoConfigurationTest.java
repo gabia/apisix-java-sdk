@@ -93,8 +93,7 @@ class ApiSixAutoConfigurationTest {
     @Test
     @DisplayName("[성공] PluginConfiguration 역직렬화 동작 유지")
     void shouldDeserializePluginConfiguration() throws Exception {
-        var route = apiSixObjectMapper.readValue(
-                """
+        var route = apiSixObjectMapper.readValue("""
                 {
                   "plugins": {
                     "cors": {
@@ -103,8 +102,7 @@ class ApiSixAutoConfigurationTest {
                     }
                   }
                 }
-                """,
-                Route.class);
+                """, Route.class);
 
         var cors = route.getPlugin("cors", CorsPluginConfiguration.class);
         assertThat(cors).isNotNull();
