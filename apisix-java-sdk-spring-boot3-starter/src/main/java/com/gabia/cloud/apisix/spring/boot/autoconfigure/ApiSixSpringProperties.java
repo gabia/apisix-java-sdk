@@ -8,4 +8,5 @@ import org.springframework.validation.annotation.Validated;
 
 @Validated
 @ConfigurationProperties(prefix = "apisix")
-public record ApiSixSpringProperties(@NotNull URI host, @NotBlank String apiKey) {}
+public record ApiSixSpringProperties(
+        @NotNull URI host, @NotBlank String apiKey) {}

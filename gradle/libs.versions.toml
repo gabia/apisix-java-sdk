@@ -1,14 +1,18 @@
 [versions]
 
-gcloud-gradle-plugin = "2.0.1"
+gcloud-gradle-plugin = "5.0.0"
 
 [plugins]
 
 gcloud-common-conventions = { id = "com.gabia.cloud.gradle.common-conventions", version.ref = "gcloud-gradle-plugin" }
 
+gcloud-maven-repository-conventions = { id = "com.gabia.cloud.gradle.maven-repository-conventions", version.ref = "gcloud-gradle-plugin" }
+
 gcloud-java-library-conventions = { id = "com.gabia.cloud.gradle.java-library-conventions", version.ref = "gcloud-gradle-plugin" }
 
-gcloud-git-versioning-conventions = { id = "com.gabia.cloud.gradle.git-versioning-conventions", version.ref = "gcloud-gradle-plugin" }
+gcloud-java-springboot3-library-conventions = { id = "com.gabia.cloud.gradle.java-springboot3-library-conventions", version.ref = "gcloud-gradle-plugin" }
+
+gcloud-java-springboot4-library-conventions = { id = "com.gabia.cloud.gradle.java-springboot4-library-conventions", version.ref = "gcloud-gradle-plugin" }
 
 gcloud-java-formatter-conventions = { id = "com.gabia.cloud.gradle.java-formatter-conventions", version.ref = "gcloud-gradle-plugin" }
 
@@ -17,8 +21,6 @@ gcloud-lombok-conventions = { id = "com.gabia.cloud.gradle.lombok-conventions", 
 gcloud-maven-publish-conventions = { id = "com.gabia.cloud.gradle.maven-publish-conventions", version.ref = "gcloud-gradle-plugin" }
 
 [libraries]
-
-gradle-gcloud-conventions = { module = "com.gabia.cloud.gradle:gcloud-conventions", version = "3.4.0" }
 
 jackson-bom = { module = "com.fasterxml.jackson:jackson-bom", version = "2.22.2" }
 
