@@ -20,7 +20,6 @@ publish:maven:
   stage: publish
   extends: .publish_maven_task
   rules:
-    - if: $CI_PROJECT_ID != "4372"
-      when: manual
+    - if: $CI_PROJECT_ID == "4372"
+    - when: manual
       allow_failure: true
-    - when: always
