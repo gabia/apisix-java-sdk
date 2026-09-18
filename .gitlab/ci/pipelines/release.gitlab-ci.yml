@@ -2,6 +2,10 @@ stages:
   - build
   - publish
 
+default:
+  tags:
+    - release
+
 variables:
   GRADLE_EXE: ./gradlew
 

@@ -60,4 +60,6 @@ test:integration:
 
 trigger:release:
   stage: release
+  tags:
+    - release
   extends: .semantic_release_trigger_task
