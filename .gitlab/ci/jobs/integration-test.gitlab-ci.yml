@@ -10,7 +10,7 @@ variables:
 
 .integration_test_task_template:
   services:
-    - name: quay.io/coreos/etcd:v3.7.1
+    - name: quay.io/coreos/etcd:v3.7.2
       alias: etcd
       variables:
         ALLOW_NONE_AUTHENTICATION: "yes"
