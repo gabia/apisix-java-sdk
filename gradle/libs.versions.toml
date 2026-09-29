@@ -22,7 +22,7 @@ gcloud-maven-publish-conventions = { id = "com.gabia.cloud.gradle.maven-publish-
 
 [libraries]
 
-jackson-bom = { module = "com.fasterxml.jackson:jackson-bom", version = "2.22.2" }
+jackson-bom = { module = "com.fasterxml.jackson:jackson-bom", version = "2.22.3" }
 
 testcontainers-bom = { module = "org.testcontainers:testcontainers-bom", version = "2.0.5" }
 
