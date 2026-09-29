@@ -16,7 +16,7 @@ spring-boot3-dependencies = { module = "org.springframework.boot:spring-boot-dep
 
 spring-boot4-dependencies = { module = "org.springframework.boot:spring-boot-dependencies", version = "4.1.1" }
 
-jackson-bom = { module = "com.fasterxml.jackson:jackson-bom", version = "2.22.2" }
+jackson-bom = { module = "com.fasterxml.jackson:jackson-bom", version = "2.22.3" }
 
 testcontainers-bom = { module = "org.testcontainers:testcontainers-bom", version = "2.0.5" }
 
