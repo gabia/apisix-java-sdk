@@ -30,4 +30,4 @@ slf4j-bom = { module = "org.slf4j:slf4j-bom", version = "2.0.20" }
 
 jspecify = { module = "org.jspecify:jspecify", version = "1.0.1" }
 
-mockito-bom = { module = "org.mockito:mockito-bom", version = "5.23.0" }
+mockito-bom = { module = "org.mockito:mockito-bom", version = "5.24.0" }
