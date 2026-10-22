@@ -13,6 +13,9 @@ plugins {
 }
 
 include("apisix-java-sdk")
+include("apisix-java-sdk-integration-test")
+include("apisix-java-sdk-jackson2")
+include("apisix-java-sdk-jackson3")
 include("apisix-gcloud-s3gateway")
 include("apisix-java-sdk-resilience4j")
 include("apisix-java-sdk-bom")

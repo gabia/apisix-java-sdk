@@ -22,6 +22,7 @@ plugins {
 
 dependencies {
     api(project(":apisix-java-sdk"))
+    api(project(":apisix-java-sdk-jackson2"))
 
     implementation("org.springframework.boot:spring-boot-starter")
     implementation("org.springframework.boot:spring-boot-starter-json")

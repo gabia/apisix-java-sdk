@@ -1,18 +1,17 @@
 package com.gabia.cloud.apisix.api;
 
-import com.fasterxml.jackson.core.JsonProcessingException;
-import com.fasterxml.jackson.databind.ObjectMapper;
 import com.gabia.cloud.apisix.component.ApiSixRequestExecutor;
 import com.gabia.cloud.apisix.component.ApisixResponseIterable;
-import com.gabia.cloud.apisix.component.JacksonBodyPublisher;
+import com.gabia.cloud.apisix.component.RequestBodySerializer;
+import com.gabia.cloud.apisix.component.ResponseBodyConverter;
 import com.gabia.cloud.apisix.exception.ApiSixException;
 import com.gabia.cloud.apisix.model.Identifiable;
 import com.gabia.cloud.apisix.model.Route;
 import com.gabia.cloud.apisix.model.RouteRequest;
 import com.gabia.cloud.apisix.property.ApiSixProperty;
+import java.io.IOException;
 import java.net.URI;
 import java.net.http.HttpRequest;
-import java.util.stream.StreamSupport;
 import lombok.AllArgsConstructor;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
@@ -24,9 +23,11 @@ public final class RouteApi {
 
     @NonNull private final ApiSixProperty properties;
 
-    @NonNull private final ObjectMapper mapper;
-
     @NonNull private final ApiSixRequestExecutor executor;
+
+    @NonNull private final RequestBodySerializer serializer;
+
+    @NonNull private final ResponseBodyConverter converter;
 
     /**
      * <p>Finds all routes.</p>
@@ -35,15 +36,12 @@ public final class RouteApi {
      */
     @NonNull public Iterable<Route> findAll() {
 
-        return () -> StreamSupport.stream(
-                        new ApisixResponseIterable(
-                                        properties,
-                                        executor,
-                                        properties.getHost().resolve(BASE_PATH.resolve("routes")))
-                                .spliterator(),
-                        false)
-                .map(node -> mapper.convertValue(node.get("value"), Route.class))
-                .iterator();
+        return new ApisixResponseIterable<>(
+                properties,
+                executor,
+                converter,
+                properties.getHost().resolve(BASE_PATH.resolve("routes")),
+                Route.class);
     }
 
     /**
@@ -67,14 +65,19 @@ public final class RouteApi {
         var request =
                 properties.newRequest(BASE_PATH.resolve("routes/" + id)).GET().build();
 
-        var response = executor.process(request);
+        try {
+            var response = executor.process(request);
+            if (response.statusCode() == 404) {
+                response.body().close();
+                return null;
+            }
 
-        if (response.statusCode() == 404) return null;
-
-        var value = response.body().get("value");
-        assert value != null;
-
-        return mapper.convertValue(value, Route.class);
+            try (var body = response.body()) {
+                return converter.convertValue(body, Route.class);
+            }
+        } catch (IOException e) {
+            throw new ApiSixException(e);
+        }
     }
 
     /**
@@ -89,19 +92,20 @@ public final class RouteApi {
         try {
             request = properties
                     .newRequest(BASE_PATH.resolve("routes"))
-                    .POST(new JacksonBodyPublisher(mapper, route))
+                    .POST(serializer.create(route))
                     .build();
-        } catch (JsonProcessingException e) {
+        } catch (IOException e) {
             throw new ApiSixException(e);
         }
 
-        var response = executor.process(request);
-
-        var body = response.body();
-        assert body != null;
-        assert body.get("value") != null;
-
-        return mapper.convertValue(body.get("value"), Route.class);
+        try {
+            var response = executor.process(request);
+            try (var body = response.body()) {
+                return converter.convertValue(body, Route.class);
+            }
+        } catch (IOException e) {
+            throw new ApiSixException(e);
+        }
     }
 
     /**
@@ -128,19 +132,20 @@ public final class RouteApi {
         try {
             request = properties
                     .newRequest(BASE_PATH.resolve("routes/" + id))
-                    .PUT(new JacksonBodyPublisher(mapper, route))
+                    .PUT(serializer.create(route))
                     .build();
-        } catch (JsonProcessingException e) {
+        } catch (IOException e) {
             throw new ApiSixException(e);
         }
 
-        var response = executor.process(request);
-
-        var body = response.body();
-        assert body != null;
-        assert body.get("value") != null;
-
-        return mapper.convertValue(body.get("value"), Route.class);
+        try {
+            var response = executor.process(request);
+            try (var body = response.body()) {
+                return converter.convertValue(body, Route.class);
+            }
+        } catch (IOException e) {
+            throw new ApiSixException(e);
+        }
     }
 
     /**
@@ -155,6 +160,10 @@ public final class RouteApi {
                 .DELETE()
                 .build();
 
-        executor.process(request);
+        try {
+            executor.process(request).body().close();
+        } catch (IOException e) {
+            throw new ApiSixException(e);
+        }
     }
 }

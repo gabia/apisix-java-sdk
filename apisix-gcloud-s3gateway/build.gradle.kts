@@ -14,8 +14,6 @@ plugins {
     id("com.gabia.cloud.apisix.java-library-conventions")
 
     id("com.gabia.cloud.apisix.maven-publish-conventions")
-
-    id("com.gabia.cloud.apisix.java-integration-test-conventions")
 }
 
 dependencies {
@@ -23,9 +21,11 @@ dependencies {
 
     implementation(project(":apisix-java-sdk"))
 
-    implementation(platform(libs.jackson.bom))
+    compileOnly(platform(libs.jackson.bom))
     compileOnly("com.fasterxml.jackson.core:jackson-annotations")
-    implementation("com.fasterxml.jackson.core:jackson-databind")
+
+    testImplementation(platform(libs.jackson.bom))
+    testImplementation("com.fasterxml.jackson.core:jackson-databind")
 }
 
 publishing {

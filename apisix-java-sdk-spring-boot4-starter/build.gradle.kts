@@ -22,12 +22,31 @@ plugins {
 
 dependencies {
     api(project(":apisix-java-sdk"))
+    api(project(":apisix-java-sdk-jackson3"))
 
     implementation(platform(libs.jackson.bom))
 
     implementation("org.springframework.boot:spring-boot-starter-validation")
-    implementation("com.fasterxml.jackson.core:jackson-databind")
-    runtimeOnly("com.fasterxml.jackson.datatype:jackson-datatype-jsr310")
+    implementation("org.springframework.boot:spring-boot-starter-json")
+
+    annotationProcessor("org.springframework.boot:spring-boot-autoconfigure-processor")
+    annotationProcessor("org.springframework.boot:spring-boot-configuration-processor")
+
+    testImplementation("org.springframework.boot:spring-boot-starter-test") {
+        exclude(group = "org.junit.vintage", module = "junit-vintage-engine")
+    }
+}
+
+val bootJar by tasks.getting {
+    enabled = false
+}
+
+val bootRun by tasks.getting {
+    enabled = false
+}
+
+val test by tasks.getting(Test::class) {
+    jvmArgs(listOf("-Dspring.profiles.active=test"))
 }
 
 publishing {

@@ -1,18 +1,17 @@
 package com.gabia.cloud.apisix.api;
 
-import com.fasterxml.jackson.core.JsonProcessingException;
-import com.fasterxml.jackson.databind.ObjectMapper;
 import com.gabia.cloud.apisix.component.ApiSixRequestExecutor;
 import com.gabia.cloud.apisix.component.ApisixResponseIterable;
-import com.gabia.cloud.apisix.component.JacksonBodyPublisher;
+import com.gabia.cloud.apisix.component.RequestBodySerializer;
+import com.gabia.cloud.apisix.component.ResponseBodyConverter;
 import com.gabia.cloud.apisix.exception.ApiSixException;
 import com.gabia.cloud.apisix.model.GlobalRule;
 import com.gabia.cloud.apisix.model.GlobalRuleRequest;
 import com.gabia.cloud.apisix.model.Identifiable;
 import com.gabia.cloud.apisix.property.ApiSixProperty;
+import java.io.IOException;
 import java.net.URI;
 import java.net.http.HttpRequest;
-import java.util.stream.StreamSupport;
 import lombok.AllArgsConstructor;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
@@ -24,9 +23,11 @@ public final class GlobalRuleApi {
 
     @NonNull private final ApiSixProperty properties;
 
-    @NonNull private final ObjectMapper mapper;
-
     @NonNull private final ApiSixRequestExecutor executor;
+
+    @NonNull private final RequestBodySerializer serializer;
+
+    @NonNull private final ResponseBodyConverter converter;
 
     /**
      * <p>Finds all global rules.</p>
@@ -34,15 +35,12 @@ public final class GlobalRuleApi {
      * @return an iterable of {@link GlobalRule} objects representing all global rules in the system.
      */
     @NonNull public Iterable<GlobalRule> findAll() {
-        return () -> StreamSupport.stream(
-                        new ApisixResponseIterable(
-                                        properties,
-                                        executor,
-                                        properties.getHost().resolve(BASE_PATH.resolve("global_rules")))
-                                .spliterator(),
-                        false)
-                .map(node -> mapper.convertValue(node.get("value"), GlobalRule.class))
-                .iterator();
+        return new ApisixResponseIterable<>(
+                properties,
+                executor,
+                converter,
+                properties.getHost().resolve(BASE_PATH.resolve("global_rules")),
+                GlobalRule.class);
     }
 
     /**
@@ -67,14 +65,18 @@ public final class GlobalRuleApi {
                 .GET()
                 .build();
 
-        var response = executor.process(request);
-
-        if (response.statusCode() == 404) return null;
-
-        var value = response.body().get("value");
-        assert value != null;
-
-        return mapper.convertValue(value, GlobalRule.class);
+        try {
+            var response = executor.process(request);
+            if (response.statusCode() == 404) {
+                response.body().close();
+                return null;
+            }
+            try (var body = response.body()) {
+                return converter.convertValue(body, GlobalRule.class);
+            }
+        } catch (IOException e) {
+            throw new ApiSixException(e);
+        }
     }
 
     /**
@@ -89,19 +91,20 @@ public final class GlobalRuleApi {
         try {
             httpRequest = properties
                     .newRequest(BASE_PATH.resolve("global_rules/" + id))
-                    .PUT(new JacksonBodyPublisher(mapper, request))
+                    .PUT(serializer.create(request))
                     .build();
-        } catch (JsonProcessingException e) {
+        } catch (IOException e) {
             throw new ApiSixException(e);
         }
 
-        var response = executor.process(httpRequest);
-
-        var body = response.body();
-        assert body != null;
-        assert body.get("value") != null;
-
-        return mapper.convertValue(body.get("value"), GlobalRule.class);
+        try {
+            var response = executor.process(httpRequest);
+            try (var body = response.body()) {
+                return converter.convertValue(body, GlobalRule.class);
+            }
+        } catch (IOException e) {
+            throw new ApiSixException(e);
+        }
     }
 
     /**
@@ -115,6 +118,10 @@ public final class GlobalRuleApi {
                 .DELETE()
                 .build();
 
-        executor.process(request);
+        try {
+            executor.process(request).body().close();
+        } catch (IOException e) {
+            throw new ApiSixException(e);
+        }
     }
 }

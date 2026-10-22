@@ -1,18 +1,17 @@
 package com.gabia.cloud.apisix.api;
 
-import com.fasterxml.jackson.core.JsonProcessingException;
-import com.fasterxml.jackson.databind.ObjectMapper;
 import com.gabia.cloud.apisix.component.ApiSixRequestExecutor;
 import com.gabia.cloud.apisix.component.ApisixResponseIterable;
-import com.gabia.cloud.apisix.component.JacksonBodyPublisher;
+import com.gabia.cloud.apisix.component.RequestBodySerializer;
+import com.gabia.cloud.apisix.component.ResponseBodyConverter;
 import com.gabia.cloud.apisix.exception.ApiSixException;
 import com.gabia.cloud.apisix.model.Credential;
 import com.gabia.cloud.apisix.model.CredentialRequest;
 import com.gabia.cloud.apisix.model.UserNamed;
 import com.gabia.cloud.apisix.property.ApiSixProperty;
+import java.io.IOException;
 import java.net.URI;
 import java.net.http.HttpRequest;
-import java.util.stream.StreamSupport;
 import lombok.AllArgsConstructor;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
@@ -24,9 +23,11 @@ public final class CredentialApi {
 
     @NonNull private final ApiSixProperty properties;
 
-    @NonNull private final ObjectMapper mapper;
-
     @NonNull private final ApiSixRequestExecutor executor;
+
+    @NonNull private final RequestBodySerializer serializer;
+
+    @NonNull private final ResponseBodyConverter converter;
 
     /**
      * <p>Finds all credentials for a specific consumer.</p>
@@ -36,17 +37,12 @@ public final class CredentialApi {
      */
     @NonNull public Iterable<Credential> findAll(@NonNull UserNamed consumer) {
 
-        return () -> StreamSupport.stream(
-                        new ApisixResponseIterable(
-                                        properties,
-                                        executor,
-                                        properties
-                                                .getHost()
-                                                .resolve(BASE_PATH.resolve(consumer.getUsername() + "/credentials")))
-                                .spliterator(),
-                        false)
-                .map(node -> mapper.convertValue(node.get("value"), Credential.class))
-                .iterator();
+        return new ApisixResponseIterable<>(
+                properties,
+                executor,
+                converter,
+                properties.getHost().resolve(BASE_PATH.resolve(consumer.getUsername() + "/credentials")),
+                Credential.class);
     }
 
     /**
@@ -63,14 +59,18 @@ public final class CredentialApi {
                 .GET()
                 .build();
 
-        var response = executor.process(request);
-
-        if (response.statusCode() == 404) return null;
-
-        var value = response.body().get("value");
-        assert value != null;
-
-        return mapper.convertValue(value, Credential.class);
+        try {
+            var response = executor.process(request);
+            if (response.statusCode() == 404) {
+                response.body().close();
+                return null;
+            }
+            try (var body = response.body()) {
+                return converter.convertValue(body, Credential.class);
+            }
+        } catch (IOException e) {
+            throw new ApiSixException(e);
+        }
     }
 
     /**
@@ -87,13 +87,17 @@ public final class CredentialApi {
         try {
             request = properties
                     .newRequest(BASE_PATH.resolve(consumer.getUsername() + "/credentials/" + id))
-                    .PUT(new JacksonBodyPublisher(mapper, credential))
+                    .PUT(serializer.create(credential))
                     .build();
-        } catch (JsonProcessingException e) {
+        } catch (IOException e) {
             throw new ApiSixException(e);
         }
 
-        executor.process(request);
+        try {
+            executor.process(request).body().close();
+        } catch (IOException e) {
+            throw new ApiSixException(e);
+        }
 
         var result = findById(consumer, id);
         assert result != null;
@@ -114,6 +118,10 @@ public final class CredentialApi {
                 .DELETE()
                 .build();
 
-        executor.process(request);
+        try {
+            executor.process(request).body().close();
+        } catch (IOException e) {
+            throw new ApiSixException(e);
+        }
     }
 }

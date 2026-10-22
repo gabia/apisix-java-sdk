@@ -5,6 +5,6 @@ import org.jspecify.annotations.NonNull;
 
 public interface PluginConfiguration {
 
-    @NonNull @JsonIgnore
-    String getName();
+    @JsonIgnore
+    @NonNull String getName();
 }
