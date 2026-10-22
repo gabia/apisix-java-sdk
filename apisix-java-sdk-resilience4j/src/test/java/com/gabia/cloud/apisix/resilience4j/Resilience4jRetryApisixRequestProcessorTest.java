@@ -9,7 +9,6 @@ import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
 import java.io.IOException;
 import java.io.UncheckedIOException;
 import java.net.URI;
@@ -27,7 +26,6 @@ import org.mockito.junit.jupiter.MockitoExtension;
 @ExtendWith(MockitoExtension.class)
 final class Resilience4jRetryApisixRequestProcessorTest {
 
-    private final ObjectMapper mapper = new ObjectMapper();
     private final HttpRequest request =
             HttpRequest.newBuilder(URI.create("http://localhost/test")).build();
 
@@ -53,7 +51,7 @@ final class Resilience4jRetryApisixRequestProcessorTest {
         var processor = Resilience4jRetryApisixRequestProcessor.of(
                 builder -> builder.maxAttempts(3).waitDuration(Duration.ofMillis(1)), () -> client);
 
-        var result = processor.apply(mapper, request);
+        var result = processor.apply(request);
 
         assertEquals(response, result);
         assertEquals(3, attempts.get());
@@ -77,7 +75,7 @@ final class Resilience4jRetryApisixRequestProcessorTest {
         var processor = Resilience4jRetryApisixRequestProcessor.of(
                 builder -> builder.maxAttempts(2).waitDuration(Duration.ofMillis(1)), () -> client);
 
-        var exception = assertThrows(UncheckedIOException.class, () -> processor.apply(mapper, request));
+        var exception = assertThrows(UncheckedIOException.class, () -> processor.apply(request));
 
         assertEquals(ioException, exception.getCause());
         assertEquals(2, attempts.get());
@@ -101,7 +99,7 @@ final class Resilience4jRetryApisixRequestProcessorTest {
         var processor = Resilience4jRetryApisixRequestProcessor.of(
                 builder -> builder.maxAttempts(5).waitDuration(Duration.ofMillis(1)), () -> client);
 
-        var exception = assertThrows(HttpClientInterruptedException.class, () -> processor.apply(mapper, request));
+        var exception = assertThrows(HttpClientInterruptedException.class, () -> processor.apply(request));
 
         assertEquals(interrupted, exception.getCause());
         assertEquals(1, attempts.get());

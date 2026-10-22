@@ -1,6 +1,5 @@
 package com.gabia.cloud.apisix.plugin;
 
-import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import java.util.Map;
 import lombok.AccessLevel;
 import lombok.AllArgsConstructor;
@@ -14,7 +13,6 @@ import org.jspecify.annotations.Nullable;
 @Getter
 @Builder
 @ToString
-@JsonIgnoreProperties(ignoreUnknown = true)
 @NoArgsConstructor(access = AccessLevel.PRIVATE)
 @AllArgsConstructor(access = AccessLevel.PRIVATE)
 public final class FileLoggerPluginMetadataConfiguration implements PluginMetadataConfiguration {

@@ -1,10 +1,5 @@
 package com.gabia.cloud.apisix.spring.boot.autoconfigure;
 
-import com.fasterxml.jackson.annotation.JsonInclude;
-import com.fasterxml.jackson.annotation.JsonSetter;
-import com.fasterxml.jackson.annotation.Nulls;
-import com.fasterxml.jackson.databind.ObjectMapper;
-import com.fasterxml.jackson.databind.PropertyNamingStrategies;
 import com.gabia.cloud.apisix.api.ConsumerApi;
 import com.gabia.cloud.apisix.api.ConsumerGroupApi;
 import com.gabia.cloud.apisix.api.CredentialApi;
@@ -17,13 +12,21 @@ import com.gabia.cloud.apisix.api.UpstreamApi;
 import com.gabia.cloud.apisix.component.ApiSixRequestExecutor;
 import com.gabia.cloud.apisix.component.ApisixRequestProcessor;
 import com.gabia.cloud.apisix.component.DefaultApisixRequestProcessor;
-import com.gabia.cloud.apisix.component.PluginConfigurationModule;
+import com.gabia.cloud.apisix.component.ErrorMessageResolver;
+import com.gabia.cloud.apisix.component.RequestBodySerializer;
+import com.gabia.cloud.apisix.component.ResponseBodyConverter;
+import com.gabia.cloud.apisix.jackson3.Jackson3ErrorMessageResolver;
+import com.gabia.cloud.apisix.jackson3.Jackson3ObjectMapperFactory;
+import com.gabia.cloud.apisix.jackson3.Jackson3RequestBodySerializer;
+import com.gabia.cloud.apisix.jackson3.Jackson3ResponseBodyConverter;
 import com.gabia.cloud.apisix.property.ApiSixProperty;
+import java.net.http.HttpClient;
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.boot.autoconfigure.AutoConfiguration;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnMissingBean;
 import org.springframework.boot.context.properties.EnableConfigurationProperties;
 import org.springframework.context.annotation.Bean;
+import tools.jackson.databind.ObjectMapper;
 
 @AutoConfiguration
 @EnableConfigurationProperties(ApiSixSpringProperties.class)
@@ -38,107 +41,127 @@ public class ApiSixAutoConfiguration {
     @Bean("apiSixObjectMapper")
     @ConditionalOnMissingBean(name = "apiSixObjectMapper")
     public ObjectMapper apiSixObjectMapper() {
-        // APISIX SDK still depends on Jackson 2 APIs, so keep an isolated mapper on Spring Boot 4.
-        var mapper = new ObjectMapper();
-        mapper.findAndRegisterModules();
-        mapper.setDefaultPropertyInclusion(JsonInclude.Include.NON_EMPTY);
-        mapper.registerModule(new PluginConfigurationModule());
-        mapper.setPropertyNamingStrategy(PropertyNamingStrategies.SNAKE_CASE);
-        mapper.setDefaultSetterInfo(JsonSetter.Value.forValueNulls(Nulls.AS_EMPTY));
-        return mapper;
+        return Jackson3ObjectMapperFactory.create();
+    }
+
+    @Bean
+    @ConditionalOnMissingBean
+    public RequestBodySerializer requestBodySerializer(@Qualifier("apiSixObjectMapper") ObjectMapper mapper) {
+        return new Jackson3RequestBodySerializer(mapper);
+    }
+
+    @Bean
+    @ConditionalOnMissingBean
+    public ResponseBodyConverter responseBodyConverter(@Qualifier("apiSixObjectMapper") ObjectMapper mapper) {
+        return new Jackson3ResponseBodyConverter(mapper);
+    }
+
+    @Bean
+    @ConditionalOnMissingBean
+    public ErrorMessageResolver errorMessageResolver(@Qualifier("apiSixObjectMapper") ObjectMapper mapper) {
+        return new Jackson3ErrorMessageResolver(mapper);
     }
 
     @Bean
     @ConditionalOnMissingBean
     public ApisixRequestProcessor apisixRequestProcessor() {
-        return new DefaultApisixRequestProcessor(java.net.http.HttpClient::newHttpClient);
+        return new DefaultApisixRequestProcessor(HttpClient::newHttpClient);
     }
 
     @Bean
     @ConditionalOnMissingBean
     public ApiSixRequestExecutor apiSixRequestExecutor(
-            @Qualifier("apiSixObjectMapper") ObjectMapper mapper, ApisixRequestProcessor processor) {
-        return new ApiSixRequestExecutor(mapper, processor);
+            ApisixRequestProcessor processor, ErrorMessageResolver resolver) {
+        return new ApiSixRequestExecutor(processor, resolver);
     }
 
     @Bean
     @ConditionalOnMissingBean
     public ConsumerGroupApi consumerGroupApi(
             ApiSixProperty properties,
-            @Qualifier("apiSixObjectMapper") ObjectMapper mapper,
-            ApiSixRequestExecutor executor) {
-        return new ConsumerGroupApi(properties, mapper, executor);
+            ApiSixRequestExecutor executor,
+            RequestBodySerializer serializer,
+            ResponseBodyConverter converter) {
+        return new ConsumerGroupApi(properties, executor, serializer, converter);
     }
 
     @Bean
     @ConditionalOnMissingBean
     public ConsumerApi consumerApi(
             ApiSixProperty properties,
-            @Qualifier("apiSixObjectMapper") ObjectMapper mapper,
-            ApiSixRequestExecutor executor) {
-        return new ConsumerApi(properties, mapper, executor);
+            ApiSixRequestExecutor executor,
+            RequestBodySerializer serializer,
+            ResponseBodyConverter converter) {
+        return new ConsumerApi(properties, executor, serializer, converter);
     }
 
     @Bean
     @ConditionalOnMissingBean
     public CredentialApi credentialApi(
             ApiSixProperty properties,
-            @Qualifier("apiSixObjectMapper") ObjectMapper mapper,
-            ApiSixRequestExecutor executor) {
-        return new CredentialApi(properties, mapper, executor);
+            ApiSixRequestExecutor executor,
+            RequestBodySerializer serializer,
+            ResponseBodyConverter converter) {
+        return new CredentialApi(properties, executor, serializer, converter);
     }
 
     @Bean
     @ConditionalOnMissingBean
     public RouteApi routeApi(
             ApiSixProperty properties,
-            @Qualifier("apiSixObjectMapper") ObjectMapper mapper,
-            ApiSixRequestExecutor executor) {
-        return new RouteApi(properties, mapper, executor);
+            ApiSixRequestExecutor executor,
+            RequestBodySerializer serializer,
+            ResponseBodyConverter converter) {
+        return new RouteApi(properties, executor, serializer, converter);
     }
 
     @Bean
     @ConditionalOnMissingBean
     public ServiceApi serviceApi(
             ApiSixProperty properties,
-            @Qualifier("apiSixObjectMapper") ObjectMapper mapper,
-            ApiSixRequestExecutor executor) {
-        return new ServiceApi(properties, mapper, executor);
+            ApiSixRequestExecutor executor,
+            RequestBodySerializer serializer,
+            ResponseBodyConverter converter) {
+        return new ServiceApi(properties, executor, serializer, converter);
     }
 
     @Bean
     @ConditionalOnMissingBean
     public UpstreamApi upstreamApi(
             ApiSixProperty properties,
-            @Qualifier("apiSixObjectMapper") ObjectMapper mapper,
-            ApiSixRequestExecutor executor) {
-        return new UpstreamApi(properties, mapper, executor);
+            ApiSixRequestExecutor executor,
+            RequestBodySerializer serializer,
+            ResponseBodyConverter converter) {
+        return new UpstreamApi(properties, executor, serializer, converter);
     }
 
     @Bean
     @ConditionalOnMissingBean
     public PluginConfigApi pluginConfigApi(
             ApiSixProperty properties,
-            @Qualifier("apiSixObjectMapper") ObjectMapper mapper,
-            ApiSixRequestExecutor executor) {
-        return new PluginConfigApi(properties, mapper, executor);
+            ApiSixRequestExecutor executor,
+            RequestBodySerializer serializer,
+            ResponseBodyConverter converter) {
+        return new PluginConfigApi(properties, executor, serializer, converter);
     }
 
     @Bean
     @ConditionalOnMissingBean
     public GlobalRuleApi globalRuleApi(
             ApiSixProperty properties,
-            @Qualifier("apiSixObjectMapper") ObjectMapper mapper,
-            ApiSixRequestExecutor executor) {
-        return new GlobalRuleApi(properties, mapper, executor);
+            ApiSixRequestExecutor executor,
+            RequestBodySerializer serializer,
+            ResponseBodyConverter converter) {
+        return new GlobalRuleApi(properties, executor, serializer, converter);
     }
 
     @Bean
     @ConditionalOnMissingBean
     public PluginMetadataApi pluginMetadataApi(
             ApiSixProperty properties,
-            @Qualifier("apiSixObjectMapper") ObjectMapper mapper,
-            ApiSixRequestExecutor executor) {
-        return new PluginMetadataApi(properties, mapper, executor);
+            ApiSixRequestExecutor executor,
+            RequestBodySerializer serializer,
+            ResponseBodyConverter converter) {
+        return new PluginMetadataApi(properties, executor, serializer, converter);
     }
 }

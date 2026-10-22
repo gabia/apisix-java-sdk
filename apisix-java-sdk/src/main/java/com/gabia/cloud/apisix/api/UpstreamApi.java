@@ -1,18 +1,17 @@
 package com.gabia.cloud.apisix.api;
 
-import com.fasterxml.jackson.core.JsonProcessingException;
-import com.fasterxml.jackson.databind.ObjectMapper;
 import com.gabia.cloud.apisix.component.ApiSixRequestExecutor;
 import com.gabia.cloud.apisix.component.ApisixResponseIterable;
-import com.gabia.cloud.apisix.component.JacksonBodyPublisher;
+import com.gabia.cloud.apisix.component.RequestBodySerializer;
+import com.gabia.cloud.apisix.component.ResponseBodyConverter;
 import com.gabia.cloud.apisix.exception.ApiSixException;
 import com.gabia.cloud.apisix.model.Identifiable;
 import com.gabia.cloud.apisix.model.Upstream;
 import com.gabia.cloud.apisix.model.UpstreamRequest;
 import com.gabia.cloud.apisix.property.ApiSixProperty;
+import java.io.IOException;
 import java.net.URI;
 import java.net.http.HttpRequest;
-import java.util.stream.StreamSupport;
 import lombok.AllArgsConstructor;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
@@ -24,9 +23,11 @@ public final class UpstreamApi {
 
     @NonNull private final ApiSixProperty property;
 
-    @NonNull private final ObjectMapper mapper;
-
     @NonNull private final ApiSixRequestExecutor executor;
+
+    @NonNull private final RequestBodySerializer serializer;
+
+    @NonNull private final ResponseBodyConverter converter;
 
     /**
      * <p>Finds all upstreams.</p>
@@ -35,13 +36,12 @@ public final class UpstreamApi {
      * @return an iterable of {@link Upstream} objects representing all upstreams in the system.
      */
     @NonNull public Iterable<Upstream> findAll() {
-        return () -> StreamSupport.stream(
-                        new ApisixResponseIterable(
-                                        property, executor, property.getHost().resolve(BASE_PATH.resolve("upstreams")))
-                                .spliterator(),
-                        false)
-                .map(node -> mapper.convertValue(node.get("value"), Upstream.class))
-                .iterator();
+        return new ApisixResponseIterable<>(
+                property,
+                executor,
+                converter,
+                property.getHost().resolve(BASE_PATH.resolve("upstreams")),
+                Upstream.class);
     }
 
     /**
@@ -67,14 +67,18 @@ public final class UpstreamApi {
         var request =
                 property.newRequest(BASE_PATH.resolve("upstreams/" + id)).GET().build();
 
-        var response = executor.process(request);
-
-        if (response.statusCode() == 404) return null;
-
-        var value = response.body().get("value");
-        assert value != null;
-
-        return mapper.convertValue(value, Upstream.class);
+        try {
+            var response = executor.process(request);
+            if (response.statusCode() == 404) {
+                response.body().close();
+                return null;
+            }
+            try (var body = response.body()) {
+                return converter.convertValue(body, Upstream.class);
+            }
+        } catch (IOException e) {
+            throw new ApiSixException(e);
+        }
     }
 
     /**
@@ -88,19 +92,20 @@ public final class UpstreamApi {
         HttpRequest request;
         try {
             request = property.newRequest(BASE_PATH.resolve("upstreams"))
-                    .POST(new JacksonBodyPublisher(mapper, upstream))
+                    .POST(serializer.create(upstream))
                     .build();
-        } catch (JsonProcessingException e) {
+        } catch (IOException e) {
             throw new ApiSixException(e);
         }
 
-        var response = executor.process(request);
-
-        var body = response.body();
-        assert body != null;
-        assert body.get("value") != null;
-
-        return mapper.convertValue(body.get("value"), Upstream.class);
+        try {
+            var response = executor.process(request);
+            try (var body = response.body()) {
+                return converter.convertValue(body, Upstream.class);
+            }
+        } catch (IOException e) {
+            throw new ApiSixException(e);
+        }
     }
 
     /**
@@ -127,19 +132,20 @@ public final class UpstreamApi {
         HttpRequest httpRequest;
         try {
             httpRequest = property.newRequest(BASE_PATH.resolve("upstreams/" + id))
-                    .PUT(new JacksonBodyPublisher(mapper, payload))
+                    .PUT(serializer.create(payload))
                     .build();
-        } catch (JsonProcessingException e) {
+        } catch (IOException e) {
             throw new ApiSixException(e);
         }
 
-        var response = executor.process(httpRequest);
-
-        var body = response.body();
-        assert body != null;
-        assert body.get("value") != null;
-
-        return mapper.convertValue(body.get("value"), Upstream.class);
+        try {
+            var response = executor.process(httpRequest);
+            try (var body = response.body()) {
+                return converter.convertValue(body, Upstream.class);
+            }
+        } catch (IOException e) {
+            throw new ApiSixException(e);
+        }
     }
 
     /**
@@ -153,6 +159,10 @@ public final class UpstreamApi {
                 .DELETE()
                 .build();
 
-        executor.process(request);
+        try {
+            executor.process(request).body().close();
+        } catch (IOException e) {
+            throw new ApiSixException(e);
+        }
     }
 }

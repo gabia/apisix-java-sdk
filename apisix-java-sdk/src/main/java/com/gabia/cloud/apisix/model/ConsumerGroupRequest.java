@@ -18,8 +18,8 @@ import org.jspecify.annotations.NonNull;
 @AllArgsConstructor(access = AccessLevel.PRIVATE)
 public final class ConsumerGroupRequest {
 
-    @JsonInclude(JsonInclude.Include.NON_NULL)
-    @NonNull private Map<String, PluginConfiguration> plugins;
+    @NonNull @JsonInclude(JsonInclude.Include.NON_NULL)
+    private Map<String, PluginConfiguration> plugins;
 
     public static ConsumerGroupRequest.@NonNull ConsumerGroupRequestBuilder from(@NonNull ConsumerGroup group) {
         return ConsumerGroupRequest.builder().plugins(group.getPlugins());

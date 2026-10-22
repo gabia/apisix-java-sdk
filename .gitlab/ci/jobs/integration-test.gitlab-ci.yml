@@ -43,7 +43,7 @@ variables:
   artifacts:
     reports:
       junit:
-        - "**/build/test-results/integrationTest/TEST-*.xml"
+        - "**/build/test-results/*IntegrationTest/TEST-*.xml"
 
 .integration_test_task:
   extends: .integration_test_task_template

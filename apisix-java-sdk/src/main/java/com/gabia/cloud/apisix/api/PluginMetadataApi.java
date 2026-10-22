@@ -1,12 +1,12 @@
 package com.gabia.cloud.apisix.api;
 
-import com.fasterxml.jackson.core.JsonProcessingException;
-import com.fasterxml.jackson.databind.ObjectMapper;
 import com.gabia.cloud.apisix.component.ApiSixRequestExecutor;
-import com.gabia.cloud.apisix.component.JacksonBodyPublisher;
+import com.gabia.cloud.apisix.component.RequestBodySerializer;
+import com.gabia.cloud.apisix.component.ResponseBodyConverter;
 import com.gabia.cloud.apisix.exception.ApiSixException;
 import com.gabia.cloud.apisix.plugin.PluginMetadataConfiguration;
 import com.gabia.cloud.apisix.property.ApiSixProperty;
+import java.io.IOException;
 import java.net.URI;
 import java.net.http.HttpRequest;
 import lombok.AllArgsConstructor;
@@ -20,9 +20,11 @@ public final class PluginMetadataApi {
 
     @NonNull private final ApiSixProperty properties;
 
-    @NonNull private final ObjectMapper mapper;
-
     @NonNull private final ApiSixRequestExecutor executor;
+
+    @NonNull private final RequestBodySerializer serializer;
+
+    @NonNull private final ResponseBodyConverter converter;
 
     /**
      * <p>Finds a plugin metadata by its ID.</p>
@@ -37,14 +39,18 @@ public final class PluginMetadataApi {
                 .GET()
                 .build();
 
-        var response = executor.process(request);
-
-        if (response.statusCode() == 404) return null;
-
-        var value = response.body().get("value");
-        assert value != null;
-
-        return mapper.convertValue(value, clazz);
+        try {
+            var response = executor.process(request);
+            if (response.statusCode() == 404) {
+                response.body().close();
+                return null;
+            }
+            try (var body = response.body()) {
+                return converter.convertValue(body, clazz);
+            }
+        } catch (IOException e) {
+            throw new ApiSixException(e);
+        }
     }
 
     /**
@@ -57,13 +63,17 @@ public final class PluginMetadataApi {
         try {
             request = properties
                     .newRequest(BASE_PATH.resolve("plugin_metadata/" + metadata.getName()))
-                    .PUT(new JacksonBodyPublisher(mapper, metadata))
+                    .PUT(serializer.create(metadata))
                     .build();
-        } catch (JsonProcessingException e) {
+        } catch (IOException e) {
             throw new ApiSixException(e);
         }
 
-        executor.process(request);
+        try {
+            executor.process(request).body().close();
+        } catch (IOException e) {
+            throw new ApiSixException(e);
+        }
     }
 
     /**
@@ -77,7 +87,11 @@ public final class PluginMetadataApi {
                 .DELETE()
                 .build();
 
-        executor.process(request);
+        try {
+            executor.process(request).body().close();
+        } catch (IOException e) {
+            throw new ApiSixException(e);
+        }
     }
 
     public void delete(@NonNull PluginMetadataConfiguration metadata) {
