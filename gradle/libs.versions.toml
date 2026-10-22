@@ -1,8 +1,8 @@
 [versions]
 
-junit = "6.0.0"
-
 java = "21"
+
+junit = "6.1.0"
 
 [libraries]
 
@@ -14,9 +14,11 @@ gradle-maven-publish = { module = "com.vanniktech:gradle-maven-publish-plugin", 
 
 spring-boot3-dependencies = { module = "org.springframework.boot:spring-boot-dependencies", version = "3.5.16" }
 
-spring-boot4-dependencies = { module = "org.springframework.boot:spring-boot-dependencies", version = "4.1.1" }
+spring-boot4-dependencies = { module = "org.springframework.boot:spring-boot-dependencies", version = "4.1.2" }
 
 jackson-bom = { module = "com.fasterxml.jackson:jackson-bom", version = "2.22.3" }
+
+jackson3-bom = { module = "tools.jackson:jackson-bom", version = "3.0.3" }
 
 testcontainers-bom = { module = "org.testcontainers:testcontainers-bom", version = "2.0.5" }
 

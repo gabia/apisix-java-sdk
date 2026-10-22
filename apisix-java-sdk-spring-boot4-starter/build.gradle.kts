@@ -3,28 +3,28 @@ import com.vanniktech.maven.publish.JavadocJar
 import com.vanniktech.maven.publish.SourcesJar
 
 plugins {
-    id("com.gabia.cloud.apisix.lombok-conventions")
-
     id("com.gabia.cloud.apisix.formatter-conventions")
 
     id("com.gabia.cloud.apisix.java-library-conventions")
 
-    id("com.gabia.cloud.apisix.maven-publish-conventions")
+    id("com.gabia.cloud.apisix.lombok-conventions")
 
+    id("com.gabia.cloud.apisix.maven-publish-conventions")
 }
 
 dependencies {
-    testImplementation(platform(libs.spring.boot4.dependencies))
-    annotationProcessor(platform(libs.spring.boot4.dependencies))
     implementation(platform(libs.spring.boot4.dependencies))
+    annotationProcessor(platform(libs.spring.boot4.dependencies))
+    testImplementation(platform(libs.spring.boot4.dependencies))
+    implementation("org.springframework.boot:spring-boot-starter")
+
     api(project(":apisix-java-sdk"))
+    api(project(":apisix-java-sdk-jackson3"))
 
     implementation(platform(libs.jackson.bom))
 
-    implementation("org.springframework.boot:spring-boot-starter")
     implementation("org.springframework.boot:spring-boot-starter-validation")
-    implementation("com.fasterxml.jackson.core:jackson-databind")
-    runtimeOnly("com.fasterxml.jackson.datatype:jackson-datatype-jsr310")
+    implementation("org.springframework.boot:spring-boot-starter-json")
 
     annotationProcessor("org.springframework.boot:spring-boot-autoconfigure-processor")
     annotationProcessor("org.springframework.boot:spring-boot-configuration-processor")
@@ -34,8 +34,8 @@ dependencies {
     }
 }
 
-val test by tasks.getting(Test::class) {
-    jvmArgs(listOf("-Dspring.profiles.active=test"))
+tasks.test {
+    jvmArgs("-Dspring.profiles.active=test")
 }
 
 mavenPublishing {

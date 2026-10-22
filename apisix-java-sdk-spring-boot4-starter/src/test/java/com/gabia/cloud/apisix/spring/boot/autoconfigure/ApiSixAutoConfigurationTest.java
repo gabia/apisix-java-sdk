@@ -3,7 +3,6 @@ package com.gabia.cloud.apisix.spring.boot.autoconfigure;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
 import com.gabia.cloud.apisix.api.ConsumerApi;
 import com.gabia.cloud.apisix.api.ConsumerGroupApi;
 import com.gabia.cloud.apisix.api.CredentialApi;
@@ -29,6 +28,7 @@ import org.springframework.boot.autoconfigure.AutoConfigurations;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.test.context.runner.ApplicationContextRunner;
+import tools.jackson.databind.ObjectMapper;
 
 @SpringBootTest(properties = {"apisix.host=http://localhost:9180", "apisix.api-key=test-api-key"})
 class ApiSixAutoConfigurationTest {

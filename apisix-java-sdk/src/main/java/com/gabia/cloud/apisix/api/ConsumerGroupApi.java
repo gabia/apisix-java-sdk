@@ -1,17 +1,16 @@
 package com.gabia.cloud.apisix.api;
 
-import com.fasterxml.jackson.core.JsonProcessingException;
-import com.fasterxml.jackson.databind.ObjectMapper;
 import com.gabia.cloud.apisix.component.ApiSixRequestExecutor;
 import com.gabia.cloud.apisix.component.ApisixResponseIterable;
-import com.gabia.cloud.apisix.component.JacksonBodyPublisher;
+import com.gabia.cloud.apisix.component.RequestBodySerializer;
+import com.gabia.cloud.apisix.component.ResponseBodyConverter;
 import com.gabia.cloud.apisix.exception.ApiSixException;
 import com.gabia.cloud.apisix.model.ConsumerGroup;
 import com.gabia.cloud.apisix.model.ConsumerGroupRequest;
 import com.gabia.cloud.apisix.property.ApiSixProperty;
+import java.io.IOException;
 import java.net.URI;
 import java.net.http.HttpRequest;
-import java.util.stream.StreamSupport;
 import lombok.AllArgsConstructor;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
@@ -23,9 +22,11 @@ public final class ConsumerGroupApi {
 
     @NonNull private final ApiSixProperty property;
 
-    @NonNull private final ObjectMapper mapper;
-
     @NonNull private final ApiSixRequestExecutor executor;
+
+    @NonNull private final RequestBodySerializer serializer;
+
+    @NonNull private final ResponseBodyConverter converter;
 
     /**
      * <p>Finds all consumer groups.</p>
@@ -33,15 +34,12 @@ public final class ConsumerGroupApi {
      * @return an iterable of {@link ConsumerGroup} objects representing all consumer groups in the system.
      */
     @NonNull public Iterable<ConsumerGroup> findAll() {
-        return () -> StreamSupport.stream(
-                        new ApisixResponseIterable(
-                                        property,
-                                        executor,
-                                        property.getHost().resolve(BASE_PATH.resolve("consumer_groups")))
-                                .spliterator(),
-                        false)
-                .map(node -> mapper.convertValue(node.get("value"), ConsumerGroup.class))
-                .iterator();
+        return new ApisixResponseIterable<>(
+                property,
+                executor,
+                converter,
+                property.getHost().resolve(BASE_PATH.resolve("consumer_groups")),
+                ConsumerGroup.class);
     }
 
     /**
@@ -55,11 +53,18 @@ public final class ConsumerGroupApi {
                 .GET()
                 .build();
 
-        var response = executor.process(request);
-
-        if (response.statusCode() == 404) return null;
-
-        return mapper.convertValue(response.body().get("value"), ConsumerGroup.class);
+        try {
+            var response = executor.process(request);
+            if (response.statusCode() == 404) {
+                response.body().close();
+                return null;
+            }
+            try (var body = response.body()) {
+                return converter.convertValue(body, ConsumerGroup.class);
+            }
+        } catch (IOException e) {
+            throw new ApiSixException(e);
+        }
     }
 
     /**
@@ -74,13 +79,17 @@ public final class ConsumerGroupApi {
 
         try {
             request = property.newRequest(BASE_PATH.resolve("consumer_groups/" + id))
-                    .PUT(new JacksonBodyPublisher(mapper, payload))
+                    .PUT(serializer.create(payload))
                     .build();
-        } catch (JsonProcessingException e) {
+        } catch (IOException e) {
             throw new ApiSixException(e);
         }
 
-        executor.process(request);
+        try {
+            executor.process(request).body().close();
+        } catch (IOException e) {
+            throw new ApiSixException(e);
+        }
 
         var result = findById(id);
         assert result != null;
@@ -98,6 +107,10 @@ public final class ConsumerGroupApi {
                 .DELETE()
                 .build();
 
-        executor.process(request);
+        try {
+            executor.process(request).body().close();
+        } catch (IOException e) {
+            throw new ApiSixException(e);
+        }
     }
 }

@@ -1,18 +1,17 @@
 package com.gabia.cloud.apisix.api;
 
-import com.fasterxml.jackson.core.JsonProcessingException;
-import com.fasterxml.jackson.databind.ObjectMapper;
 import com.gabia.cloud.apisix.component.ApiSixRequestExecutor;
 import com.gabia.cloud.apisix.component.ApisixResponseIterable;
-import com.gabia.cloud.apisix.component.JacksonBodyPublisher;
+import com.gabia.cloud.apisix.component.RequestBodySerializer;
+import com.gabia.cloud.apisix.component.ResponseBodyConverter;
 import com.gabia.cloud.apisix.exception.ApiSixException;
 import com.gabia.cloud.apisix.model.Consumer;
 import com.gabia.cloud.apisix.model.ConsumerRequest;
 import com.gabia.cloud.apisix.model.UserNamed;
 import com.gabia.cloud.apisix.property.ApiSixProperty;
+import java.io.IOException;
 import java.net.URI;
 import java.net.http.HttpRequest;
-import java.util.stream.StreamSupport;
 import lombok.AllArgsConstructor;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
@@ -24,9 +23,11 @@ public final class ConsumerApi {
 
     @NonNull private final ApiSixProperty properties;
 
-    @NonNull private final ObjectMapper mapper;
-
     @NonNull private final ApiSixRequestExecutor executor;
+
+    @NonNull private final RequestBodySerializer serializer;
+
+    @NonNull private final ResponseBodyConverter converter;
 
     /**
      * <p>Finds all consumers.</p>
@@ -34,15 +35,12 @@ public final class ConsumerApi {
      * @return an iterable of {@link Consumer} objects representing all consumers in the system.
      */
     @NonNull public Iterable<Consumer> findAll() {
-        return () -> StreamSupport.stream(
-                        new ApisixResponseIterable(
-                                        properties,
-                                        executor,
-                                        properties.getHost().resolve(BASE_PATH.resolve("consumers")))
-                                .spliterator(),
-                        false)
-                .map(node -> mapper.convertValue(node.get("value"), Consumer.class))
-                .iterator();
+        return new ApisixResponseIterable<>(
+                properties,
+                executor,
+                converter,
+                properties.getHost().resolve(BASE_PATH.resolve("consumers")),
+                Consumer.class);
     }
 
     /**
@@ -67,12 +65,19 @@ public final class ConsumerApi {
                 .GET()
                 .build();
 
-        var response = executor.process(request);
-        if (response.statusCode() == 404) return null;
+        try {
+            var response = executor.process(request);
+            if (response.statusCode() == 404) {
+                response.body().close();
+                return null;
+            }
 
-        var value = response.body().get("value");
-
-        return mapper.convertValue(value, Consumer.class);
+            try (var body = response.body()) {
+                return converter.convertValue(body, Consumer.class);
+            }
+        } catch (IOException e) {
+            throw new ApiSixException(e);
+        }
     }
 
     /**
@@ -87,19 +92,21 @@ public final class ConsumerApi {
         try {
             request = properties
                     .newRequest(BASE_PATH.resolve("consumers"))
-                    .PUT(new JacksonBodyPublisher(mapper, consumer))
+                    .PUT(serializer.create(consumer))
                     .build();
-        } catch (JsonProcessingException e) {
+        } catch (IOException e) {
             throw new ApiSixException(e);
         }
 
-        var response = executor.process(request);
+        try {
+            var response = executor.process(request);
 
-        var body = response.body();
-        assert body != null;
-        assert body.get("value") != null;
-
-        return mapper.convertValue(body.get("value"), Consumer.class);
+            try (var body = response.body()) {
+                return converter.convertValue(body, Consumer.class);
+            }
+        } catch (IOException e) {
+            throw new ApiSixException(e);
+        }
     }
 
     /**
@@ -113,6 +120,10 @@ public final class ConsumerApi {
                 .DELETE()
                 .build();
 
-        executor.process(request);
+        try {
+            executor.process(request).body().close();
+        } catch (IOException e) {
+            throw new ApiSixException(e);
+        }
     }
 }

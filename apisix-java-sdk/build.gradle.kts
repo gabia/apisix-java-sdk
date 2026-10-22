@@ -11,28 +11,22 @@ plugins {
 
     id("com.gabia.cloud.apisix.maven-publish-conventions")
 
-    id("com.gabia.cloud.apisix.java-integration-test-conventions")
+    id("com.gabia.cloud.apisix.java-integration-test-fixture-conventions")
 }
 
 dependencies {
     compileOnly(libs.jspecify)
 
-    implementation(platform(libs.slf4j.bom))
+    compileOnly(platform(libs.slf4j.bom))
     compileOnly("org.slf4j:slf4j-api")
 
-    implementation(platform(libs.jackson.bom))
-    implementation("com.fasterxml.jackson.core:jackson-databind")
-    implementation("com.fasterxml.jackson.datatype:jackson-datatype-jsr310")
+    compileOnly(platform(libs.jackson.bom))
+    compileOnly("com.fasterxml.jackson.core:jackson-annotations")
 
-    integrationTestImplementation(platform(libs.testcontainers.bom))
-    integrationTestImplementation("org.testcontainers:testcontainers")
-    integrationTestImplementation("org.testcontainers:testcontainers-junit-jupiter")
+    "integrationTestFixtureImplementation"(platform(libs.testcontainers.bom))
+    "integrationTestFixtureImplementation"("org.testcontainers:testcontainers")
+    "integrationTestFixtureImplementation"("io.github.cdimascio:dotenv-java:3.2.0")
 
-    integrationTestImplementation(platform(libs.jackson.bom))
-    integrationTestImplementation("com.fasterxml.jackson.core:jackson-databind")
-    integrationTestImplementation("com.fasterxml.jackson.datatype:jackson-datatype-jsr310")
-
-    integrationTestImplementation("io.github.cdimascio:dotenv-java:3.2.0")
 }
 
 mavenPublishing {

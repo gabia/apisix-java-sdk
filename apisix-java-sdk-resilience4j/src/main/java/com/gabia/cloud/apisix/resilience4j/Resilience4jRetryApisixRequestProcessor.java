@@ -1,12 +1,11 @@
 package com.gabia.cloud.apisix.resilience4j;
 
-import com.fasterxml.jackson.databind.JsonNode;
-import com.fasterxml.jackson.databind.ObjectMapper;
 import com.gabia.cloud.apisix.component.ApisixRequestProcessor;
-import com.gabia.cloud.apisix.component.JacksonNodeBodyHandler;
 import io.github.resilience4j.retry.Retry;
 import io.github.resilience4j.retry.RetryConfig;
+import java.io.ByteArrayInputStream;
 import java.io.IOException;
+import java.io.InputStream;
 import java.io.UncheckedIOException;
 import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
@@ -27,13 +26,17 @@ public final class Resilience4jRetryApisixRequestProcessor implements ApisixRequ
     @NonNull private final Supplier<@NonNull HttpClient> clientFactory;
 
     @Override
-    public @NonNull HttpResponse<JsonNode> apply(@NonNull ObjectMapper mapper, @NonNull HttpRequest request) {
-        return retry.executeSupplier(() -> sendRequest(mapper, request));
+    public @NonNull HttpResponse<InputStream> apply(@NonNull HttpRequest request) {
+        return retry.executeSupplier(() -> sendRequest(request));
     }
 
-    @NonNull private HttpResponse<JsonNode> sendRequest(@NonNull ObjectMapper mapper, @NonNull HttpRequest request) {
+    @NonNull private HttpResponse<InputStream> sendRequest(@NonNull HttpRequest request) {
         try (var client = clientFactory.get()) {
-            return client.send(request, new JacksonNodeBodyHandler(mapper));
+            // client.close()가 본문 수신 완료를 기다리므로 ofInputStream()은 큰 응답에서 멈춘다. 본문을 먼저 다 받는다.
+            return client.send(
+                    request,
+                    info -> HttpResponse.BodySubscribers.mapping(
+                            HttpResponse.BodySubscribers.ofByteArray(), ByteArrayInputStream::new));
         } catch (IOException e) {
             throw new UncheckedIOException(e);
         } catch (InterruptedException e) {
@@ -47,9 +50,9 @@ public final class Resilience4jRetryApisixRequestProcessor implements ApisixRequ
     }
 
     @NonNull public static Resilience4jRetryApisixRequestProcessor of(
-            @Nullable Consumer<RetryConfig.Builder<HttpResponse<JsonNode>>> configurer,
+            @Nullable Consumer<RetryConfig.Builder<HttpResponse<InputStream>>> configurer,
             @NonNull Supplier<HttpClient> clientFactory) {
-        var builder = RetryConfig.<HttpResponse<JsonNode>>custom()
+        var builder = RetryConfig.<HttpResponse<InputStream>>custom()
                 .ignoreExceptions(HttpClientInterruptedException.class)
                 .retryExceptions(RuntimeException.class);
 
