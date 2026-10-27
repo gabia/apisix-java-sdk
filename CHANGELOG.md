@@ -1,3 +1,10 @@
+## [4.0.1](https://gitlab.gabia.com/cloud/system/common-lib/apisix-java-sdk/compare/4.0.0...4.0.1) (2026-10-27)
+
+
+### Bug Fixes
+
+* expose jackson-annotations as api ([a28815c](https://gitlab.gabia.com/cloud/system/common-lib/apisix-java-sdk/commit/a28815ca25f87c766ab7802eb62c46ae78c2f945))
+
 # [4.0.0](https://gitlab.gabia.com/cloud/system/common-lib/apisix-java-sdk/compare/3.6.0...4.0.0) (2026-10-27)
 
 
