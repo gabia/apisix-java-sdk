@@ -1,3 +1,27 @@
+# [4.0.0](https://gitlab.gabia.com/cloud/system/common-lib/apisix-java-sdk/compare/3.6.0...4.0.0) (2026-10-27)
+
+
+### Bug Fixes
+
+* **deps:** update dependency com.fasterxml.jackson:jackson-bom to v2.22.3 ([cbe04e5](https://gitlab.gabia.com/cloud/system/common-lib/apisix-java-sdk/commit/cbe04e5ba34a340d22c3900660989930f9ed5721))
+* **deps:** update dependency org.mockito:mockito-bom to v5.24.0 ([608c463](https://gitlab.gabia.com/cloud/system/common-lib/apisix-java-sdk/commit/608c4631b8aba88098b1d5bbe50a4508091988eb))
+* **deps:** update dependency org.slf4j:slf4j-bom to v2.0.19 ([4f0f77c](https://gitlab.gabia.com/cloud/system/common-lib/apisix-java-sdk/commit/4f0f77c588be89c97c26d46816c305f9d1104d1d))
+* **deps:** update dependency org.slf4j:slf4j-bom to v2.0.20 ([76ab268](https://gitlab.gabia.com/cloud/system/common-lib/apisix-java-sdk/commit/76ab268f524884e18971ef815d65dcc300d3e070))
+* **deps:** update dependency tools.jackson:jackson-bom to v3.2.4 ([1b7fb48](https://gitlab.gabia.com/cloud/system/common-lib/apisix-java-sdk/commit/1b7fb4851a521850519fd7db95fe3e4befc4cc92))
+* **deps:** update jackson monorepo ([bf23cbd](https://gitlab.gabia.com/cloud/system/common-lib/apisix-java-sdk/commit/bf23cbddd8ecba7b36af5b94d4fd8338025d9ca8))
+
+
+### Features
+
+* jackson ([a34c3f7](https://gitlab.gabia.com/cloud/system/common-lib/apisix-java-sdk/commit/a34c3f7a26c1ad6853e7e62b6bedc23113af5c04)), closes [cloud/system/system_common_issue_wiki#1138](https://gitlab.gabia.com/cloud/system/system_common_issue_wiki/issues/1138)
+* remove cloudlog ([ed99738](https://gitlab.gabia.com/cloud/system/common-lib/apisix-java-sdk/commit/ed99738bc1daa8ee62ca325c70272eacfbc195b3))
+* remove s3gateway sdk ([e528a4d](https://gitlab.gabia.com/cloud/system/common-lib/apisix-java-sdk/commit/e528a4d5bc65ff5cc0752b3e76072c9e7257a33d))
+
+
+### BREAKING CHANGES
+
+* jackson2와 jackson3 분리 지원
+
 # [3.6.0](https://gitlab.gabia.com/cloud/system/common-lib/apisix-java-sdk/compare/3.5.0...3.6.0) (2026-09-04)
 
 
