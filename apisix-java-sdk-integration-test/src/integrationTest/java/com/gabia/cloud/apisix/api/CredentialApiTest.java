@@ -169,19 +169,23 @@ final class CredentialApiTest {
         @DisplayName("[성공] 전체 Credential 조회")
         void findsAllCredentials() {
 
-            var plugin = BasicAuthPluginConfiguration.builder()
-                    .username("test")
+            var plugin1 = BasicAuthPluginConfiguration.builder()
+                    .username("test1")
+                    .password("test")
+                    .build();
+            var plugin2 = BasicAuthPluginConfiguration.builder()
+                    .username("test2")
                     .password("test")
                     .build();
             var credential1 = CredentialRequest.builder()
                     .name("test-credential-1")
-                    .plugin(plugin)
+                    .plugin(plugin1)
                     .desc("This is a test credential 1")
                     .labels(Map.of("env", "test"))
                     .build();
             var credential2 = CredentialRequest.builder()
                     .name("test-credential-2")
-                    .plugin(plugin)
+                    .plugin(plugin2)
                     .desc("This is a test credential 2")
                     .labels(Map.of("env", "test"))
                     .build();
