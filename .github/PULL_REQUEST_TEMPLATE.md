@@ -6,9 +6,6 @@
 ## 🔍 테스트 내용
 -->
 
-/draft
-/assign me
+<!-- 담당자 지정 -->
 
 <!-- 리뷰어 할당 -->
-
-/assign_reviewer me

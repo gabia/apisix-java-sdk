@@ -1,0 +1,128 @@
+name: CI
+
+on:
+  pull_request:
+  workflow_call:
+
+concurrency:
+  group: ci-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: ./.github/actions/setup
+        with:
+          node: "true"
+
+      - run: npx prettier --check .
+
+      - run: ./gradlew spotlessCheck
+
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: ./.github/actions/setup
+
+      - run: ./gradlew build
+
+      - if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: test-reports
+          path: |
+            */build/reports/tests/test
+            */build/test-results/test
+
+  integration-test:
+    name: integration-test (${{ matrix.apisix-image }})
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        apisix-image:
+          - docker.io/apache/apisix:3.13.0-debian
+          - docker.io/apache/apisix:3.14.1-debian
+          - docker.io/apache/apisix:3.15.0-debian
+          - docker.io/apache/apisix:3.16.0-debian
+          - docker.io/apache/apisix:3.17.0-debian
+          - docker.io/apache/apisix:3.18.0-debian
+          - docker.io/apache/apisix:3.19.0-debian
+    env:
+      APISIX_IMAGE: ${{ matrix.apisix-image }}
+      TEST_APISIX_APIKEY: ci-only-apisix-admin-key
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: ./.github/actions/setup
+
+      - name: Start etcd and APISIX
+        run: |
+          docker network create apisix-test
+          docker run -d --name etcd --network apisix-test \
+            quay.io/coreos/etcd:v3.7.3 \
+            etcd --name etcd --data-dir /etcd-data \
+            --advertise-client-urls http://etcd:2379 \
+            --listen-client-urls http://0.0.0.0:2379 \
+            --initial-advertise-peer-urls http://etcd:2380 \
+            --listen-peer-urls http://0.0.0.0:2380 \
+            --initial-cluster etcd=http://etcd:2380 \
+            --initial-cluster-state new
+          timeout 120 bash -c 'until docker exec etcd etcdctl endpoint health; do sleep 2; done'
+          sed "s/__APISIX_ADMIN_KEY__/$TEST_APISIX_APIKEY/" \
+            .github/apisix/config.yaml > "$RUNNER_TEMP/apisix-config.yaml"
+          docker run -d --name apisix --network apisix-test \
+            -p 127.0.0.1:9180:9180 \
+            -v "$RUNNER_TEMP/apisix-config.yaml:/usr/local/apisix/conf/config.yaml:ro" \
+            "$APISIX_IMAGE"
+
+      - name: Wait for APISIX Admin API
+        run: >-
+          timeout 120 bash -c 'until curl -sf
+          -H "X-API-KEY: $TEST_APISIX_APIKEY"
+          http://127.0.0.1:9180/apisix/admin/routes; do sleep 2; done'
+
+      - run: ./gradlew integrationTest
+        env:
+          USE_EXTERNAL_APISIX: "true"
+          TEST_APISIX_HOST: http://127.0.0.1:9180
+
+      - if: failure()
+        run: |
+          docker logs etcd || true
+          docker logs apisix || true
+
+      - id: artifact
+        if: always()
+        run: echo "name=integration-test-reports-$(echo "$APISIX_IMAGE" | tr ':/' '--')" >> "$GITHUB_OUTPUT"
+
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: ${{ steps.artifact.outputs.name }}
+          path: |
+            apisix-java-sdk-integration-test/build/reports/tests
+            apisix-java-sdk-integration-test/build/test-results
+
+      - if: always()
+        name: Stop containers
+        run: |
+          docker rm -f apisix etcd || true
+          docker network rm apisix-test || true
+
+  integration-test-result:
+    if: always()
+    needs: integration-test
+    runs-on: ubuntu-latest
+    steps:
+      - run: test "${{ needs.integration-test.result }}" = success
