@@ -24,7 +24,7 @@ dependencies {
     compileOnly(platform(libs.slf4j.bom))
     compileOnly("org.slf4j:slf4j-api")
 
-    api("com.fasterxml.jackson.core:jackson-annotations:2.22")
+    api("com.fasterxml.jackson.core:jackson-annotations:2.23")
 
     "integrationTestFixtureImplementation"(platform(libs.testcontainers.bom))
     "integrationTestFixtureImplementation"("org.testcontainers:testcontainers")
