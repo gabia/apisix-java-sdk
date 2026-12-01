@@ -1,3 +1,15 @@
+# [4.1.0](https://gitlab.gabia.com/cloud/system/common-lib/apisix-java-sdk/compare/4.0.1...4.1.0) (2026-12-01)
+
+
+### Bug Fixes
+
+* **deps:** update jackson monorepo ([d967f13](https://gitlab.gabia.com/cloud/system/common-lib/apisix-java-sdk/commit/d967f13920dc951ed6567f01cf4ad7276da13257))
+
+
+### Features
+
+* add fault-injection plugin ([4999504](https://gitlab.gabia.com/cloud/system/common-lib/apisix-java-sdk/commit/499950408a262f95926969478b42885dbe0fc1be))
+
 ## [4.0.1](https://gitlab.gabia.com/cloud/system/common-lib/apisix-java-sdk/compare/4.0.0...4.0.1) (2026-10-27)
 
 
