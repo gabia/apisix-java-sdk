@@ -33,7 +33,6 @@ public final class FaultInjectionPluginConfiguration implements PluginConfigurat
 
         private final int httpStatus;
 
-        /** abort 적용 조건, 바깥 목록은 OR이고 안쪽 목록은 AND로 묶은 lua-resty-expr 식 */
-        @Nullable private final List<List<List<String>>> vars;
+        @Nullable private final List<Object> vars;
     }
 }
