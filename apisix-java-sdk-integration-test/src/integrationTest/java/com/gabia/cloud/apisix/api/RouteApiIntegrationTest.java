@@ -9,8 +9,11 @@ import com.gabia.cloud.apisix.model.RouteRequest;
 import com.gabia.cloud.apisix.model.UpstreamRequest;
 import com.gabia.cloud.apisix.plugin.BasicAuthPluginConfiguration;
 import com.gabia.cloud.apisix.plugin.CorsPluginConfiguration;
+import com.gabia.cloud.apisix.property.ApiSixProperty;
 import java.util.LinkedList;
 import java.util.List;
+import java.util.Objects;
+import java.util.Optional;
 import java.util.Set;
 import java.util.stream.StreamSupport;
 import org.junit.jupiter.api.AfterEach;
@@ -18,6 +21,8 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.ValueSource;
 
 @ApiSixTest
 class RouteApiIntegrationTest {
@@ -154,6 +159,75 @@ class RouteApiIntegrationTest {
             assertNotNull(result.getUpstream());
             assert route.getUpstream() != null;
             assertEquals(route.getUpstream().getNodes(), result.getUpstream().getNodes());
+        }
+    }
+
+    @Nested
+    class ApplyFoundRoute {
+
+        private RouteApi api;
+
+        private ApiSixProperty property;
+
+        private Route route;
+
+        @BeforeEach
+        void beforeEach(RouteApi api, ApiSixProperty property) {
+            this.api = api;
+            this.property = property;
+        }
+
+        @AfterEach
+        void afterEach() {
+            if (route == null) return;
+
+            try {
+                api.delete(route);
+            } catch (ApiSixException ignored) {
+                // Ignore exception during cleanup
+            }
+        }
+
+        @ParameterizedTest(name = "{0}")
+        @ValueSource(strings = {"status", "enable_websocket"})
+        @DisplayName("[성공] 값 없이 생성한 Route 를 조회 결과로 다시 적용, 저장된 값 유지")
+        void keepsStoredUnsetField(String field) {
+            this.route = api.create(RouteRequest.builder()
+                    .uri("/*")
+                    .host("test.s3.gabiacloud.com")
+                    .upstream(
+                            UpstreamRequest.builder().node("172.19.0.11:80", 1).build())
+                    .build());
+            var before = StoredResource.read(property, "routes/" + route.getId());
+
+            reapplyFoundRoute();
+
+            var after = StoredResource.read(property, "routes/" + route.getId());
+            assertEquals(before.field(field), after.field(field));
+        }
+
+        @Test
+        @DisplayName("[성공] 비활성 Route 를 조회 결과로 다시 적용, 비활성 상태 유지")
+        void keepsDisabledRoute() {
+            this.route = api.create(RouteRequest.builder()
+                    .uri("/*")
+                    .host("test.s3.gabiacloud.com")
+                    .status(0)
+                    .upstream(
+                            UpstreamRequest.builder().node("172.19.0.11:80", 1).build())
+                    .build());
+
+            reapplyFoundRoute();
+
+            var after = StoredResource.read(property, "routes/" + route.getId());
+            assertEquals(Optional.of("0"), after.field("status"));
+        }
+
+        private void reapplyFoundRoute() {
+            var found = api.findById(route);
+            assertNotNull(found);
+            api.apply(found, RouteRequest.from(found).desc("updated").build());
+            assertEquals("updated", Objects.requireNonNull(api.findById(route)).getDesc());
         }
     }
 

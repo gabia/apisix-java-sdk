@@ -57,3 +57,4 @@ variables:
           - docker.io/apache/apisix:3.17.0-debian
           - docker.io/apache/apisix:3.18.0-debian
           - docker.io/apache/apisix:3.19.0-debian
+          - docker.io/apache/apisix:3.21.0-debian

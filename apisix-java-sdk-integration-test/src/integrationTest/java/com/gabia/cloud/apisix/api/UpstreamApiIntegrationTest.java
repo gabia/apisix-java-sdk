@@ -6,8 +6,10 @@ import com.gabia.cloud.apisix.annotation.ApiSixTest;
 import com.gabia.cloud.apisix.exception.ApiSixException;
 import com.gabia.cloud.apisix.model.Upstream;
 import com.gabia.cloud.apisix.model.UpstreamRequest;
+import com.gabia.cloud.apisix.property.ApiSixProperty;
 import java.util.LinkedList;
 import java.util.List;
+import java.util.Objects;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
@@ -179,6 +181,50 @@ class UpstreamApiIntegrationTest {
         void deletesUpstreamById() {
             api.delete(upstream);
             assertNull(api.findById(upstream));
+        }
+    }
+
+    @Nested
+    class ApplyFoundUpstream {
+        private static final String ID = "test-upstream-tls";
+
+        private UpstreamApi api;
+
+        private ApiSixProperty property;
+
+        private Upstream upstream;
+
+        @BeforeEach
+        void beforeEach(UpstreamApi api, ApiSixProperty property) {
+            this.api = api;
+            this.property = property;
+        }
+
+        @AfterEach
+        void tearDown() {
+            if (upstream == null) return;
+            try {
+                api.delete(upstream);
+            } catch (ApiSixException ignored) {
+            }
+        }
+
+        @Test
+        @DisplayName("[성공] tls.verify 없이 생성한 Upstream 을 조회 결과로 다시 적용, 저장된 값 유지")
+        void keepsStoredTlsVerify() {
+            StoredResource.write(property, "upstreams/" + ID, """
+                    {"type":"roundrobin","scheme":"https","nodes":{"172.19.0.11:443":1},"tls":{}}
+                    """);
+            var before = StoredResource.read(property, "upstreams/" + ID);
+            this.upstream = api.findById(ID);
+            assertNotNull(upstream);
+
+            api.apply(upstream, UpstreamRequest.from(upstream).name("updated").build());
+
+            var after = StoredResource.read(property, "upstreams/" + upstream.getId());
+            assertEquals(
+                    "updated", Objects.requireNonNull(api.findById(upstream)).getName());
+            assertEquals(before.field("verify"), after.field("verify"));
         }
     }
 }
