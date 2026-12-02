@@ -15,7 +15,7 @@ import org.jspecify.annotations.Nullable;
 @EqualsAndHashCode(cacheStrategy = EqualsAndHashCode.CacheStrategy.LAZY)
 public final class UpstreamTls {
 
-    private final boolean verify;
+    @Nullable private final Boolean verify;
 
     @Nullable private final String clientKey;
 

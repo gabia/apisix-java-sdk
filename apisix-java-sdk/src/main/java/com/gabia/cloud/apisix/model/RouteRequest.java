@@ -76,7 +76,7 @@ public final class RouteRequest {
                 .desc(route.getDesc())
                 .labels(route.getLabels())
                 .status(route.getStatus())
-                .enableWebsocket(route.isEnableWebsocket())
+                .enableWebsocket(route.getEnableWebsocket())
                 .priority(route.getPriority())
                 .plugins(route.getPlugins())
                 .filterFunc(route.getFilterFunc())

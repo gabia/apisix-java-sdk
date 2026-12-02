@@ -34,10 +34,10 @@ public final class Route implements Identifiable, PluginConfigurable, Labelable,
     @NonNull private Map<String, String> labels = Collections.emptyMap();
 
     @Getter
-    private int status;
+    @Nullable private Integer status;
 
     @Getter
-    private boolean enableWebsocket;
+    @Nullable private Boolean enableWebsocket;
 
     @Getter
     private int priority;
