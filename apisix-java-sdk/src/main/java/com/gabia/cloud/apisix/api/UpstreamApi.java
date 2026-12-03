@@ -9,8 +9,8 @@ import com.gabia.cloud.apisix.model.Identifiable;
 import com.gabia.cloud.apisix.model.Upstream;
 import com.gabia.cloud.apisix.model.UpstreamRequest;
 import com.gabia.cloud.apisix.property.ApiSixProperty;
+import com.gabia.cloud.apisix.util.AdminPathUtil;
 import java.io.IOException;
-import java.net.URI;
 import java.net.http.HttpRequest;
 import lombok.AllArgsConstructor;
 import org.jspecify.annotations.NonNull;
@@ -18,8 +18,6 @@ import org.jspecify.annotations.Nullable;
 
 @AllArgsConstructor
 public final class UpstreamApi {
-
-    private static final URI BASE_PATH = URI.create("/apisix/admin/");
 
     @NonNull private final ApiSixProperty property;
 
@@ -37,11 +35,7 @@ public final class UpstreamApi {
      */
     @NonNull public Iterable<Upstream> findAll() {
         return new ApisixResponseIterable<>(
-                property,
-                executor,
-                converter,
-                property.getHost().resolve(BASE_PATH.resolve("upstreams")),
-                Upstream.class);
+                property, executor, converter, AdminPathUtil.collection("upstreams"), Upstream.class);
     }
 
     /**
@@ -64,8 +58,9 @@ public final class UpstreamApi {
      */
     @Nullable public Upstream findById(String id) {
 
-        var request =
-                property.newRequest(BASE_PATH.resolve("upstreams/" + id)).GET().build();
+        var request = property.newRequest(AdminPathUtil.resource("upstreams", id))
+                .GET()
+                .build();
 
         try {
             var response = executor.process(request);
@@ -91,7 +86,7 @@ public final class UpstreamApi {
     @NonNull public Upstream create(@NonNull UpstreamRequest upstream) {
         HttpRequest request;
         try {
-            request = property.newRequest(BASE_PATH.resolve("upstreams"))
+            request = property.newRequest(AdminPathUtil.collection("upstreams"))
                     .POST(serializer.create(upstream))
                     .build();
         } catch (IOException e) {
@@ -131,7 +126,7 @@ public final class UpstreamApi {
     @NonNull public Upstream apply(@NonNull String id, @NonNull UpstreamRequest payload) {
         HttpRequest httpRequest;
         try {
-            httpRequest = property.newRequest(BASE_PATH.resolve("upstreams/" + id))
+            httpRequest = property.newRequest(AdminPathUtil.resource("upstreams", id))
                     .PUT(serializer.create(payload))
                     .build();
         } catch (IOException e) {
@@ -155,7 +150,7 @@ public final class UpstreamApi {
      * @throws ApiSixException if the request fails for any reason, including network issues or server errors
      */
     public void delete(@NonNull Identifiable entity) {
-        var request = property.newRequest(BASE_PATH.resolve("upstreams/" + entity.getId()))
+        var request = property.newRequest(AdminPathUtil.resource("upstreams", entity.getId()))
                 .DELETE()
                 .build();
 

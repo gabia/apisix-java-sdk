@@ -9,8 +9,8 @@ import com.gabia.cloud.apisix.model.Credential;
 import com.gabia.cloud.apisix.model.CredentialRequest;
 import com.gabia.cloud.apisix.model.UserNamed;
 import com.gabia.cloud.apisix.property.ApiSixProperty;
+import com.gabia.cloud.apisix.util.AdminPathUtil;
 import java.io.IOException;
-import java.net.URI;
 import java.net.http.HttpRequest;
 import lombok.AllArgsConstructor;
 import org.jspecify.annotations.NonNull;
@@ -18,8 +18,6 @@ import org.jspecify.annotations.Nullable;
 
 @AllArgsConstructor
 public final class CredentialApi {
-
-    private static final URI BASE_PATH = URI.create("/apisix/admin/consumers/");
 
     @NonNull private final ApiSixProperty properties;
 
@@ -38,11 +36,7 @@ public final class CredentialApi {
     @NonNull public Iterable<Credential> findAll(@NonNull UserNamed consumer) {
 
         return new ApisixResponseIterable<>(
-                properties,
-                executor,
-                converter,
-                properties.getHost().resolve(BASE_PATH.resolve(consumer.getUsername() + "/credentials")),
-                Credential.class);
+                properties, executor, converter, AdminPathUtil.credentials(consumer.getUsername()), Credential.class);
     }
 
     /**
@@ -55,7 +49,7 @@ public final class CredentialApi {
     @Nullable public Credential findById(@NonNull UserNamed consumer, @NonNull String id) {
 
         var request = properties
-                .newRequest(BASE_PATH.resolve(consumer.getUsername() + "/credentials/" + id))
+                .newRequest(AdminPathUtil.credential(consumer.getUsername(), id))
                 .GET()
                 .build();
 
@@ -86,7 +80,7 @@ public final class CredentialApi {
         HttpRequest request;
         try {
             request = properties
-                    .newRequest(BASE_PATH.resolve(consumer.getUsername() + "/credentials/" + id))
+                    .newRequest(AdminPathUtil.credential(consumer.getUsername(), id))
                     .PUT(serializer.create(credential))
                     .build();
         } catch (IOException e) {
@@ -114,7 +108,7 @@ public final class CredentialApi {
     public void delete(@NonNull UserNamed consumer, @NonNull String id) {
 
         var request = properties
-                .newRequest(BASE_PATH.resolve(consumer.getUsername() + "/credentials/" + id))
+                .newRequest(AdminPathUtil.credential(consumer.getUsername(), id))
                 .DELETE()
                 .build();
 

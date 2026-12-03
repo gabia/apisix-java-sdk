@@ -9,8 +9,8 @@ import com.gabia.cloud.apisix.model.GlobalRule;
 import com.gabia.cloud.apisix.model.GlobalRuleRequest;
 import com.gabia.cloud.apisix.model.Identifiable;
 import com.gabia.cloud.apisix.property.ApiSixProperty;
+import com.gabia.cloud.apisix.util.AdminPathUtil;
 import java.io.IOException;
-import java.net.URI;
 import java.net.http.HttpRequest;
 import lombok.AllArgsConstructor;
 import org.jspecify.annotations.NonNull;
@@ -18,8 +18,6 @@ import org.jspecify.annotations.Nullable;
 
 @AllArgsConstructor
 public final class GlobalRuleApi {
-
-    private static final URI BASE_PATH = URI.create("/apisix/admin/");
 
     @NonNull private final ApiSixProperty properties;
 
@@ -36,11 +34,7 @@ public final class GlobalRuleApi {
      */
     @NonNull public Iterable<GlobalRule> findAll() {
         return new ApisixResponseIterable<>(
-                properties,
-                executor,
-                converter,
-                properties.getHost().resolve(BASE_PATH.resolve("global_rules")),
-                GlobalRule.class);
+                properties, executor, converter, AdminPathUtil.collection("global_rules"), GlobalRule.class);
     }
 
     /**
@@ -61,7 +55,7 @@ public final class GlobalRuleApi {
      */
     @Nullable public GlobalRule findById(@NonNull String id) {
         var request = properties
-                .newRequest(BASE_PATH.resolve("global_rules/" + id))
+                .newRequest(AdminPathUtil.resource("global_rules", id))
                 .GET()
                 .build();
 
@@ -90,7 +84,7 @@ public final class GlobalRuleApi {
         HttpRequest httpRequest;
         try {
             httpRequest = properties
-                    .newRequest(BASE_PATH.resolve("global_rules/" + id))
+                    .newRequest(AdminPathUtil.resource("global_rules", id))
                     .PUT(serializer.create(request))
                     .build();
         } catch (IOException e) {
@@ -114,7 +108,7 @@ public final class GlobalRuleApi {
      */
     public void delete(@NonNull Identifiable entity) {
         var request = properties
-                .newRequest(BASE_PATH.resolve("global_rules/" + entity.getId()))
+                .newRequest(AdminPathUtil.resource("global_rules", entity.getId()))
                 .DELETE()
                 .build();
 
