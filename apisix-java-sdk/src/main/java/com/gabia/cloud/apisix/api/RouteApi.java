@@ -9,8 +9,8 @@ import com.gabia.cloud.apisix.model.Identifiable;
 import com.gabia.cloud.apisix.model.Route;
 import com.gabia.cloud.apisix.model.RouteRequest;
 import com.gabia.cloud.apisix.property.ApiSixProperty;
+import com.gabia.cloud.apisix.util.AdminPathUtil;
 import java.io.IOException;
-import java.net.URI;
 import java.net.http.HttpRequest;
 import lombok.AllArgsConstructor;
 import org.jspecify.annotations.NonNull;
@@ -18,8 +18,6 @@ import org.jspecify.annotations.Nullable;
 
 @AllArgsConstructor
 public final class RouteApi {
-
-    private static final URI BASE_PATH = URI.create("/apisix/admin/");
 
     @NonNull private final ApiSixProperty properties;
 
@@ -37,11 +35,7 @@ public final class RouteApi {
     @NonNull public Iterable<Route> findAll() {
 
         return new ApisixResponseIterable<>(
-                properties,
-                executor,
-                converter,
-                properties.getHost().resolve(BASE_PATH.resolve("routes")),
-                Route.class);
+                properties, executor, converter, AdminPathUtil.collection("routes"), Route.class);
     }
 
     /**
@@ -62,8 +56,10 @@ public final class RouteApi {
      */
     @Nullable public Route findById(@NonNull String id) {
 
-        var request =
-                properties.newRequest(BASE_PATH.resolve("routes/" + id)).GET().build();
+        var request = properties
+                .newRequest(AdminPathUtil.resource("routes", id))
+                .GET()
+                .build();
 
         try {
             var response = executor.process(request);
@@ -91,7 +87,7 @@ public final class RouteApi {
         HttpRequest request;
         try {
             request = properties
-                    .newRequest(BASE_PATH.resolve("routes"))
+                    .newRequest(AdminPathUtil.collection("routes"))
                     .POST(serializer.create(route))
                     .build();
         } catch (IOException e) {
@@ -131,7 +127,7 @@ public final class RouteApi {
         HttpRequest request;
         try {
             request = properties
-                    .newRequest(BASE_PATH.resolve("routes/" + id))
+                    .newRequest(AdminPathUtil.resource("routes", id))
                     .PUT(serializer.create(route))
                     .build();
         } catch (IOException e) {
@@ -156,7 +152,7 @@ public final class RouteApi {
     public void delete(@NonNull Identifiable entity) {
 
         var request = properties
-                .newRequest(BASE_PATH.resolve("routes/" + entity.getId()))
+                .newRequest(AdminPathUtil.resource("routes", entity.getId()))
                 .DELETE()
                 .build();
 

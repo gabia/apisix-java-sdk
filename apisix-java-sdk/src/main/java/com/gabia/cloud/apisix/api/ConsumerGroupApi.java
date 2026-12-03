@@ -8,8 +8,8 @@ import com.gabia.cloud.apisix.exception.ApiSixException;
 import com.gabia.cloud.apisix.model.ConsumerGroup;
 import com.gabia.cloud.apisix.model.ConsumerGroupRequest;
 import com.gabia.cloud.apisix.property.ApiSixProperty;
+import com.gabia.cloud.apisix.util.AdminPathUtil;
 import java.io.IOException;
-import java.net.URI;
 import java.net.http.HttpRequest;
 import lombok.AllArgsConstructor;
 import org.jspecify.annotations.NonNull;
@@ -17,8 +17,6 @@ import org.jspecify.annotations.Nullable;
 
 @AllArgsConstructor
 public final class ConsumerGroupApi {
-
-    private static final URI BASE_PATH = URI.create("/apisix/admin/");
 
     @NonNull private final ApiSixProperty property;
 
@@ -35,11 +33,7 @@ public final class ConsumerGroupApi {
      */
     @NonNull public Iterable<ConsumerGroup> findAll() {
         return new ApisixResponseIterable<>(
-                property,
-                executor,
-                converter,
-                property.getHost().resolve(BASE_PATH.resolve("consumer_groups")),
-                ConsumerGroup.class);
+                property, executor, converter, AdminPathUtil.collection("consumer_groups"), ConsumerGroup.class);
     }
 
     /**
@@ -49,7 +43,7 @@ public final class ConsumerGroupApi {
      * @return a {@link ConsumerGroup} object representing the consumer group with the specified ID, or null if not found.
      */
     @Nullable public ConsumerGroup findById(@NonNull String id) {
-        var request = property.newRequest(BASE_PATH.resolve("consumer_groups/" + id))
+        var request = property.newRequest(AdminPathUtil.resource("consumer_groups", id))
                 .GET()
                 .build();
 
@@ -78,7 +72,7 @@ public final class ConsumerGroupApi {
         HttpRequest request;
 
         try {
-            request = property.newRequest(BASE_PATH.resolve("consumer_groups/" + id))
+            request = property.newRequest(AdminPathUtil.resource("consumer_groups", id))
                     .PUT(serializer.create(payload))
                     .build();
         } catch (IOException e) {
@@ -103,7 +97,7 @@ public final class ConsumerGroupApi {
      * @throws ApiSixException if the request fails for any reason, including network issues or server errors
      */
     public void delete(@NonNull ConsumerGroup entity) {
-        var request = property.newRequest(BASE_PATH.resolve("consumer_groups/" + entity.getId()))
+        var request = property.newRequest(AdminPathUtil.resource("consumer_groups", entity.getId()))
                 .DELETE()
                 .build();
 

@@ -9,8 +9,8 @@ import com.gabia.cloud.apisix.model.Consumer;
 import com.gabia.cloud.apisix.model.ConsumerRequest;
 import com.gabia.cloud.apisix.model.UserNamed;
 import com.gabia.cloud.apisix.property.ApiSixProperty;
+import com.gabia.cloud.apisix.util.AdminPathUtil;
 import java.io.IOException;
-import java.net.URI;
 import java.net.http.HttpRequest;
 import lombok.AllArgsConstructor;
 import org.jspecify.annotations.NonNull;
@@ -18,8 +18,6 @@ import org.jspecify.annotations.Nullable;
 
 @AllArgsConstructor
 public final class ConsumerApi {
-
-    private static final URI BASE_PATH = URI.create("/apisix/admin/");
 
     @NonNull private final ApiSixProperty properties;
 
@@ -36,11 +34,7 @@ public final class ConsumerApi {
      */
     @NonNull public Iterable<Consumer> findAll() {
         return new ApisixResponseIterable<>(
-                properties,
-                executor,
-                converter,
-                properties.getHost().resolve(BASE_PATH.resolve("consumers")),
-                Consumer.class);
+                properties, executor, converter, AdminPathUtil.collection("consumers"), Consumer.class);
     }
 
     /**
@@ -60,10 +54,8 @@ public final class ConsumerApi {
      * @return a {@link Consumer} object representing the consumer with the specified username.
      */
     @Nullable public Consumer findById(@NonNull String username) {
-        var request = properties
-                .newRequest(BASE_PATH.resolve("consumers/" + username))
-                .GET()
-                .build();
+        var request =
+                properties.newRequest(AdminPathUtil.consumer(username)).GET().build();
 
         try {
             var response = executor.process(request);
@@ -91,7 +83,7 @@ public final class ConsumerApi {
         HttpRequest request;
         try {
             request = properties
-                    .newRequest(BASE_PATH.resolve("consumers"))
+                    .newRequest(AdminPathUtil.collection("consumers"))
                     .PUT(serializer.create(consumer))
                     .build();
         } catch (IOException e) {
@@ -116,7 +108,7 @@ public final class ConsumerApi {
      */
     public void delete(@NonNull UserNamed entity) {
         var request = properties
-                .newRequest(BASE_PATH.resolve("consumers/" + entity.getUsername()))
+                .newRequest(AdminPathUtil.consumer(entity.getUsername()))
                 .DELETE()
                 .build();
 

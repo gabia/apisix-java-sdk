@@ -6,8 +6,8 @@ import com.gabia.cloud.apisix.component.ResponseBodyConverter;
 import com.gabia.cloud.apisix.exception.ApiSixException;
 import com.gabia.cloud.apisix.plugin.PluginMetadataConfiguration;
 import com.gabia.cloud.apisix.property.ApiSixProperty;
+import com.gabia.cloud.apisix.util.AdminPathUtil;
 import java.io.IOException;
-import java.net.URI;
 import java.net.http.HttpRequest;
 import lombok.AllArgsConstructor;
 import org.jspecify.annotations.NonNull;
@@ -15,8 +15,6 @@ import org.jspecify.annotations.Nullable;
 
 @AllArgsConstructor
 public final class PluginMetadataApi {
-
-    private static final URI BASE_PATH = URI.create("/apisix/admin/");
 
     @NonNull private final ApiSixProperty properties;
 
@@ -34,10 +32,8 @@ public final class PluginMetadataApi {
      * @return the {@link PluginMetadataConfiguration} object corresponding to the given ID, or null if not found.
      */
     @Nullable public <T extends PluginMetadataConfiguration> T findById(@NonNull String id, @NonNull Class<T> clazz) {
-        var request = properties
-                .newRequest(BASE_PATH.resolve("plugin_metadata/" + id))
-                .GET()
-                .build();
+        var request =
+                properties.newRequest(AdminPathUtil.pluginMetadata(id)).GET().build();
 
         try {
             var response = executor.process(request);
@@ -62,7 +58,7 @@ public final class PluginMetadataApi {
         HttpRequest request;
         try {
             request = properties
-                    .newRequest(BASE_PATH.resolve("plugin_metadata/" + metadata.getName()))
+                    .newRequest(AdminPathUtil.pluginMetadata(metadata.getName()))
                     .PUT(serializer.create(metadata))
                     .build();
         } catch (IOException e) {
@@ -82,10 +78,8 @@ public final class PluginMetadataApi {
      * @throws ApiSixException if the request fails for any reason, including network issues or server errors
      */
     public void delete(@NonNull String id) {
-        var request = properties
-                .newRequest(BASE_PATH.resolve("plugin_metadata/" + id))
-                .DELETE()
-                .build();
+        var request =
+                properties.newRequest(AdminPathUtil.pluginMetadata(id)).DELETE().build();
 
         try {
             executor.process(request).body().close();

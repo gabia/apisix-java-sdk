@@ -9,8 +9,8 @@ import com.gabia.cloud.apisix.model.Identifiable;
 import com.gabia.cloud.apisix.model.PluginConfig;
 import com.gabia.cloud.apisix.model.PluginConfigRequest;
 import com.gabia.cloud.apisix.property.ApiSixProperty;
+import com.gabia.cloud.apisix.util.AdminPathUtil;
 import java.io.IOException;
-import java.net.URI;
 import java.net.http.HttpRequest;
 import lombok.AllArgsConstructor;
 import org.jspecify.annotations.NonNull;
@@ -18,8 +18,6 @@ import org.jspecify.annotations.Nullable;
 
 @AllArgsConstructor
 public final class PluginConfigApi {
-
-    private static final URI BASE_PATH = URI.create("/apisix/admin/");
 
     @NonNull private final ApiSixProperty properties;
 
@@ -36,11 +34,7 @@ public final class PluginConfigApi {
      */
     @NonNull public Iterable<PluginConfig> findAll() {
         return new ApisixResponseIterable<>(
-                properties,
-                executor,
-                converter,
-                properties.getHost().resolve(BASE_PATH.resolve("plugin_configs")),
-                PluginConfig.class);
+                properties, executor, converter, AdminPathUtil.collection("plugin_configs"), PluginConfig.class);
     }
 
     /**
@@ -62,7 +56,7 @@ public final class PluginConfigApi {
     @Nullable public PluginConfig findById(@NonNull String id) {
 
         var request = properties
-                .newRequest(BASE_PATH.resolve("plugin_configs/" + id))
+                .newRequest(AdminPathUtil.resource("plugin_configs", id))
                 .GET()
                 .build();
 
@@ -96,7 +90,7 @@ public final class PluginConfigApi {
         HttpRequest request;
         try {
             request = properties
-                    .newRequest(BASE_PATH.resolve("plugin_configs/" + id))
+                    .newRequest(AdminPathUtil.resource("plugin_configs", id))
                     .PUT(serializer.create(config))
                     .build();
         } catch (IOException e) {
@@ -121,7 +115,7 @@ public final class PluginConfigApi {
     public void delete(@NonNull Identifiable entity) {
 
         var request = properties
-                .newRequest(BASE_PATH.resolve("plugin_configs/" + entity.getId()))
+                .newRequest(AdminPathUtil.resource("plugin_configs", entity.getId()))
                 .DELETE()
                 .build();
 

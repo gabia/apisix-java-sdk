@@ -9,8 +9,8 @@ import com.gabia.cloud.apisix.model.Identifiable;
 import com.gabia.cloud.apisix.model.Service;
 import com.gabia.cloud.apisix.model.ServiceRequest;
 import com.gabia.cloud.apisix.property.ApiSixProperty;
+import com.gabia.cloud.apisix.util.AdminPathUtil;
 import java.io.IOException;
-import java.net.URI;
 import java.net.http.HttpRequest;
 import lombok.AllArgsConstructor;
 import org.jspecify.annotations.NonNull;
@@ -18,8 +18,6 @@ import org.jspecify.annotations.Nullable;
 
 @AllArgsConstructor
 public final class ServiceApi {
-
-    private static final URI BASE_PATH = URI.create("/apisix/admin/");
 
     @NonNull private final ApiSixProperty properties;
 
@@ -36,11 +34,7 @@ public final class ServiceApi {
      */
     @NonNull public Iterable<Service> findAll() {
         return new ApisixResponseIterable<>(
-                properties,
-                executor,
-                converter,
-                properties.getHost().resolve(BASE_PATH.resolve("services")),
-                Service.class);
+                properties, executor, converter, AdminPathUtil.collection("services"), Service.class);
     }
 
     /**
@@ -60,8 +54,10 @@ public final class ServiceApi {
      * @return a {@link Service} object representing the service with the specified ID, or null if not found.
      */
     @Nullable public Service findById(@NonNull String id) {
-        var request =
-                properties.newRequest(BASE_PATH.resolve("services/" + id)).GET().build();
+        var request = properties
+                .newRequest(AdminPathUtil.resource("services", id))
+                .GET()
+                .build();
 
         try {
             var response = executor.process(request);
@@ -88,7 +84,7 @@ public final class ServiceApi {
         HttpRequest request;
         try {
             request = properties
-                    .newRequest(BASE_PATH.resolve("services"))
+                    .newRequest(AdminPathUtil.collection("services"))
                     .POST(serializer.create(service))
                     .build();
         } catch (IOException e) {
@@ -127,7 +123,7 @@ public final class ServiceApi {
         HttpRequest httpRequest;
         try {
             httpRequest = properties
-                    .newRequest(BASE_PATH.resolve("services/" + id))
+                    .newRequest(AdminPathUtil.resource("services", id))
                     .PUT(serializer.create(request))
                     .build();
         } catch (IOException e) {
@@ -151,7 +147,7 @@ public final class ServiceApi {
      */
     public void delete(@NonNull Identifiable entity) {
         var request = properties
-                .newRequest(BASE_PATH.resolve("services/" + entity.getId()))
+                .newRequest(AdminPathUtil.resource("services", entity.getId()))
                 .DELETE()
                 .build();
 
