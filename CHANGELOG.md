@@ -1,3 +1,10 @@
+## [4.1.1](https://gitlab.gabia.com/cloud/system/common-lib/apisix-java-sdk/compare/4.1.0...4.1.1) (2026-12-03)
+
+### Bug Fixes
+
+* 식별자로 Admin API 경로를 벗어나 다른 자원·호스트로 요청이 전송되는 문제 수정 ([299e361](https://gitlab.gabia.com/cloud/system/common-lib/apisix-java-sdk/commit/299e36180bcd5fdf7fae95486b1b1617df8bbccb)), closes [#2](https://gitlab.gabia.com/cloud/system/common-lib/apisix-java-sdk/issues/2)
+* 조회한 Route · Upstream 을 다시 적용하면 미지정 값이 primitive 기본값으로 저장되는 문제 수정 ([6b27990](https://gitlab.gabia.com/cloud/system/common-lib/apisix-java-sdk/commit/6b279907fcd5e4e4df75d5e512bdd6a6ba0076c9))
+
 # [4.1.0](https://gitlab.gabia.com/cloud/system/common-lib/apisix-java-sdk/compare/4.0.1...4.1.0) (2026-12-01)
 
 
