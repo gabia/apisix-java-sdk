@@ -7,11 +7,15 @@ plugins {
 
     alias(libs.plugins.gcloud.lombok.conventions)
 
+    alias(libs.plugins.gcloud.pmd.conventions)
+
     alias(libs.plugins.gcloud.maven.publish.conventions)
 
     id("com.gabia.cloud.gradle.java-formatter-conventions")
 
     id("com.gabia.cloud.apisix.java-library-conventions")
+
+    id("com.gabia.cloud.apisix.pmd-conventions")
 
     id("com.gabia.cloud.apisix.maven-publish-conventions")
 }
@@ -25,6 +29,24 @@ dependencies {
 
     testImplementation(platform(libs.mockito.bom))
     testImplementation("org.mockito:mockito-junit-jupiter")
+}
+
+tasks.named<Pmd>("pmdMain") {
+    ruleSets = emptyList()
+    ruleSetFiles = files()
+    ruleSetConfig = resources.text.fromArchiveEntry(
+        configurations.named("pmdRule"),
+        "presets/library.xml",
+    )
+}
+
+tasks.named<Pmd>("pmdTest") {
+    ruleSets = emptyList()
+    ruleSetFiles = files()
+    ruleSetConfig = resources.text.fromArchiveEntry(
+        configurations.named("pmdRule"),
+        "presets/library-test.xml",
+    )
 }
 
 publishing {

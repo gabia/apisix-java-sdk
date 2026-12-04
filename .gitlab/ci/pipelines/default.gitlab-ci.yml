@@ -13,6 +13,7 @@ include:
       - /template/mergerequest-pipeline-workflow.gitlab-ci.yml
       - /semantic_release_tasks.gitlab-ci.yml
       - /autofix.gitlab-ci.yml
+      - /gradle_pmd_tasks.gitlab-ci.yml
   - local: .gitlab/ci/jobs/lint.gitlab-ci.yml
   - local: .gitlab/ci/jobs/build.gitlab-ci.yml
   - local: .gitlab/ci/jobs/integration-test.gitlab-ci.yml
@@ -38,6 +39,29 @@ lint:
     - if: $CI_MERGE_REQUEST_TARGET_BRANCH_NAME == $CI_DEFAULT_BRANCH
       when: never
     - when: always
+
+lint:pmd:
+  stage: lint
+  extends:
+    - .java_base
+    - .pmd_task_template
+  script:
+    - ${GRADLE_EXE} pmdMain pmdTest pmdIntegrationTestFixture pmdJackson2IntegrationTest pmdJackson3IntegrationTest --continue
+  rules:
+    - if: $FAST_TRACK
+      when: never
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+
+lint:pmd_generate_report:
+  stage: lint
+  extends: .pmd_generate_report_task
+  needs:
+    - job: lint:pmd
+  rules:
+    - if: $FAST_TRACK
+      when: never
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+      when: always
 
 build:
   stage: build

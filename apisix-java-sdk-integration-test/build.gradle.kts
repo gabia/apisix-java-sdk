@@ -7,9 +7,13 @@ plugins {
 
     alias(libs.plugins.gcloud.lombok.conventions)
 
+    alias(libs.plugins.gcloud.pmd.conventions)
+
     id("com.gabia.cloud.gradle.java-formatter-conventions")
 
     id("com.gabia.cloud.apisix.java-library-conventions")
+
+    id("com.gabia.cloud.apisix.pmd-conventions")
 }
 
 testing {
@@ -49,4 +53,40 @@ testing {
 tasks.register("integrationTest") {
     group = LifecycleBasePlugin.VERIFICATION_GROUP
     dependsOn("jackson2IntegrationTest", "jackson3IntegrationTest")
+}
+
+tasks.named<Pmd>("pmdMain") {
+    ruleSets = emptyList()
+    ruleSetFiles = files()
+    ruleSetConfig = resources.text.fromArchiveEntry(
+        configurations.named("pmdRule"),
+        "presets/library.xml",
+    )
+}
+
+tasks.named<Pmd>("pmdTest") {
+    ruleSets = emptyList()
+    ruleSetFiles = files()
+    ruleSetConfig = resources.text.fromArchiveEntry(
+        configurations.named("pmdRule"),
+        "presets/library-test.xml",
+    )
+}
+
+tasks.named<Pmd>("pmdJackson2IntegrationTest") {
+    ruleSets = emptyList()
+    ruleSetFiles = files()
+    ruleSetConfig = resources.text.fromArchiveEntry(
+        configurations.named("pmdRule"),
+        "presets/library-test.xml",
+    )
+}
+
+tasks.named<Pmd>("pmdJackson3IntegrationTest") {
+    ruleSets = emptyList()
+    ruleSetFiles = files()
+    ruleSetConfig = resources.text.fromArchiveEntry(
+        configurations.named("pmdRule"),
+        "presets/library-test.xml",
+    )
 }
