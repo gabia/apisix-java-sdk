@@ -2,6 +2,8 @@
 
 gcloud-gradle-plugin = "5.0.1"
 
+gcloud-pmd-rulesets = "2.4.0"
+
 junit = "6.1.0"
 
 [plugins]
@@ -22,7 +24,11 @@ gcloud-lombok-conventions = { id = "com.gabia.cloud.gradle.lombok-conventions", 
 
 gcloud-maven-publish-conventions = { id = "com.gabia.cloud.gradle.maven-publish-conventions", version.ref = "gcloud-gradle-plugin" }
 
+gcloud-pmd-conventions = { id = "com.gabia.cloud.gradle.pmd-conventions", version.ref = "gcloud-gradle-plugin" }
+
 [libraries]
+
+gcloud-pmd-rulesets = { module = "com.gabia.cloud.pmd:gcloud-pmd-rulesets", version.ref = "gcloud-pmd-rulesets" }
 
 jackson-bom = { module = "com.fasterxml.jackson:jackson-bom", version = "2.23.0" }
 
