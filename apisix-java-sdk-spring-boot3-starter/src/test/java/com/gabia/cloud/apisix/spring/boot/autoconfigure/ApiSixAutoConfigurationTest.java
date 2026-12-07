@@ -128,8 +128,9 @@ class ApiSixAutoConfigurationTest {
         @Test
         @DisplayName("[실패] apisix.host 미설정 시 @NotNull 위반으로 컨텍스트 로드 실패")
         void shouldFailWhenHostIsAbsent() {
-            contextRunner.withPropertyValues("apisix.api-key=valid-key").run(context -> assertThat(context)
-                    .hasFailed());
+            contextRunner
+                    .withPropertyValues("apisix.api-key=valid-key")
+                    .run(context -> assertThat(context).hasFailed());
         }
 
         @Test
