@@ -92,41 +92,52 @@ final class IdentifierPathEscapeIntegrationTest {
                 (apis, username) -> apis.credential().findAll(() -> username).iterator());
         ID_OPERATIONS.put(
                 "ConsumerGroupApi.findById", (apis, id) -> apis.consumerGroup().findById(id));
-        ID_OPERATIONS.put("ConsumerGroupApi.apply", (apis, id) -> apis.consumerGroup()
-                .apply(id, ConsumerGroupRequest.builder().build()));
+        ID_OPERATIONS.put(
+                "ConsumerGroupApi.apply",
+                (apis, id) -> apis.consumerGroup()
+                        .apply(id, ConsumerGroupRequest.builder().build()));
         ID_OPERATIONS.put(
                 "CredentialApi.findById", (apis, id) -> apis.credential().findById(() -> "victim_user", id));
         ID_OPERATIONS.put(
                 "CredentialApi.delete", (apis, id) -> apis.credential().delete(() -> "victim_user", id));
         ID_OPERATIONS.put(
                 "GlobalRuleApi.findById", (apis, id) -> apis.globalRule().findById(id));
-        ID_OPERATIONS.put("GlobalRuleApi.apply", (apis, id) -> apis.globalRule()
-                .apply(id, GlobalRuleRequest.builder().build()));
+        ID_OPERATIONS.put(
+                "GlobalRuleApi.apply",
+                (apis, id) ->
+                        apis.globalRule().apply(id, GlobalRuleRequest.builder().build()));
         ID_OPERATIONS.put(
                 "GlobalRuleApi.delete", (apis, id) -> apis.globalRule().delete(() -> id));
         ID_OPERATIONS.put(
                 "PluginConfigApi.findById", (apis, id) -> apis.pluginConfig().findById(id));
-        ID_OPERATIONS.put("PluginConfigApi.apply", (apis, id) -> apis.pluginConfig()
-                .apply(id, PluginConfigRequest.builder().build()));
+        ID_OPERATIONS.put(
+                "PluginConfigApi.apply",
+                (apis, id) -> apis.pluginConfig()
+                        .apply(id, PluginConfigRequest.builder().build()));
         ID_OPERATIONS.put(
                 "PluginConfigApi.delete", (apis, id) -> apis.pluginConfig().delete(() -> id));
-        ID_OPERATIONS.put("PluginMetadataApi.findById", (apis, id) -> apis.pluginMetadata()
-                .findById(id, FileLoggerPluginMetadataConfiguration.class));
+        ID_OPERATIONS.put(
+                "PluginMetadataApi.findById",
+                (apis, id) -> apis.pluginMetadata().findById(id, FileLoggerPluginMetadataConfiguration.class));
         ID_OPERATIONS.put(
                 "PluginMetadataApi.apply", (apis, id) -> apis.pluginMetadata().apply(() -> id));
         ID_OPERATIONS.put(
                 "PluginMetadataApi.delete", (apis, id) -> apis.pluginMetadata().delete(id));
         ID_OPERATIONS.put("RouteApi.findById", (apis, id) -> apis.route().findById(id));
-        ID_OPERATIONS.put("RouteApi.apply", (apis, id) -> apis.route()
-                .apply(id, RouteRequest.builder().build()));
+        ID_OPERATIONS.put(
+                "RouteApi.apply",
+                (apis, id) -> apis.route().apply(id, RouteRequest.builder().build()));
         ID_OPERATIONS.put("RouteApi.delete", (apis, id) -> apis.route().delete(() -> id));
         ID_OPERATIONS.put("ServiceApi.findById", (apis, id) -> apis.service().findById(id));
-        ID_OPERATIONS.put("ServiceApi.apply", (apis, id) -> apis.service()
-                .apply(id, ServiceRequest.builder().build()));
+        ID_OPERATIONS.put(
+                "ServiceApi.apply",
+                (apis, id) -> apis.service().apply(id, ServiceRequest.builder().build()));
         ID_OPERATIONS.put("ServiceApi.delete", (apis, id) -> apis.service().delete(() -> id));
         ID_OPERATIONS.put("UpstreamApi.findById", (apis, id) -> apis.upstream().findById(id));
-        ID_OPERATIONS.put("UpstreamApi.apply", (apis, id) -> apis.upstream()
-                .apply(id, UpstreamRequest.builder().build()));
+        ID_OPERATIONS.put(
+                "UpstreamApi.apply",
+                (apis, id) ->
+                        apis.upstream().apply(id, UpstreamRequest.builder().build()));
         ID_OPERATIONS.put("UpstreamApi.delete", (apis, id) -> apis.upstream().delete(() -> id));
     }
 
@@ -135,8 +146,9 @@ final class IdentifierPathEscapeIntegrationTest {
     }
 
     private static Stream<Arguments> cross(Map<String, BiConsumer<Apis, String>> operations, List<String> values) {
-        return operations.entrySet().stream().flatMap(operation -> values.stream()
-                .map(value -> Arguments.of(operation.getKey(), value, operation.getValue())));
+        return operations.entrySet().stream()
+                .flatMap(operation ->
+                        values.stream().map(value -> Arguments.of(operation.getKey(), value, operation.getValue())));
     }
 
     @Nested
