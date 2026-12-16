@@ -76,9 +76,9 @@ final class PluginConfigIntegrationTest {
     @Nested
     final class ApplyById {
 
-        private PluginConfigApi api;
-
         private static final String CONFIG_ID = "test-apply-by-id";
+
+        private PluginConfigApi api;
 
         @BeforeEach
         void beforeEach(PluginConfigApi api) {

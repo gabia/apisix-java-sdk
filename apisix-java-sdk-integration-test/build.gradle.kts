@@ -9,6 +9,8 @@ plugins {
 
     alias(libs.plugins.gcloud.pmd.conventions)
 
+    alias(libs.plugins.gcloud.checkstyle.conventions)
+
     id("com.gabia.cloud.gradle.java-formatter-conventions")
 
     id("com.gabia.cloud.apisix.java-library-conventions")

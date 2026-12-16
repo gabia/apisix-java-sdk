@@ -25,6 +25,9 @@ public final class ConsumerRequest {
 
     @Nullable private final String desc;
 
+    @Singular
+    @Nullable private final Map<String, String> labels;
+
     public static ConsumerRequest.@NonNull ConsumerRequestBuilder from(@NonNull Consumer consumer) {
         return ConsumerRequest.builder()
                 .username(consumer.getUsername())
@@ -33,9 +36,6 @@ public final class ConsumerRequest {
                 .plugins(consumer.getPlugins())
                 .desc(consumer.getDesc());
     }
-
-    @Singular
-    @Nullable private final Map<String, String> labels;
 
     public static final class ConsumerRequestBuilder {
 
