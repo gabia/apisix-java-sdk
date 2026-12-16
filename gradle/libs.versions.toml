@@ -26,6 +26,8 @@ gcloud-maven-publish-conventions = { id = "com.gabia.cloud.gradle.maven-publish-
 
 gcloud-pmd-conventions = { id = "com.gabia.cloud.gradle.pmd-conventions", version.ref = "gcloud-gradle-plugin" }
 
+gcloud-checkstyle-conventions = { id = "com.gabia.cloud.gradle.checkstyle-conventions", version.ref = "gcloud-gradle-plugin" }
+
 [libraries]
 
 gcloud-pmd-rulesets = { module = "com.gabia.cloud.pmd:gcloud-pmd-rulesets", version.ref = "gcloud-pmd-rulesets" }

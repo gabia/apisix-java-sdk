@@ -40,27 +40,6 @@ import org.junit.jupiter.params.provider.ValueSource;
 @ApiSixTest
 final class IdentifierPathEscapeIntegrationTest {
 
-    private static CredentialRequest credentialRequest() {
-        return CredentialRequest.builder()
-                .name("stolen")
-                .plugin(BasicAuthPluginConfiguration.builder()
-                        .username("attacker")
-                        .password("attacker")
-                        .build())
-                .build();
-    }
-
-    private record Apis(
-            ConsumerApi consumer,
-            ConsumerGroupApi consumerGroup,
-            CredentialApi credential,
-            GlobalRuleApi globalRule,
-            PluginConfigApi pluginConfig,
-            PluginMetadataApi pluginMetadata,
-            RouteApi route,
-            ServiceApi service,
-            UpstreamApi upstream) {}
-
     private static final List<String> ESCAPING_NAMES = List.of(
             "../consumers/victim_user",
             "a/b",
@@ -140,6 +119,27 @@ final class IdentifierPathEscapeIntegrationTest {
                         apis.upstream().apply(id, UpstreamRequest.builder().build()));
         ID_OPERATIONS.put("UpstreamApi.delete", (apis, id) -> apis.upstream().delete(() -> id));
     }
+
+    private static CredentialRequest credentialRequest() {
+        return CredentialRequest.builder()
+                .name("stolen")
+                .plugin(BasicAuthPluginConfiguration.builder()
+                        .username("attacker")
+                        .password("attacker")
+                        .build())
+                .build();
+    }
+
+    private record Apis(
+            ConsumerApi consumer,
+            ConsumerGroupApi consumerGroup,
+            CredentialApi credential,
+            GlobalRuleApi globalRule,
+            PluginConfigApi pluginConfig,
+            PluginMetadataApi pluginMetadata,
+            RouteApi route,
+            ServiceApi service,
+            UpstreamApi upstream) {}
 
     static Stream<Arguments> escapingIdOperations() {
         return Stream.concat(cross(USERNAME_OPERATIONS, ESCAPING_NAMES), cross(ID_OPERATIONS, ESCAPING_IDS));

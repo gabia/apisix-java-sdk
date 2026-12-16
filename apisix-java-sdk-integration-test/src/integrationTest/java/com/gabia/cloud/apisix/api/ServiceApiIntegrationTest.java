@@ -20,8 +20,11 @@ class ServiceApiIntegrationTest {
     @Nested
     class CreateService {
         private ServiceApi api;
+
         private UpstreamApi upstreamApi;
+
         private Service service;
+
         private com.gabia.cloud.apisix.model.Upstream upstream;
 
         @BeforeEach
@@ -67,9 +70,13 @@ class ServiceApiIntegrationTest {
     @Nested
     class ApplyServiceById {
         private static final String id = "test-service";
+
         private ServiceApi api;
+
         private UpstreamApi upstreamApi;
+
         private Service service;
+
         private com.gabia.cloud.apisix.model.Upstream upstream;
 
         @BeforeEach
@@ -115,8 +122,11 @@ class ServiceApiIntegrationTest {
     @Nested
     class FindServiceById {
         private ServiceApi api;
+
         private UpstreamApi upstreamApi;
+
         private Service service;
+
         private com.gabia.cloud.apisix.model.Upstream upstream;
 
         @BeforeEach
@@ -164,8 +174,11 @@ class ServiceApiIntegrationTest {
     @Nested
     class GetAllServices {
         private ServiceApi api;
+
         private UpstreamApi upstreamApi;
+
         private List<Service> services = new LinkedList<>();
+
         private List<com.gabia.cloud.apisix.model.Upstream> upstreams = new LinkedList<>();
 
         @BeforeEach
@@ -227,8 +240,11 @@ class ServiceApiIntegrationTest {
     @Nested
     class DeleteServiceById {
         private Service service;
+
         private ServiceApi api;
+
         private UpstreamApi upstreamApi;
+
         private com.gabia.cloud.apisix.model.Upstream upstream;
 
         @BeforeEach

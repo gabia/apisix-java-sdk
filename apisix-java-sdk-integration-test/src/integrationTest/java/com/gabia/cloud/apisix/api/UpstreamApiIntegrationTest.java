@@ -56,7 +56,9 @@ class UpstreamApiIntegrationTest {
     @Nested
     class ApplyUpstreamById {
         private static final String id = "test-upstream";
+
         private UpstreamApi api;
+
         private Upstream upstream;
 
         @BeforeEach
@@ -89,6 +91,7 @@ class UpstreamApiIntegrationTest {
     @Nested
     class FindUpstreamById {
         private UpstreamApi api;
+
         private Upstream upstream;
 
         @BeforeEach
@@ -124,6 +127,7 @@ class UpstreamApiIntegrationTest {
     @Nested
     class GetAllUpstreams {
         private UpstreamApi api;
+
         private List<Upstream> upstreams = new LinkedList<>();
 
         @BeforeEach
@@ -164,6 +168,7 @@ class UpstreamApiIntegrationTest {
     @Nested
     class DeleteUpstreamById {
         private Upstream upstream;
+
         private UpstreamApi api;
 
         @BeforeEach
