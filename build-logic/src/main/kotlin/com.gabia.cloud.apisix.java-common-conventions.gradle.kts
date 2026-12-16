@@ -11,10 +11,12 @@ java {
     }
 }
 
+val junitVersion = the<VersionCatalogsExtension>().named("libs").findVersion("junit").get().requiredVersion
+
 testing {
     suites {
         getByName<JvmTestSuite>("test") {
-            useJUnitJupiter("6.0.0")
+            useJUnitJupiter(junitVersion)
         }
     }
 }
