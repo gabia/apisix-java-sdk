@@ -10,12 +10,14 @@ include:
     - .gradle_build_task
   interruptible: true
   script:
-    - ${GRADLE_EXE} build --parallel
+    - ${GRADLE_EXE} build --parallel --continue
   artifacts:
+    when: always
     reports:
       junit:
         - "**/build/test-results/test/TEST-*.xml"
     paths:
+      - "**/build/reports/pmd/*.codeclimate.json"
       - "**/build/distributions"
       - "**/build/libs"
     expire_in: 1 days

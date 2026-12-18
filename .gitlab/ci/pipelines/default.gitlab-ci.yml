@@ -40,23 +40,11 @@ lint:
       when: never
     - when: always
 
-lint:pmd:
-  stage: lint
-  extends:
-    - .java_base
-    - .pmd_task_template
-  script:
-    - ${GRADLE_EXE} pmdMain pmdTest pmdIntegrationTestFixture pmdJackson2IntegrationTest pmdJackson3IntegrationTest --continue
-  rules:
-    - if: $FAST_TRACK
-      when: never
-    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
-
-lint:pmd_generate_report:
-  stage: lint
+pmd_report:
+  stage: build
   extends: .pmd_generate_report_task
   needs:
-    - job: lint:pmd
+    - job: build
   rules:
     - if: $FAST_TRACK
       when: never
