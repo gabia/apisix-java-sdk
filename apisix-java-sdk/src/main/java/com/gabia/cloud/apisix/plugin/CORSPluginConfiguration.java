@@ -1,5 +1,6 @@
 package com.gabia.cloud.apisix.plugin;
 
+import com.fasterxml.jackson.annotation.JsonInclude;
 import java.util.List;
 import lombok.AccessLevel;
 import lombok.AllArgsConstructor;
@@ -21,7 +22,9 @@ public final class CorsPluginConfiguration implements PluginConfiguration {
 
     @Nullable private final String allowMethods;
 
-    @Nullable private final String allowHeaders;
+    // APISIX defaults to "*" when allow_headers is omitted.
+    @Nullable @JsonInclude(JsonInclude.Include.NON_NULL)
+    private final String allowHeaders;
 
     @Nullable private final String exposeHeaders;
 
