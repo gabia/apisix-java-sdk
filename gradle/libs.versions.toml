@@ -8,7 +8,7 @@ junit = "6.1.0"
 
 gradle-spotless = { module = "com.diffplug.spotless:com.diffplug.spotless.gradle.plugin", version = "8.10.4" }
 
-gradle-lombok = { module = "io.freefair.gradle:lombok-plugin", version = "9.8.2" }
+gradle-lombok = { module = "io.freefair.gradle:lombok-plugin", version = "9.8.3" }
 
 gradle-maven-publish = { module = "com.vanniktech:gradle-maven-publish-plugin", version = "0.37.0" }
 
