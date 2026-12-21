@@ -12,6 +12,12 @@ plugins {
     id("org.gradle.toolchains.foojay-resolver-convention") version("1.0.0")
 }
 
+dependencyResolutionManagement {
+    repositories {
+        mavenCentral()
+    }
+}
+
 include("apisix-java-sdk")
 include("apisix-java-sdk-integration-test")
 include("apisix-java-sdk-jackson2")

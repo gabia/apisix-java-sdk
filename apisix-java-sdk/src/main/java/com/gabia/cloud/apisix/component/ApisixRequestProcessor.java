@@ -11,7 +11,7 @@ import org.jspecify.annotations.NonNull;
 public interface ApisixRequestProcessor {
 
     /**
-     * <p>Apache APISIX에 대한 요청을 처리합니다.<p/>
+     * <p>Apache APISIX에 대한 요청을 처리합니다.</p>
      *
      * @param request Http 요청
      * @return Http 응답

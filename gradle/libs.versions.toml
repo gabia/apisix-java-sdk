@@ -1,36 +1,20 @@
 [versions]
 
-gcloud-gradle-plugin = "5.1.0"
-
-gcloud-pmd-rulesets = "2.7.0"
+java = "21"
 
 junit = "6.1.0"
 
-[plugins]
-
-gcloud-common-conventions = { id = "com.gabia.cloud.gradle.common-conventions", version.ref = "gcloud-gradle-plugin" }
-
-gcloud-maven-repository-conventions = { id = "com.gabia.cloud.gradle.maven-repository-conventions", version.ref = "gcloud-gradle-plugin" }
-
-gcloud-java-library-conventions = { id = "com.gabia.cloud.gradle.java-library-conventions", version.ref = "gcloud-gradle-plugin" }
-
-gcloud-java-springboot3-library-conventions = { id = "com.gabia.cloud.gradle.java-springboot3-library-conventions", version.ref = "gcloud-gradle-plugin" }
-
-gcloud-java-springboot4-library-conventions = { id = "com.gabia.cloud.gradle.java-springboot4-library-conventions", version.ref = "gcloud-gradle-plugin" }
-
-gcloud-java-formatter-conventions = { id = "com.gabia.cloud.gradle.java-formatter-conventions", version.ref = "gcloud-gradle-plugin" }
-
-gcloud-lombok-conventions = { id = "com.gabia.cloud.gradle.lombok-conventions", version.ref = "gcloud-gradle-plugin" }
-
-gcloud-maven-publish-conventions = { id = "com.gabia.cloud.gradle.maven-publish-conventions", version.ref = "gcloud-gradle-plugin" }
-
-gcloud-pmd-conventions = { id = "com.gabia.cloud.gradle.pmd-conventions", version.ref = "gcloud-gradle-plugin" }
-
-gcloud-checkstyle-conventions = { id = "com.gabia.cloud.gradle.checkstyle-conventions", version.ref = "gcloud-gradle-plugin" }
-
 [libraries]
 
-gcloud-pmd-rulesets = { module = "com.gabia.cloud.pmd:gcloud-pmd-rulesets", version.ref = "gcloud-pmd-rulesets" }
+gradle-spotless = { module = "com.diffplug.spotless:com.diffplug.spotless.gradle.plugin", version = "8.10.4" }
+
+gradle-lombok = { module = "io.freefair.gradle:lombok-plugin", version = "9.8.2" }
+
+gradle-maven-publish = { module = "com.vanniktech:gradle-maven-publish-plugin", version = "0.37.0" }
+
+spring-boot3-dependencies = { module = "org.springframework.boot:spring-boot-dependencies", version = "3.5.16" }
+
+spring-boot4-dependencies = { module = "org.springframework.boot:spring-boot-dependencies", version = "4.1.2" }
 
 jackson-bom = { module = "com.fasterxml.jackson:jackson-bom", version = "2.23.1" }
 
