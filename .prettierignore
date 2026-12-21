@@ -3,6 +3,7 @@ node_modules/
 build/
 bin/
 package-lock.json
+.release-please-manifest.json
 .vagrant/
 .gradle/
 CHANGELOG.md
