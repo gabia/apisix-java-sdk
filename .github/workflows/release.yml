@@ -35,6 +35,10 @@ jobs:
         with:
           token: ${{ steps.app-token.outputs.token }}
           target-branch: ${{ github.ref_name }}
+          config-file: >-
+                ${{ github.ref_name == 'main'
+                    && 'release-please-config.json'
+                    || 'release-please-maintenance-config.json' }}
 
   publish-release:
     needs: release-please
