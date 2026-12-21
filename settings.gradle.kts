@@ -2,10 +2,6 @@ rootProject.name = "apisix-java-sdk"
 
 pluginManagement {
     repositories {
-        maven {
-            url = java.net.URI("https://repo.gabia.com/repository/maven-repository")
-        }
-
         gradlePluginPortal()
     }
 
@@ -14,6 +10,12 @@ pluginManagement {
 
 plugins {
     id("org.gradle.toolchains.foojay-resolver-convention") version("1.0.0")
+}
+
+dependencyResolutionManagement {
+    repositories {
+        mavenCentral()
+    }
 }
 
 include("apisix-java-sdk")

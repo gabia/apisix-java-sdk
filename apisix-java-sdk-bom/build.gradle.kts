@@ -1,7 +1,7 @@
-plugins {
-    alias(libs.plugins.gcloud.common.conventions)
+import com.vanniktech.maven.publish.JavaPlatform
 
-    alias(libs.plugins.gcloud.maven.publish.conventions)
+plugins {
+    id("com.gabia.cloud.apisix.common-conventions")
 
     id("com.gabia.cloud.apisix.maven-publish-conventions")
 
@@ -19,12 +19,6 @@ dependencies {
     }
 }
 
-publishing {
-    publications {
-        create<MavenPublication>("maven") {
-            val javaPlatform = components.getByName("javaPlatform")
-
-            from(javaPlatform)
-        }
-    }
+mavenPublishing {
+    configure(JavaPlatform())
 }
