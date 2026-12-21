@@ -22,7 +22,7 @@ dependencies {
 publishing {
     publications {
         create<MavenPublication>("maven") {
-            val javaPlatform by components.getting
+            val javaPlatform = components.getByName("javaPlatform")
 
             from(javaPlatform)
         }
