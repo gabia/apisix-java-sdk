@@ -34,7 +34,7 @@ gcloud-pmd-rulesets = { module = "com.gabia.cloud.pmd:gcloud-pmd-rulesets", vers
 
 jackson-bom = { module = "com.fasterxml.jackson:jackson-bom", version = "2.23.1" }
 
-jackson3-bom = { module = "tools.jackson:jackson-bom", version = "3.3.0" }
+jackson3-bom = { module = "tools.jackson:jackson-bom", version = "3.3.1" }
 
 testcontainers-bom = { module = "org.testcontainers:testcontainers-bom", version = "2.0.5" }
 
