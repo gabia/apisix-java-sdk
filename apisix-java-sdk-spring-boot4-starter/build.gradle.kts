@@ -43,15 +43,15 @@ dependencies {
     }
 }
 
-val bootJar by tasks.getting {
+val bootJar = tasks.getByName("bootJar") {
     enabled = false
 }
 
-val bootRun by tasks.getting {
+val bootRun = tasks.getByName("bootRun") {
     enabled = false
 }
 
-val test by tasks.getting(Test::class) {
+val test = tasks.getByName<Test>("test") {
     jvmArgs(listOf("-Dspring.profiles.active=test"))
 }
 
