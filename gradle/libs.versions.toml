@@ -2,7 +2,7 @@
 
 gcloud-gradle-plugin = "5.1.0"
 
-gcloud-pmd-rulesets = "2.6.0"
+gcloud-pmd-rulesets = "2.7.0"
 
 junit = "6.1.0"
 
