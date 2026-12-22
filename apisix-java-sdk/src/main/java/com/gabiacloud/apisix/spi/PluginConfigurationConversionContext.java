@@ -1,0 +1,11 @@
+package com.gabiacloud.apisix.spi;
+
+import com.gabiacloud.apisix.plugin.PluginConfiguration;
+import org.jspecify.annotations.NonNull;
+
+public interface PluginConfigurationConversionContext<T> {
+
+    @NonNull String getName();
+
+    Class<? extends PluginConfiguration> getClazz();
+}

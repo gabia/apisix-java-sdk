@@ -1,9 +1,9 @@
 plugins {
-    id("com.gabia.cloud.apisix.formatter-conventions")
+    id("com.gabiacloud.apisix.formatter-conventions")
 
-    id("com.gabia.cloud.apisix.java-library-conventions")
+    id("com.gabiacloud.apisix.java-library-conventions")
 
-    id("com.gabia.cloud.apisix.lombok-conventions")
+    id("com.gabiacloud.apisix.lombok-conventions")
 }
 
 testing {

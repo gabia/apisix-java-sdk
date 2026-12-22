@@ -3,13 +3,13 @@ import com.vanniktech.maven.publish.JavadocJar
 import com.vanniktech.maven.publish.SourcesJar
 
 plugins {
-    id("com.gabia.cloud.apisix.formatter-conventions")
+    id("com.gabiacloud.apisix.formatter-conventions")
 
-    id("com.gabia.cloud.apisix.java-library-conventions")
+    id("com.gabiacloud.apisix.java-library-conventions")
 
-    id("com.gabia.cloud.apisix.lombok-conventions")
+    id("com.gabiacloud.apisix.lombok-conventions")
 
-    id("com.gabia.cloud.apisix.maven-publish-conventions")
+    id("com.gabiacloud.apisix.maven-publish-conventions")
 }
 
 dependencies {

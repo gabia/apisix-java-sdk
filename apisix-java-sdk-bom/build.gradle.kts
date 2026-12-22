@@ -1,9 +1,9 @@
 import com.vanniktech.maven.publish.JavaPlatform
 
 plugins {
-    id("com.gabia.cloud.apisix.common-conventions")
+    id("com.gabiacloud.apisix.common-conventions")
 
-    id("com.gabia.cloud.apisix.maven-publish-conventions")
+    id("com.gabiacloud.apisix.maven-publish-conventions")
 
     `java-platform`
 }
