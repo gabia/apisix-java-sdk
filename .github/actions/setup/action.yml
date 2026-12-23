@@ -6,7 +6,7 @@ inputs:
     description: Whether to install Node.js and npm dependencies
     default: "false"
   gradle-encryption-key:
-    description: Optional encryption key for saving and restoring the Gradle configuration cache
+    description: Key for encrypting the Gradle configuration cache; when empty, the configuration cache is not saved or restored
     default: ""
 
 runs:
