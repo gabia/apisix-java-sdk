@@ -40,11 +40,6 @@ testing {
     }
 }
 
-// 두 테스트가 같은 APISIX 인스턴스에서 동일한 리소스 ID를 사용하므로 순차 실행한다.
-tasks.named("jackson3IntegrationTest") {
-    mustRunAfter("jackson2IntegrationTest")
-}
-
 tasks.register("integrationTest") {
     group = LifecycleBasePlugin.VERIFICATION_GROUP
     dependsOn("jackson2IntegrationTest", "jackson3IntegrationTest")
