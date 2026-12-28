@@ -1,3 +1,8 @@
+/*
+ * SPDX-FileCopyrightText: 2026 Gabia Inc.
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
 package com.gabiacloud.apisix.jackson3;
 
 import com.gabiacloud.apisix.component.RequestBodySerializer;
