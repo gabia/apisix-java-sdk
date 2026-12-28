@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.1.0](https://github.com/gabia/apisix-java-sdk/compare/1.0.0...1.1.0) (2026-12-28)
+
+
+### Dependencies
+
+* bump io.github.cdimascio:dotenv-java from 3.2.0 to 3.3.0 ([#23](https://github.com/gabia/apisix-java-sdk/issues/23)) ([df268bc](https://github.com/gabia/apisix-java-sdk/commit/df268bc6bf94aca315b2d90d0878191188faf817))
+
 ## 1.0.0 (2026-12-22)
 
 
