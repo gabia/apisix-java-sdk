@@ -24,7 +24,7 @@ dependencies {
 
     "integrationTestFixtureImplementation"(platform(libs.testcontainers.bom))
     "integrationTestFixtureImplementation"("org.testcontainers:testcontainers")
-    "integrationTestFixtureImplementation"("io.github.cdimascio:dotenv-java:3.2.0")
+    "integrationTestFixtureImplementation"("io.github.cdimascio:dotenv-java:3.3.0")
 
 }
 
